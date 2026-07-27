@@ -1,0 +1,71 @@
+{
+  "id": "noble_legacy_begins",
+  "title": "The Crown in Exile",
+  "description": "A deposed monarch arrives without guards and asks you to decide whether their lost crown deserves to exist at all.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_noble"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Hear the Claim",
+      "description": "Enter the old court and investigate who truly has the right to rule.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "noble_legacy_quest",
+          "noble_legacy_committed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "close_this_path",
+      "title": "Bring the Matter to a Close",
+      "description": "Choose a final answer now and leave this path for another legend.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "noble_legacy_declined"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Offer Limited Help",
+      "description": "Help with the immediate danger without accepting the greater calling.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "noble_legacy_limited_help"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

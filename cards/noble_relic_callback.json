@@ -1,0 +1,80 @@
+{
+  "id": "noble_relic_callback",
+  "title": "The Last Royal Witness",
+  "description": "An ancient witness asks whose authority the signet should represent.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [
+      "noble_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ],
+      "not_relics": [
+        "royal_signet"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Accept the Signet",
+      "description": "Carry the signet as a promise that authority must answer for itself.",
+      "image": "",
+      "result": "Carry the signet as a promise that authority must answer for itself.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "noble_relic_claimed"
+        ],
+        "remove_flags": [
+          "noble_relic_pursued"
+        ],
+        "unlock_relic": "royal_signet"
+      }
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Take Only the Lesson",
+      "description": "Leave the object behind but carry its meaning with you.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "noble_relic_lesson"
+        ],
+        "remove_flags": [
+          "noble_relic_pursued"
+        ]
+      }
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Reject the Price",
+      "description": "End the encounter before its bargain becomes part of you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "noble_relic_rejected"
+        ],
+        "remove_flags": [
+          "noble_relic_pursued"
+        ]
+      }
+    }
+  ]
+}

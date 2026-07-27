@@ -1,0 +1,70 @@
+{
+  "id": "hunter_relic_story",
+  "title": "The Northless Compass",
+  "description": "A compass found inside an antler points toward prey no ordinary hunter can see.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ],
+      "not_relics": [
+        "hunters_compass"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Follow Its Story",
+      "description": "Accept the uncertainty and discover where the relic came from.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_relic_pursued"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Study It from Afar",
+      "description": "Learn what you safely can without becoming part of its story.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "hunter_relic_observed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Leave It Undisturbed",
+      "description": "Some objects should be allowed to wait for another traveler.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_relic_bypassed"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

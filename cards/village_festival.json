@@ -9,6 +9,26 @@
     "flags": [],
     "not_flags": []
   },
+  "hero_options": {
+    "hero_noble": {
+      "replace": "pickpocket_crowd",
+      "option": {
+            "id": "grant_a_holiday",
+            "title": "Grant a Holiday",
+            "description": "Use your name to protect the festival from taxes and official interference.",
+            "image": "",
+            "effects": {
+                  "gold": -15,
+                  "greed": -10,
+                  "popularity": 30,
+                  "add_flags": [
+                        "noble_holiday_granted"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
+  },
   "options": [
     {
       "id": "join_contest",

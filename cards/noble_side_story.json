@@ -1,0 +1,67 @@
+{
+  "id": "noble_side_story",
+  "title": "A Disputed Inheritance",
+  "description": "Two families present equally convincing letters claiming the same ancestral estate.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Intervene Openly",
+      "description": "Place your name and resources behind a direct solution.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "noble_side_helped"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Make a Quiet Bargain",
+      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "noble_side_bargained"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Leave a Sign",
+      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "noble_side_left"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

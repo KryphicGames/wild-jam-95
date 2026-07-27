@@ -5,11 +5,13 @@
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "tags": ["wilderness", "dragon"],
   "trigger": {
     "flags": [
       "dragon_finale_ready"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_heroes": ["dragon_keeper"]}
   },
   "options": [
     {

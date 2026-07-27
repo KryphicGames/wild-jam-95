@@ -1,0 +1,86 @@
+{
+  "id": "gambler_side_callback",
+  "title": "The Debt Comes Due",
+  "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "gambler_side_helped",
+      "gambler_side_bargained",
+      "gambler_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ]
+    }
+  },
+  "variants": {
+    "gambler_side_helped": {
+      "title": "The Debt Comes Due",
+      "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected. They remember that you intervened without hiding."
+    },
+    "gambler_side_bargained": {
+      "title": "The Debt Comes Due",
+      "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected. The bargain you made has acquired new terms."
+    },
+    "gambler_side_left": {
+      "title": "The Debt Comes Due",
+      "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected. The sign you left was understood by exactly the right person."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Honor the Connection",
+      "description": "Treat this return as the beginning of a lasting bond.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "gambler_side_bonded"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Accept Their Reward",
+      "description": "Let the story end with a practical expression of gratitude.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_side_rewarded"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Send Them Forward",
+      "description": "Ask them to carry what they learned into someone else's story.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "gambler_side_released"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

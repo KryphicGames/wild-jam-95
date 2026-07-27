@@ -5,9 +5,11 @@
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
+  "tags": ["wilderness", "dragon"],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_heroes": ["dragon_keeper"]}
   },
   "options": [
     {
@@ -45,19 +47,16 @@
       }
     },
     {
-      "id": "destroy_egg",
-      "title": "Destroy the Egg",
-      "description": "Crack the shell before whatever is inside can threaten the world.",
+      "id": "leave_egg",
+      "title": "Leave the Egg Untouched",
+      "description": "Seal the cave and leave the creature's future to the wilderness.",
       "image": "",
       "effects": {
         "gold": 0,
         "greed": -5,
         "popularity": 10,
         "add_flags": [
-          "active_quest",
-          "dragon_quest",
-          "destroyed_dragon_egg",
-          "dragon_finale_ready"
+          "dragon_path_closed"
         ],
         "remove_flags": []
       }

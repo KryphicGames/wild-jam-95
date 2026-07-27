@@ -5,9 +5,11 @@
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
+  "tags": ["courtly"],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_heroes": ["noble"]}
   },
   "options": [
     {
@@ -37,9 +39,8 @@
         "greed": 5,
         "popularity": -10,
         "add_flags": [
-          "active_quest",
-          "kingdom_quest",
-          "refused_summons"
+          "refused_summons",
+          "kingdom_path_closed"
         ],
         "remove_flags": []
       }

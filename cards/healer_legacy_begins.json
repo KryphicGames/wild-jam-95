@@ -1,0 +1,71 @@
+{
+  "id": "healer_legacy_begins",
+  "title": "The Red Bells",
+  "description": "Red cloth hangs from every doorway of a valley village. Its bells ring without pause, warning that a fever has crossed every threshold.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_healer"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Enter the Quarantine",
+      "description": "Carry your remedies inside, knowing the gates will close behind you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "healer_legacy_quest",
+          "healer_legacy_committed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "close_this_path",
+      "title": "Bring the Matter to a Close",
+      "description": "Choose a final answer now and leave this path for another legend.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "healer_legacy_declined"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Offer Limited Help",
+      "description": "Help with the immediate danger without accepting the greater calling.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "healer_legacy_limited_help"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

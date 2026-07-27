@@ -1,0 +1,81 @@
+{
+  "id": "healer_legacy_finale",
+  "title": "The Last Fever",
+  "description": "The sickness has reached its final night. One choice will decide who survives and what the valley remembers.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [
+      "healer_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Attempt the Impossible Cure",
+      "description": "Risk every medicine and every hour to save the entire valley.",
+      "image": "",
+      "result": "Risk every medicine and every hour to save the entire valley.",
+      "effects": {
+        "gold": -30,
+        "greed": -20,
+        "popularity": 50,
+        "add_flags": [
+          "healer_miracle"
+        ],
+        "remove_flags": [
+          "healer_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_2",
+      "title": "Save Those You Can",
+      "description": "Choose a painful but survivable path through the epidemic.",
+      "image": "",
+      "result": "Choose a painful but survivable path through the epidemic.",
+      "effects": {
+        "gold": -10,
+        "greed": -10,
+        "popularity": 25,
+        "add_flags": [
+          "healer_hard_mercy"
+        ],
+        "remove_flags": [
+          "healer_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_3",
+      "title": "Burn Out the Plague",
+      "description": "Destroy the infected quarter before the fever can escape.",
+      "image": "",
+      "result": "Destroy the infected quarter before the fever can escape.",
+      "effects": {
+        "gold": 20,
+        "greed": 15,
+        "popularity": -20,
+        "add_flags": [
+          "healer_burned_plague"
+        ],
+        "remove_flags": [
+          "healer_legacy_quest",
+          "active_quest"
+        ]
+      }
+    }
+  ]
+}

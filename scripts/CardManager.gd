@@ -57,7 +57,7 @@ func load_cards():
 func get_random_card(game) -> Dictionary:
 	var available := []
 	for card in cards:
-		if used_cards.has(card.id) && !card.repeatable:
+		if used_cards.has(card.id):
 			continue
 		if can_trigger(game, card):
 			available.append(card)
@@ -74,6 +74,8 @@ func can_trigger(game, card: Dictionary) -> bool:
 	if !card.has("trigger"):
 		return true
 	var trigger = card.trigger
+	if !_meets_progression_requirements(trigger.get("progression", {})):
+		return false
 	if trigger.has("flags"):
 		for flag in trigger.flags:
 			if !game.flags.has(flag):
@@ -104,20 +106,58 @@ func can_trigger(game, card: Dictionary) -> bool:
 	return true
 
 
+func _meets_progression_requirements(requirements: Dictionary) -> bool:
+	for hero_id in requirements.get("heroes", []):
+		if !ProgressionManager.is_hero_unlocked(str(hero_id)):
+			return false
+	for hero_id in requirements.get("not_heroes", []):
+		if ProgressionManager.is_hero_unlocked(str(hero_id)):
+			return false
+	for relic_id in requirements.get("relics", []):
+		if !ProgressionManager.is_relic_unlocked(str(relic_id)):
+			return false
+	for relic_id in requirements.get("not_relics", []):
+		if ProgressionManager.is_relic_unlocked(str(relic_id)):
+			return false
+	return true
+
+
 func _resolve_card_variant(game, card: Dictionary) -> Dictionary:
 	var resolved_card := card.duplicate(true)
-	if !card.has("variants") || typeof(card.variants) != TYPE_DICTIONARY:
-		return resolved_card
+	resolved_card["_is_callback"] = card.has("variants")
+	if card.has("variants") && typeof(card.variants) == TYPE_DICTIONARY:
+		for required_flag in card.variants:
+			if !game.flags.has(required_flag):
+				continue
+			var variant: Dictionary = card.variants[required_flag]
+			for field in variant:
+				resolved_card[field] = variant[field]
+			break
+	resolved_card.erase("variants")
 
-	for required_flag in card.variants:
-		if !game.flags.has(required_flag):
-			continue
-		var variant: Dictionary = card.variants[required_flag]
-		for field in variant:
-			resolved_card[field] = variant[field]
-		resolved_card.erase("variants")
-		return resolved_card
+	if card.has("hero_options") && typeof(card.hero_options) == TYPE_DICTIONARY:
+		for hero_flag in card.hero_options:
+			if !game.flags.has(hero_flag):
+				continue
+			var hero_option: Dictionary = card.hero_options[hero_flag]
+			_replace_option(
+				resolved_card,
+				str(hero_option.get("replace", "")),
+				hero_option.get("option", {})
+			)
+			break
+	resolved_card.erase("hero_options")
 	return resolved_card
+
+
+func _replace_option(card: Dictionary, option_id: String, replacement: Dictionary) -> void:
+	if option_id.is_empty() || replacement.is_empty():
+		return
+	var options: Array = card.get("options", [])
+	for index in range(options.size()):
+		if str(options[index].get("id", "")) == option_id:
+			options[index] = replacement.duplicate(true)
+			return
 
 
 func _has_valid_card_type(card: Dictionary, path: String) -> bool:
@@ -177,14 +217,24 @@ func can_apply_effects(game, effects: Dictionary) -> bool:
 	return true
 
 
-func can_choose_option(game, option: Dictionary) -> bool:
-	if !can_apply_effects(game, option.get("effects", {})):
+func can_choose_option(
+	game,
+	option: Dictionary,
+	effective_effects: Dictionary = {}
+) -> bool:
+	var effects := _get_choice_effects(option, effective_effects)
+	if !can_apply_effects(game, effects):
 		return false
 	return _meets_option_requirements(game, option.get("requirements", {}))
 
 
-func get_option_lock_reason(game, option: Dictionary) -> String:
-	if !can_apply_effects(game, option.get("effects", {})):
+func get_option_lock_reason(
+	game,
+	option: Dictionary,
+	effective_effects: Dictionary = {}
+) -> String:
+	var effects := _get_choice_effects(option, effective_effects)
+	if !can_apply_effects(game, effects):
 		return "You do not have enough Gold to choose this."
 	if !_meets_option_requirements(game, option.get("requirements", {})):
 		return str(option.get(
@@ -192,6 +242,12 @@ func get_option_lock_reason(game, option: Dictionary) -> String:
 			"Your earlier decisions did not prepare this path."
 		))
 	return ""
+
+
+func _get_choice_effects(option: Dictionary, effective_effects: Dictionary) -> Dictionary:
+	if !effective_effects.is_empty():
+		return effective_effects
+	return option.get("effects", {})
 
 
 func _meets_option_requirements(game, requirements: Dictionary) -> bool:
@@ -232,6 +288,8 @@ func apply_effects(game, effects: Dictionary):
 			"remove_flags":
 				for flag in effects[key]:
 					game.flags.erase(flag)
+			"unlock_relic":
+				continue
 			_:
 				game.set(
 					key,

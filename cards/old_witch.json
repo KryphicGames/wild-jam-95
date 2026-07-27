@@ -5,9 +5,11 @@
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
+  "tags": ["wilderness", "magic"],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_heroes": ["witch"]}
   },
   "options": [
     {
@@ -54,10 +56,8 @@
         "greed": -5,
         "popularity": 10,
         "add_flags": [
-          "active_quest",
-          "witch_quest",
           "refused_witch",
-          "witch_finale_ready"
+          "witch_path_closed"
         ],
         "remove_flags": []
       }

@@ -1,0 +1,81 @@
+{
+  "id": "noble_legacy_finale",
+  "title": "The Hall of Oaths",
+  "description": "Every claimant stands beneath the cracked royal seal. Your word will determine the realm's next age.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [
+      "noble_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Restore the Crown",
+      "description": "Return the realm to lawful rule under binding promises of reform.",
+      "image": "",
+      "result": "Return the realm to lawful rule under binding promises of reform.",
+      "effects": {
+        "gold": -20,
+        "greed": -10,
+        "popularity": 45,
+        "add_flags": [
+          "noble_crown_restored"
+        ],
+        "remove_flags": [
+          "noble_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_2",
+      "title": "Found a Council",
+      "description": "Replace the empty throne with voices drawn from every province.",
+      "image": "",
+      "result": "Replace the empty throne with voices drawn from every province.",
+      "effects": {
+        "gold": -10,
+        "greed": -15,
+        "popularity": 35,
+        "add_flags": [
+          "noble_council_founded"
+        ],
+        "remove_flags": [
+          "noble_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_3",
+      "title": "Claim the Crown",
+      "description": "Declare that only your authority can end the uncertainty.",
+      "image": "",
+      "result": "Declare that only your authority can end the uncertainty.",
+      "effects": {
+        "gold": 40,
+        "greed": 25,
+        "popularity": -10,
+        "add_flags": [
+          "noble_crown_claimed"
+        ],
+        "remove_flags": [
+          "noble_legacy_quest",
+          "active_quest"
+        ]
+      }
+    }
+  ]
+}

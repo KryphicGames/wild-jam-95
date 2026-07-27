@@ -5,9 +5,32 @@
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": ["wilderness", "magic"],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["shrine_candle"]}
+  },
+  "hero_options": {
+    "hero_witch": {
+      "replace": "search_shrine",
+      "option": {
+            "id": "speak_to_the_presence",
+            "title": "Speak to the Presence",
+            "description": "Address the watcher by the old name hidden beneath the shrine stones.",
+            "image": "",
+            "effects": {
+                  "gold": 10,
+                  "greed": 10,
+                  "popularity": 5,
+                  "add_flags": [
+                        "honored_shrine",
+                        "witch_spoke_to_shrine"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
   },
   "options": [
     {

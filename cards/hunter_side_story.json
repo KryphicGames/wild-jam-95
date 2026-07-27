@@ -1,0 +1,67 @@
+{
+  "id": "hunter_side_story",
+  "title": "The Broken Snare",
+  "description": "A snare has been cut from the inside, and the tracks around it belong to both boots and paws.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Intervene Openly",
+      "description": "Place your name and resources behind a direct solution.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "hunter_side_helped"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Make a Quiet Bargain",
+      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "hunter_side_bargained"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Leave a Sign",
+      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_side_left"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

@@ -65,13 +65,28 @@ text = "Choice description"
 scroll_active = false
 autowrap_mode = 2
 
-[node name="Effects" type="Label" parent="Margin/Contents"]
+[node name="Effects" type="RichTextLabel" parent="Margin/Contents"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
 text = "Gain 10 Popularity"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ModifierSpacer" type="Control" parent="Margin/Contents"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Modifiers" type="RichTextLabel" parent="Margin/Contents"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 autowrap_mode = 2
 
 [node name="LockedReason" type="Label" parent="Margin/Contents"]

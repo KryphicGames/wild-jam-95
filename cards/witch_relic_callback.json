@@ -1,0 +1,81 @@
+{
+  "id": "witch_relic_callback",
+  "title": "The Fourth Voice",
+  "description": "Beyond the thorns, a fourth voice offers no promise at all—only a charm and its consequences.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "magic",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "witch_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "witch"
+      ],
+      "not_relics": [
+        "blackthorn_charm"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Take the Blackthorn Charm",
+      "description": "Accept a charm that turns dangerous desire into opportunity.",
+      "image": "",
+      "result": "Accept a charm that turns dangerous desire into opportunity.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "witch_relic_claimed"
+        ],
+        "remove_flags": [
+          "witch_relic_pursued"
+        ],
+        "unlock_relic": "blackthorn_charm"
+      }
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Take Only the Lesson",
+      "description": "Leave the object behind but carry its meaning with you.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "witch_relic_lesson"
+        ],
+        "remove_flags": [
+          "witch_relic_pursued"
+        ]
+      }
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Reject the Price",
+      "description": "End the encounter before its bargain becomes part of you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "witch_relic_rejected"
+        ],
+        "remove_flags": [
+          "witch_relic_pursued"
+        ]
+      }
+    }
+  ]
+}

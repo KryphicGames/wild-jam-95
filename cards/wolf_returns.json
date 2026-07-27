@@ -5,10 +5,12 @@
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": ["wilderness"],
   "trigger": {
     "flags": [],
     "any_flags": ["saved_wolf", "ignored_wolf", "killed_wolf"],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["wolf_token"], "not_heroes": ["hunter"]}
   },
   "variants": {
     "saved_wolf": {
@@ -30,10 +32,13 @@
       "title": "Offer Peace",
       "description": "Lower your hands and trust that mercy can still be understood.",
       "image": "",
+      "requirements": {"flags": ["saved_wolf"]},
+      "locked_reason": "The pack offers its token only because you saved the wounded wolf.",
       "effects": {
         "gold": 0,
         "greed": -5,
         "popularity": 15,
+        "unlock_relic": "wolf_token",
         "add_flags": ["wolf_pack_allies"],
         "remove_flags": []
       }

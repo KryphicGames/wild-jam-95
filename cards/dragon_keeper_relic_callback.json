@@ -1,0 +1,81 @@
+{
+  "id": "dragon_keeper_relic_callback",
+  "title": "A Gift, Not a Trophy",
+  "description": "The elder dragon wakes and asks why you followed the fallen scale.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "dragon_keeper_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ],
+      "not_relics": [
+        "dragon_scale"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Ask for the Scale",
+      "description": "Refuse to cut it free and receive it only when the dragon offers it willingly.",
+      "image": "",
+      "result": "Refuse to cut it free and receive it only when the dragon offers it willingly.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "dragon_keeper_relic_claimed"
+        ],
+        "remove_flags": [
+          "dragon_keeper_relic_pursued"
+        ],
+        "unlock_relic": "dragon_scale"
+      }
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Take Only the Lesson",
+      "description": "Leave the object behind but carry its meaning with you.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "dragon_keeper_relic_lesson"
+        ],
+        "remove_flags": [
+          "dragon_keeper_relic_pursued"
+        ]
+      }
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Reject the Price",
+      "description": "End the encounter before its bargain becomes part of you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "dragon_keeper_relic_rejected"
+        ],
+        "remove_flags": [
+          "dragon_keeper_relic_pursued"
+        ]
+      }
+    }
+  ]
+}

@@ -5,9 +5,32 @@
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": ["wilderness"],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["wolf_token"], "not_heroes": ["hunter"]}
+  },
+  "hero_options": {
+    "hero_healer": {
+      "replace": "kill_wolf",
+      "option": {
+            "id": "treat_the_deep_wound",
+            "title": "Treat the Deep Wound",
+            "description": "Use rare medicine to save the wolf without demanding that it trust you first.",
+            "image": "",
+            "effects": {
+                  "gold": -5,
+                  "greed": -15,
+                  "popularity": 30,
+                  "add_flags": [
+                        "saved_wolf",
+                        "healer_wolf_treated"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
   },
   "options": [
     {

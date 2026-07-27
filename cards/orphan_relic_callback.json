@@ -1,0 +1,80 @@
+{
+  "id": "orphan_relic_callback",
+  "title": "The Family It Chose",
+  "description": "The locket leads you to people who each believed they were its only owner.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "community"
+  ],
+  "trigger": {
+    "flags": [
+      "orphan_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "orphan"
+      ],
+      "not_relics": [
+        "family_locket"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Place Everyone Inside",
+      "description": "Fill the locket with a tiny painted gathering rather than a single portrait.",
+      "image": "",
+      "result": "Fill the locket with a tiny painted gathering rather than a single portrait.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "orphan_relic_claimed"
+        ],
+        "remove_flags": [
+          "orphan_relic_pursued"
+        ],
+        "unlock_relic": "family_locket"
+      }
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Take Only the Lesson",
+      "description": "Leave the object behind but carry its meaning with you.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "orphan_relic_lesson"
+        ],
+        "remove_flags": [
+          "orphan_relic_pursued"
+        ]
+      }
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Reject the Price",
+      "description": "End the encounter before its bargain becomes part of you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "orphan_relic_rejected"
+        ],
+        "remove_flags": [
+          "orphan_relic_pursued"
+        ]
+      }
+    }
+  ]
+}

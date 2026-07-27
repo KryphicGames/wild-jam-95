@@ -9,6 +9,26 @@
     "flags": [],
     "not_flags": []
   },
+  "hero_options": {
+    "hero_orphan": {
+      "replace": "walk_away",
+      "option": {
+            "id": "answer_in_street_sign",
+            "title": "Answer in Street Sign",
+            "description": "Leave a signal promising help while warning whoever is watching that you understand the trap.",
+            "image": "",
+            "effects": {
+                  "gold": 5,
+                  "greed": -5,
+                  "popularity": 20,
+                  "add_flags": [
+                        "orphan_warning_left"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
+  },
   "options": [
     {
       "id": "save_traveler",

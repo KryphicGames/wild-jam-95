@@ -12,7 +12,8 @@
       "gave_orphan_gold",
       "ignored_orphan"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["travelers_ribbon"], "not_heroes": ["orphan"]}
   },
   "variants": {
     "helped_orphan": {
@@ -34,10 +35,13 @@
       "title": "Offer Them a Place",
       "description": "Make room beside your fire and prove that this meeting can end differently.",
       "image": "",
+      "requirements": {"flags": ["helped_orphan"]},
+      "locked_reason": "The child will accept a lasting place only after you stayed to help them.",
       "effects": {
         "gold": -10,
         "greed": -5,
         "popularity": 15,
+        "unlock_relic": "travelers_ribbon",
         "add_flags": ["orphan_bond"],
         "remove_flags": []
       }

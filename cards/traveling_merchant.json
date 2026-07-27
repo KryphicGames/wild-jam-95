@@ -7,7 +7,28 @@
   "card_type": "standalone",
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["merchants_ledger"]}
+  },
+  "hero_options": {
+    "hero_outcast": {
+      "replace": "buy_supplies",
+      "option": {
+            "id": "use_underworld_credit",
+            "title": "Use Underworld Credit",
+            "description": "The merchant recognizes a mark honored in places respectable traders deny visiting.",
+            "image": "",
+            "effects": {
+                  "gold": 20,
+                  "greed": 10,
+                  "popularity": -5,
+                  "add_flags": [
+                        "outcast_credit_called"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
   },
   "options": [
     {

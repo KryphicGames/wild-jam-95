@@ -5,9 +5,30 @@
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": ["wilderness"],
   "trigger": {
     "flags": [],
     "not_flags": []
+  },
+  "hero_options": {
+    "hero_hunter": {
+      "replace": "pay_boatman",
+      "option": {
+            "id": "find_the_game_trail",
+            "title": "Find the Game Trail",
+            "description": "Follow animal tracks to a safe crossing no road builder ever noticed.",
+            "image": "",
+            "effects": {
+                  "gold": 10,
+                  "greed": 0,
+                  "popularity": 10,
+                  "add_flags": [
+                        "hunter_found_crossing"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
   },
   "options": [
     {

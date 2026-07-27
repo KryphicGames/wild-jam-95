@@ -5,11 +5,13 @@
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
+  "tags": ["wilderness", "dragon"],
   "trigger": {
     "flags": [
       "kept_dragon_egg"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_heroes": ["dragon_keeper"]}
   },
   "options": [
     {

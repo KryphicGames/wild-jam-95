@@ -7,7 +7,8 @@
   "card_type": "standalone",
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["travelers_ribbon"], "not_heroes": ["orphan"]}
   },
   "options": [
     {

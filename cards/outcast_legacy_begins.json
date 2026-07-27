@@ -1,0 +1,71 @@
+{
+  "id": "outcast_legacy_begins",
+  "title": "The City Beneath the Road",
+  "description": "A map scratched onto prison tin reveals a city hidden beneath the old imperial road, where exiles have built a kingdom from everything the surface discarded.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "tags": [
+    "underworld"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_outcast"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "outcast"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Follow the Hidden Mile",
+      "description": "Enter the tunnels and learn what kind of kingdom grows without laws.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "outcast_legacy_quest",
+          "outcast_legacy_committed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "close_this_path",
+      "title": "Bring the Matter to a Close",
+      "description": "Choose a final answer now and leave this path for another legend.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "outcast_legacy_declined"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Offer Limited Help",
+      "description": "Help with the immediate danger without accepting the greater calling.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "outcast_legacy_limited_help"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

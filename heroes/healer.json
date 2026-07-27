@@ -1,0 +1,17 @@
+{
+  "id": "healer",
+  "title": "The Healer",
+  "description": "You have crossed war roads and plague villages carrying remedies, patience, and the conviction that no life should be measured only in coin.",
+  "image": "",
+  "starting_stats": {
+    "gold": 20,
+    "greed": -10,
+    "popularity": 20
+  },
+  "starting_flags": [
+    "hero_healer"
+  ],
+  "unlock_hint": "Collect the Shrine Candle, Wolf's Token, and Traveler's Ribbon.",
+  "ability": "Caregiver: compassionate choices that cost Gold cost up to 10 less.",
+  "drawback": "Selfless Calling: Gold rewards are reduced by one quarter."
+}

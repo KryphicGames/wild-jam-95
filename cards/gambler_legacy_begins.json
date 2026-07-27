@@ -1,0 +1,71 @@
+{
+  "id": "gambler_legacy_begins",
+  "title": "The House at the End of Chance",
+  "description": "A gaming house appears where no building stood yesterday. Its owner offers a seat in a game whose stakes are entire futures.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_gambler"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Take a Seat",
+      "description": "Put your future on the table and learn who has been dealing the cards.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "gambler_legacy_quest",
+          "gambler_legacy_committed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "close_this_path",
+      "title": "Bring the Matter to a Close",
+      "description": "Choose a final answer now and leave this path for another legend.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_legacy_declined"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Offer Limited Help",
+      "description": "Help with the immediate danger without accepting the greater calling.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "gambler_legacy_limited_help"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

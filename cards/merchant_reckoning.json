@@ -8,7 +8,8 @@
   "trigger": {
     "flags": [],
     "any_flags": ["traded_fairly", "haggled_merchant", "robbed_merchant"],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_relics": ["merchants_ledger"]}
   },
   "variants": {
     "traded_fairly": {
@@ -47,6 +48,7 @@
         "gold": 35,
         "greed": 15,
         "popularity": -5,
+        "unlock_relic": "merchants_ledger",
         "add_flags": ["merchant_favor_claimed"],
         "remove_flags": []
       }

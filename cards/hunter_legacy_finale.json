@@ -1,0 +1,81 @@
+{
+  "id": "hunter_legacy_finale",
+  "title": "The Heart of the Wild Hunt",
+  "description": "At the forest's heart, the beast reveals itself as guardian, predator, and prisoner all at once.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "hunter_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Free the Guardian",
+      "description": "Break the old chains and accept responsibility for what the beast protects.",
+      "image": "",
+      "result": "Break the old chains and accept responsibility for what the beast protects.",
+      "effects": {
+        "gold": 10,
+        "greed": -15,
+        "popularity": 30,
+        "add_flags": [
+          "hunter_wild_guardian"
+        ],
+        "remove_flags": [
+          "hunter_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_2",
+      "title": "Take the Great Trophy",
+      "description": "Bring down the impossible quarry and return with proof.",
+      "image": "",
+      "result": "Bring down the impossible quarry and return with proof.",
+      "effects": {
+        "gold": 60,
+        "greed": 25,
+        "popularity": 10,
+        "add_flags": [
+          "hunter_great_trophy"
+        ],
+        "remove_flags": [
+          "hunter_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_3",
+      "title": "Make a Truce",
+      "description": "Draw a boundary that both village and wilderness must honor.",
+      "image": "",
+      "result": "Draw a boundary that both village and wilderness must honor.",
+      "effects": {
+        "gold": 20,
+        "greed": -5,
+        "popularity": 25,
+        "add_flags": [
+          "hunter_truce"
+        ],
+        "remove_flags": [
+          "hunter_legacy_quest",
+          "active_quest"
+        ]
+      }
+    }
+  ]
+}

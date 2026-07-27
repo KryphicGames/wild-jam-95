@@ -15,6 +15,12 @@ The configuration is saved to `user://settings.cfg`. Audio and accessibility
 changes save immediately. Display changes are previewed and only saved after the
 player confirms them; an unconfirmed preview automatically reverts.
 
+Game progression is intentionally separate from preferences. **Reset Game
+Progress** removes `user://progression.cfg` and the legacy ending collection
+after an explicit warning, while preserving `user://settings.cfg`. This resets
+relics, endings, and future hero or card unlocks without changing accessibility,
+audio, or display choices.
+
 ## Audio Routing
 
 `default_bus_layout.tres` defines the `Master`, `Music`, and `SFX` buses.

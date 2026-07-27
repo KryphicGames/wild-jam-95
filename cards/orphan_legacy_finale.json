@@ -1,0 +1,81 @@
+{
+  "id": "orphan_legacy_finale",
+  "title": "The Night of a Hundred Knocks",
+  "description": "People from every earlier kindness arrive as the manor faces its final threat.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "tags": [
+    "community"
+  ],
+  "trigger": {
+    "flags": [
+      "orphan_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "orphan"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Keep Every Door Open",
+      "description": "Turn the manor into a permanent refuge supported by the people it saved.",
+      "image": "",
+      "result": "Turn the manor into a permanent refuge supported by the people it saved.",
+      "effects": {
+        "gold": -30,
+        "greed": -20,
+        "popularity": 50,
+        "add_flags": [
+          "orphan_found_family"
+        ],
+        "remove_flags": [
+          "orphan_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_2",
+      "title": "Hide the Household",
+      "description": "Erase the manor from maps and keep its family safe in secrecy.",
+      "image": "",
+      "result": "Erase the manor from maps and keep its family safe in secrecy.",
+      "effects": {
+        "gold": 0,
+        "greed": -10,
+        "popularity": 15,
+        "add_flags": [
+          "orphan_hidden_home"
+        ],
+        "remove_flags": [
+          "orphan_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_3",
+      "title": "Take the Family on the Road",
+      "description": "Abandon the walls and make the traveling company itself their home.",
+      "image": "",
+      "result": "Abandon the walls and make the traveling company itself their home.",
+      "effects": {
+        "gold": 20,
+        "greed": -5,
+        "popularity": 25,
+        "add_flags": [
+          "orphan_road_family"
+        ],
+        "remove_flags": [
+          "orphan_legacy_quest",
+          "active_quest"
+        ]
+      }
+    }
+  ]
+}

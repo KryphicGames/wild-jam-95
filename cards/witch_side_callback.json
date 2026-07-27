@@ -1,0 +1,87 @@
+{
+  "id": "witch_side_callback",
+  "title": "Black Feathers at Dawn",
+  "description": "The crow returns with a secret taken from someone who believed themselves untouchable.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "magic",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "witch_side_helped",
+      "witch_side_bargained",
+      "witch_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "witch"
+      ]
+    }
+  },
+  "variants": {
+    "witch_side_helped": {
+      "title": "Black Feathers at Dawn",
+      "description": "The crow returns with a secret taken from someone who believed themselves untouchable. They remember that you intervened without hiding."
+    },
+    "witch_side_bargained": {
+      "title": "Black Feathers at Dawn",
+      "description": "The crow returns with a secret taken from someone who believed themselves untouchable. The bargain you made has acquired new terms."
+    },
+    "witch_side_left": {
+      "title": "Black Feathers at Dawn",
+      "description": "The crow returns with a secret taken from someone who believed themselves untouchable. The sign you left was understood by exactly the right person."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Honor the Connection",
+      "description": "Treat this return as the beginning of a lasting bond.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "witch_side_bonded"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Accept Their Reward",
+      "description": "Let the story end with a practical expression of gratitude.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "witch_side_rewarded"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Send Them Forward",
+      "description": "Ask them to carry what they learned into someone else's story.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "witch_side_released"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

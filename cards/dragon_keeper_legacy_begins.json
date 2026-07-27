@@ -1,0 +1,72 @@
+{
+  "id": "dragon_keeper_legacy_begins",
+  "title": "The Dying Sky-Elder",
+  "description": "An ancient dragon falls from the clouds, carrying an entire mountain ecosystem upon its back.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_dragon_keeper"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Climb onto the Elder",
+      "description": "Find what is killing the dragon before it crashes into the valley.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "dragon_keeper_legacy_quest",
+          "dragon_keeper_legacy_committed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "close_this_path",
+      "title": "Bring the Matter to a Close",
+      "description": "Choose a final answer now and leave this path for another legend.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "dragon_keeper_legacy_declined"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Offer Limited Help",
+      "description": "Help with the immediate danger without accepting the greater calling.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "dragon_keeper_legacy_limited_help"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

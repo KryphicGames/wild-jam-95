@@ -1,0 +1,87 @@
+{
+  "id": "dragon_keeper_side_callback",
+  "title": "Smoke over the Camp",
+  "description": "The trail ends at a poacher camp where captives and hunters are both waiting.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "dragon_keeper_side_helped",
+      "dragon_keeper_side_bargained",
+      "dragon_keeper_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ]
+    }
+  },
+  "variants": {
+    "dragon_keeper_side_helped": {
+      "title": "Smoke over the Camp",
+      "description": "The trail ends at a poacher camp where captives and hunters are both waiting. They remember that you intervened without hiding."
+    },
+    "dragon_keeper_side_bargained": {
+      "title": "Smoke over the Camp",
+      "description": "The trail ends at a poacher camp where captives and hunters are both waiting. The bargain you made has acquired new terms."
+    },
+    "dragon_keeper_side_left": {
+      "title": "Smoke over the Camp",
+      "description": "The trail ends at a poacher camp where captives and hunters are both waiting. The sign you left was understood by exactly the right person."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Honor the Connection",
+      "description": "Treat this return as the beginning of a lasting bond.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "dragon_keeper_side_bonded"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Accept Their Reward",
+      "description": "Let the story end with a practical expression of gratitude.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "dragon_keeper_side_rewarded"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Send Them Forward",
+      "description": "Ask them to carry what they learned into someone else's story.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "dragon_keeper_side_released"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

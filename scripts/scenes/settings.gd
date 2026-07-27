@@ -27,12 +27,14 @@ const RESOLUTIONS := [
 @onready var reduced_motion: CheckButton = $Content/Layout/Tabs/Accessibility/Rows/ReducedMotion/Check
 @onready var animation_speed: OptionButton = $Content/Layout/Tabs/Accessibility/Rows/AnimationSpeed/Option
 @onready var reset_button: Button = $Content/Layout/Footer/ResetAll
+@onready var reset_progress_button: Button = $Content/Layout/Footer/ResetProgress
 @onready var music_player: AudioStreamPlayer = $Music
 @onready var fade_player: AnimationPlayer = $Fade/AnimationPlayer
 @onready var fade_rect: ColorRect = $Fade
 @onready var display_confirmation: ConfirmationDialog = $DisplayConfirmation
 @onready var display_countdown: Timer = $DisplayCountdown
 @onready var reset_confirmation: ConfirmationDialog = $ResetConfirmation
+@onready var progress_reset_confirmation: ConfirmationDialog = $ProgressResetConfirmation
 
 var _syncing_controls := false
 var _navigation_in_progress := false
@@ -50,7 +52,11 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if display_confirmation.visible || reset_confirmation.visible:
+	if (
+		display_confirmation.visible
+		|| reset_confirmation.visible
+		|| progress_reset_confirmation.visible
+	):
 		return
 	if event.is_action_pressed("ui_cancel") && !_navigation_in_progress:
 		get_viewport().set_input_as_handled()
@@ -100,6 +106,8 @@ func _connect_controls() -> void:
 	tabs.tab_changed.connect(_on_tab_changed)
 	reset_button.pressed.connect(reset_confirmation.popup_centered)
 	reset_confirmation.confirmed.connect(_on_reset_confirmed)
+	reset_progress_button.pressed.connect(progress_reset_confirmation.popup_centered)
+	progress_reset_confirmation.confirmed.connect(_on_progress_reset_confirmed)
 
 
 func _sync_controls_from_settings() -> void:
@@ -231,6 +239,13 @@ func _on_reset_confirmed() -> void:
 	master_slider.grab_focus()
 
 
+func _on_progress_reset_confirmed() -> void:
+	if ProgressionManager.reset_all_progress():
+		HeroLoader.clear_selection()
+		RelicManager.clear_selection()
+	reset_progress_button.grab_focus()
+
+
 func _on_back_pressed() -> void:
 	if _navigation_in_progress:
 		return
@@ -245,6 +260,7 @@ func _on_back_pressed() -> void:
 func _set_controls_enabled(enabled: bool) -> void:
 	back_button.disabled = !enabled
 	reset_button.disabled = !enabled
+	reset_progress_button.disabled = !enabled
 	tabs.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
 
 

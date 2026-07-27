@@ -1,0 +1,70 @@
+{
+  "id": "gambler_relic_story",
+  "title": "The Die with Seven Faces",
+  "description": "A bone die shows a seventh face only when no one else is looking.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ],
+      "not_relics": [
+        "loaded_die"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Follow Its Story",
+      "description": "Accept the uncertainty and discover where the relic came from.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_relic_pursued"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Study It from Afar",
+      "description": "Learn what you safely can without becoming part of its story.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "gambler_relic_observed"
+        ],
+        "remove_flags": []
+      }
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Leave It Undisturbed",
+      "description": "Some objects should be allowed to wait for another traveler.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_relic_bypassed"
+        ],
+        "remove_flags": []
+      }
+    }
+  ]
+}

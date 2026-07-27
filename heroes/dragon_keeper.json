@@ -1,0 +1,17 @@
+{
+  "id": "dragon_keeper",
+  "title": "The Dragon Keeper",
+  "description": "You know that dragons are neither weapons nor monsters, though convincing everyone else may take a lifetime. Your companion's shadow follows every road.",
+  "image": "",
+  "starting_stats": {
+    "gold": 20,
+    "greed": 0,
+    "popularity": -5
+  },
+  "starting_flags": [
+    "hero_dragon_keeper"
+  ],
+  "unlock_hint": "Defend the colossal dragon or become its master.",
+  "ability": "Draconic Bond: dragon events reduce Greed and grant additional Popularity.",
+  "drawback": "Costly Companion: non-dragon choices that cost Gold cost 5 more."
+}

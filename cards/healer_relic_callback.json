@@ -1,0 +1,80 @@
+{
+  "id": "healer_relic_callback",
+  "title": "The Midnight Garden",
+  "description": "The flowers open beneath the moon, but gathering them requires giving up something you meant to keep.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [
+      "healer_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ],
+      "not_relics": [
+        "healers_satchel"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Fill the Satchel",
+      "description": "Use the midnight flowers to restore the old healer's satchel.",
+      "image": "",
+      "result": "Use the midnight flowers to restore the old healer's satchel.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "healer_relic_claimed"
+        ],
+        "remove_flags": [
+          "healer_relic_pursued"
+        ],
+        "unlock_relic": "healers_satchel"
+      }
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Take Only the Lesson",
+      "description": "Leave the object behind but carry its meaning with you.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "healer_relic_lesson"
+        ],
+        "remove_flags": [
+          "healer_relic_pursued"
+        ]
+      }
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Reject the Price",
+      "description": "End the encounter before its bargain becomes part of you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "healer_relic_rejected"
+        ],
+        "remove_flags": [
+          "healer_relic_pursued"
+        ]
+      }
+    }
+  ]
+}

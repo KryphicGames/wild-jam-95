@@ -5,11 +5,13 @@
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
+  "tags": ["magic"],
   "trigger": {
     "flags": [
       "stole_spellbook"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {"not_heroes": ["witch"]}
   },
   "options": [
     {

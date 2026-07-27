@@ -1,0 +1,81 @@
+{
+  "id": "gambler_legacy_finale",
+  "title": "The Final Hand",
+  "description": "Only one hand remains. Winning, cheating, or walking away will each create a different world.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [
+      "gambler_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Play the Perfect Hand",
+      "description": "Trust the impossible odds and take everything fate placed on the table.",
+      "image": "",
+      "result": "Trust the impossible odds and take everything fate placed on the table.",
+      "effects": {
+        "gold": 80,
+        "greed": 30,
+        "popularity": 15,
+        "add_flags": [
+          "gambler_fate_won"
+        ],
+        "remove_flags": [
+          "gambler_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_2",
+      "title": "Expose the Dealer",
+      "description": "Reveal how the house has been stealing futures from its guests.",
+      "image": "",
+      "result": "Reveal how the house has been stealing futures from its guests.",
+      "effects": {
+        "gold": 20,
+        "greed": -10,
+        "popularity": 35,
+        "add_flags": [
+          "gambler_house_broken"
+        ],
+        "remove_flags": [
+          "gambler_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_3",
+      "title": "Fold the Winning Hand",
+      "description": "Leave while holding victory and prove the game no longer owns you.",
+      "image": "",
+      "result": "Leave while holding victory and prove the game no longer owns you.",
+      "effects": {
+        "gold": 10,
+        "greed": -20,
+        "popularity": 20,
+        "add_flags": [
+          "gambler_walked_away"
+        ],
+        "remove_flags": [
+          "gambler_legacy_quest",
+          "active_quest"
+        ]
+      }
+    }
+  ]
+}

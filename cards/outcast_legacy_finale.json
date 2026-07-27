@@ -1,0 +1,81 @@
+{
+  "id": "outcast_legacy_finale",
+  "title": "The Throne of Cinders",
+  "description": "The city below is divided between those who want a ruler, those who want freedom, and those who want the tunnels sealed forever.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "tags": [
+    "underworld"
+  ],
+  "trigger": {
+    "flags": [
+      "outcast_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "outcast"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Take the Cinder Throne",
+      "description": "Rule the forgotten city and make its enemies remember what they cast away.",
+      "image": "",
+      "result": "Rule the forgotten city and make its enemies remember what they cast away.",
+      "effects": {
+        "gold": 45,
+        "greed": 20,
+        "popularity": -20,
+        "add_flags": [
+          "outcast_king_below"
+        ],
+        "remove_flags": [
+          "outcast_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_2",
+      "title": "Break the Throne",
+      "description": "Leave the city free, bound by mutual debts rather than another crown.",
+      "image": "",
+      "result": "Leave the city free, bound by mutual debts rather than another crown.",
+      "effects": {
+        "gold": 10,
+        "greed": -15,
+        "popularity": 30,
+        "add_flags": [
+          "outcast_free_roads"
+        ],
+        "remove_flags": [
+          "outcast_legacy_quest",
+          "active_quest"
+        ]
+      }
+    },
+    {
+      "id": "ending_3",
+      "title": "Seal the Hidden Mile",
+      "description": "Close the road before the city and surface can destroy one another.",
+      "image": "",
+      "result": "Close the road before the city and surface can destroy one another.",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "outcast_city_sealed"
+        ],
+        "remove_flags": [
+          "outcast_legacy_quest",
+          "active_quest"
+        ]
+      }
+    }
+  ]
+}

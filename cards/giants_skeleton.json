@@ -5,9 +5,30 @@
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": ["wilderness"],
   "trigger": {
     "flags": [],
     "not_flags": []
+  },
+  "hero_options": {
+    "hero_dragon_keeper": {
+      "replace": "take_weapon",
+      "option": {
+            "id": "read_the_dragon_marks",
+            "title": "Read the Dragon Marks",
+            "description": "Recognize that the giant died protecting a dragon nest and preserve the warning carved into its bones.",
+            "image": "",
+            "effects": {
+                  "gold": 5,
+                  "greed": -10,
+                  "popularity": 20,
+                  "add_flags": [
+                        "dragon_keeper_read_marks"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
   },
   "options": [
     {

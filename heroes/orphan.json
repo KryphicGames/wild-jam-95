@@ -1,0 +1,17 @@
+{
+  "id": "orphan",
+  "title": "The Orphan",
+  "description": "You grew up learning which doors remained open after dark and which strangers kept their promises. Every familiar face can become part of a family.",
+  "image": "",
+  "starting_stats": {
+    "gold": 10,
+    "greed": -5,
+    "popularity": 5
+  },
+  "starting_flags": [
+    "hero_orphan"
+  ],
+  "unlock_hint": "Offer the returning orphan a permanent place beside you.",
+  "ability": "Remembered Faces: callback events grant 10 additional Gold and 5 Popularity.",
+  "drawback": "Empty Pockets: you begin with very little Gold."
+}

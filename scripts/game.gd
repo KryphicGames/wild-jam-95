@@ -40,6 +40,9 @@ var _deal_animation_in_progress := false
 var _choice_history: Array[Dictionary] = []
 var _legend_builder := LegendBuilder.new()
 var _ending_collection := EndingCollectionStore.new()
+var _relics := RunRelicController.new()
+var _hero_ability := HeroAbilityController.new()
+var _hero_unlocks := HeroUnlockEvaluator.new()
 
 
 func _ready():
@@ -52,8 +55,10 @@ func _ready():
 	leave_run_confirmation.confirmed.connect(_on_leave_run_confirmed)
 	if !_initialize_hero():
 		return
+	_relics.initialize(RelicManager.get_selected_relic_ids())
+	_hero_ability.initialize(str(current_hero.id))
 	hero_card_view.present(current_hero, gold, greed, popularity)
-	legend_traits_view.present(flags)
+	_refresh_legend_panel()
 	CardLoader.load_cards()
 	await next_card()
 
@@ -103,9 +108,25 @@ func next_card() -> void:
 			option_card_views[index].clear_option()
 			continue
 		var option: Dictionary = options[index]
-		var is_available := CardLoader.can_choose_option(self, option)
-		var locked_reason := CardLoader.get_option_lock_reason(self, option)
-		await option_card_views[index].present(option, is_available, locked_reason)
+		var hero_preview := _hero_ability.preview_choice(current_card, option)
+		var preview := _relics.preview_choice(current_card, option, hero_preview.effects)
+		var effective_effects: Dictionary = preview.effects
+		var modifier_notes: Array = []
+		modifier_notes.append_array(hero_preview.notes)
+		modifier_notes.append_array(preview.notes)
+		var is_available := CardLoader.can_choose_option(
+			self, option, effective_effects
+		)
+		var locked_reason := CardLoader.get_option_lock_reason(
+			self, option, effective_effects
+		)
+		await option_card_views[index].present(
+			option,
+			is_available,
+			locked_reason,
+			effective_effects,
+			modifier_notes
+		)
 		option_card_views[index].set_input_enabled(false)
 		option_card_views[index].prepare_face_down(
 			gameplay_layout.get_option_draw_origin(),
@@ -168,7 +189,10 @@ func choose(option_id: String) -> bool:
 		var option: Dictionary = options[option_index]
 		if option.id != option_id:
 			continue
-		if !CardLoader.can_choose_option(self, option):
+		var hero_preview := _hero_ability.preview_choice(current_card, option)
+		var preview := _relics.preview_choice(current_card, option, hero_preview.effects)
+		var effective_effects: Dictionary = preview.effects
+		if !CardLoader.can_choose_option(self, option, effective_effects):
 			Log.Warn(
 				"The player cannot choose option '" + option_id + "'.",
 				loggerPrefix
@@ -182,9 +206,12 @@ func choose(option_id: String) -> bool:
 			"option_title": str(option.get("title", "Unknown Choice"))
 		})
 		AudioManager.play(CHOICE_SFX, AudioManager.Audio.UI, -12.0)
-		CardLoader.apply_effects(self, option.effects)
+		CardLoader.apply_effects(self, effective_effects)
+		_relics.commit_choice(preview)
+		var discovery := _relics.discover_from_effects(option.effects)
+		var unlocked_heroes := _hero_unlocks.evaluate(self, completed_finale)
 		hero_card_view.refresh_stats(gold, greed, popularity)
-		legend_traits_view.present(flags)
+		_refresh_legend_panel()
 		for option_card_view in option_card_views:
 			option_card_view.begin_dismiss()
 		Log.Info("", loggerPrefix)
@@ -192,7 +219,26 @@ func choose(option_id: String) -> bool:
 		Log.Info("Greed:" + str(greed), loggerPrefix)
 		Log.Info("Popularity:" + str(popularity), loggerPrefix)
 		Log.Info("Flags:" + str(flags), loggerPrefix)
-		await event_card_view.present_choice_result(option)
+		var result_option := option.duplicate(true)
+		result_option["effects"] = effective_effects
+		if !discovery.is_empty():
+			var definition: Dictionary = discovery.definition
+			var unlock_text := "Relic unlocked: " + str(definition.title) + "."
+			if bool(discovery.became_active):
+				unlock_text += " It joins this journey as your bonus relic."
+			else:
+				unlock_text += " It will be available when preparing your next journey."
+			result_option["relic_unlock_text"] = unlock_text
+		if !unlocked_heroes.is_empty():
+			var hero_names: Array[String] = []
+			for unlocked_hero_id in unlocked_heroes:
+				var unlocked_hero := HeroLoader.get_hero(unlocked_hero_id)
+				hero_names.append(str(unlocked_hero.get("title", unlocked_hero_id)))
+			result_option["hero_unlock_text"] = (
+				"New hero unlocked: " + ", ".join(hero_names)
+				+ ". Their stories are now part of Living Legends."
+			)
+		await event_card_view.present_choice_result(result_option)
 		if completed_finale:
 			await get_tree().create_timer(
 				SettingsManager.get_motion_duration(0.3)
@@ -240,6 +286,10 @@ func _clear_options() -> void:
 		option_card_view.clear_option()
 
 
+func _refresh_legend_panel() -> void:
+	legend_traits_view.present(flags, _relics.get_active_relics())
+
+
 func _show_legend_summary() -> void:
 	var summary := _legend_builder.build_summary(
 		current_hero,
@@ -261,14 +311,17 @@ func _show_legend_summary() -> void:
 
 func _on_play_again_requested() -> void:
 	HeroLoader.clear_selection()
+	RelicManager.clear_selection()
 	get_tree().change_scene_to_file(HERO_SELECTION_SCENE)
 
 
 func _on_main_menu_requested() -> void:
 	HeroLoader.clear_selection()
+	RelicManager.clear_selection()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 func _on_leave_run_confirmed() -> void:
 	HeroLoader.clear_selection()
+	RelicManager.clear_selection()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

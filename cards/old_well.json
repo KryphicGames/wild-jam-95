@@ -9,6 +9,26 @@
     "flags": [],
     "not_flags": []
   },
+  "hero_options": {
+    "hero_gambler": {
+      "replace": "walk_past",
+      "option": {
+            "id": "wager_with_the_echo",
+            "title": "Wager with the Echo",
+            "description": "Call a coin toss into the darkness and demand that the well honor the result.",
+            "image": "",
+            "effects": {
+                  "gold": 45,
+                  "greed": 20,
+                  "popularity": -10,
+                  "add_flags": [
+                        "gambler_well_wager"
+                  ],
+                  "remove_flags": []
+            }
+      }
+    }
+  },
   "options": [
     {
       "id": "make_wish",

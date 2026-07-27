@@ -22,6 +22,8 @@ config/icon="res://icon.svg"
 Log="*uid://bwujdqpdk7ajr"
 SettingsManager="*res://scripts/settings/settings_manager.gd"
 AudioManager="*uid://b8g2ebupteg6p"
+ProgressionManager="*res://scripts/progression/progression_manager.gd"
+RelicManager="*res://scripts/relics/relic_manager.gd"
 CardLoader="*uid://op8gu7mqf4mf"
 HeroLoader="*res://scripts/heroes/hero_loader.gd"
 

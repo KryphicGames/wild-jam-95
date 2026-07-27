@@ -16,5 +16,8 @@
   },
   "starting_flags": [
     "hero_knight"
-  ]
+  ],
+  "unlock_hint": "Available from the beginning.",
+  "ability": "Knight's Honor: choices that gain Popularity gain 5 more.",
+  "drawback": "Bound by Duty: honorable opportunities often demand costly commitments."
 }

@@ -1,0 +1,80 @@
+{
+  "id": "hunter_relic_callback",
+  "title": "The Quarry Between Paths",
+  "description": "The compass leads to a creature standing in two places at once.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "hunter_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ],
+      "not_relics": [
+        "hunters_compass"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Spare the Impossible Quarry",
+      "description": "In gratitude, the compass finally chooses you as its north.",
+      "image": "",
+      "result": "In gratitude, the compass finally chooses you as its north.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "hunter_relic_claimed"
+        ],
+        "remove_flags": [
+          "hunter_relic_pursued"
+        ],
+        "unlock_relic": "hunters_compass"
+      }
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Take Only the Lesson",
+      "description": "Leave the object behind but carry its meaning with you.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "hunter_relic_lesson"
+        ],
+        "remove_flags": [
+          "hunter_relic_pursued"
+        ]
+      }
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Reject the Price",
+      "description": "End the encounter before its bargain becomes part of you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "hunter_relic_rejected"
+        ],
+        "remove_flags": [
+          "hunter_relic_pursued"
+        ]
+      }
+    }
+  ]
+}
