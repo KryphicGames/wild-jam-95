@@ -29,6 +29,7 @@ func play(
 
 	self.add_child(sound)
 	sound.stream = load(file)
+	sound.bus = SettingsManager.SOUND_EFFECTS_BUS
 	sound.volume_db = volume_db
 	sound.pitch_scale = pitch_scale
 	sound.finished.connect(_on_stream_finished.bind(sound))

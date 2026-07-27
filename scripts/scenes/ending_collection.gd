@@ -14,9 +14,16 @@ var _ending_collection := EndingCollectionStore.new()
 
 func _ready() -> void:
 	fade_rect.show()
-	fade_player.play("fade-in")
+	SettingsManager.play_animation(fade_player, "fade-in")
 	back_button.pressed.connect(_on_back_pressed)
 	_present_collection()
+	back_button.grab_focus()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") && !back_button.disabled:
+		get_viewport().set_input_as_handled()
+		_on_back_pressed()
 
 
 func _present_collection() -> void:
@@ -41,6 +48,6 @@ func _present_collection() -> void:
 func _on_back_pressed() -> void:
 	back_button.disabled = true
 	fade_rect.show()
-	fade_player.play("fade-out")
+	SettingsManager.play_animation(fade_player, "fade-out")
 	await fade_player.animation_finished
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

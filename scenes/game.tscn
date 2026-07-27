@@ -1,52 +1,46 @@
-[gd_scene load_steps=14 format=3 uid="uid://d3t55yyxnfb56"]
+[gd_scene load_steps=16 format=3 uid="uid://d3t55yyxnfb56"]
 
-[ext_resource type="PackedScene" uid="uid://cyk0ty5fwu5s2" path="res://components/fade.tscn" id="1_uwrxv"]
-[ext_resource type="Script" uid="uid://5m1wm6pufj05" path="res://scripts/game.gd" id="1_yqjtg"]
-[ext_resource type="Texture2D" uid="uid://nmakvgr7t5ry" path="res://assets/textures/bg.png" id="3_lnu2h"]
-[ext_resource type="Shader" uid="uid://btixtusi73vku" path="res://shaders/vignette.gdshader" id="4_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://du6vm8qttwc0n" path="res://assets/textures/tbrender_Camera_1_FullQuality.png" id="4_p57ef"]
-[ext_resource type="PackedScene" uid="uid://b3sjc2pkjs1ot" path="res://components/hero_card.tscn" id="5_iywne"]
-[ext_resource type="PackedScene" uid="uid://dxwvti6pg4hpy" path="res://components/event_card.tscn" id="7_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://cs063wp4x20em" path="res://components/right_card.tscn" id="8_gee14"]
-[ext_resource type="PackedScene" uid="uid://oh3jc0l10f4s" path="res://components/middle_card.tscn" id="9_0tnpc"]
-[ext_resource type="PackedScene" uid="uid://be6unwjlkhc2p" path="res://components/left_card.tscn" id="10_vtaks"]
-[ext_resource type="PackedScene" path="res://components/legend_summary.tscn" id="11_summary"]
-[ext_resource type="PackedScene" path="res://components/legend_traits.tscn" id="13_traits"]
+[ext_resource type="PackedScene" uid="uid://cyk0ty5fwu5s2" path="res://components/fade.tscn" id="1_fade"]
+[ext_resource type="Script" uid="uid://5m1wm6pufj05" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Texture2D" uid="uid://nmakvgr7t5ry" path="res://assets/textures/bg.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://btixtusi73vku" path="res://shaders/vignette.gdshader" id="3_vignette"]
+[ext_resource type="Texture2D" uid="uid://du6vm8qttwc0n" path="res://assets/textures/tbrender_Camera_1_FullQuality.png" id="4_background_alt"]
+[ext_resource type="PackedScene" uid="uid://b3sjc2pkjs1ot" path="res://components/hero_card.tscn" id="5_hero"]
+[ext_resource type="PackedScene" uid="uid://dxwvti6pg4hpy" path="res://components/event_card.tscn" id="6_event"]
+[ext_resource type="PackedScene" uid="uid://cs063wp4x20em" path="res://components/right_card.tscn" id="7_right"]
+[ext_resource type="PackedScene" uid="uid://oh3jc0l10f4s" path="res://components/middle_card.tscn" id="8_middle"]
+[ext_resource type="PackedScene" uid="uid://be6unwjlkhc2p" path="res://components/left_card.tscn" id="9_left"]
+[ext_resource type="PackedScene" path="res://components/legend_summary.tscn" id="10_summary"]
+[ext_resource type="PackedScene" path="res://components/legend_traits.tscn" id="11_traits"]
+[ext_resource type="Script" path="res://scripts/layout/gameplay_layout.gd" id="12_layout"]
+[ext_resource type="Script" path="res://scripts/layout/safe_area_container.gd" id="13_safe_area"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_iywne"]
-shader = ExtResource("4_lbhrr")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("3_vignette")
 shader_parameter/alpha = 0.2
 shader_parameter/inner_radius = 0.73
 shader_parameter/outer_radius = 1.14
 
-[node name="Game" type="Control" unique_id=705198717]
+[node name="Game" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_yqjtg")
+script = ExtResource("1_game")
 
-[node name="Fade" parent="." unique_id=1903997680 instance=ExtResource("1_uwrxv")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-
-[node name="Background" type="TextureRect" parent="." unique_id=2000039980]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_lnu2h")
+texture = ExtResource("2_background")
 expand_mode = 1
 
-[node name="Background2" type="TextureRect" parent="." unique_id=2060711453]
+[node name="Background2" type="TextureRect" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -54,65 +48,99 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_p57ef")
+texture = ExtResource("4_background_alt")
 expand_mode = 1
 
-[node name="HeroCard" parent="." unique_id=1908081806 instance=ExtResource("5_iywne")]
+[node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
-offset_left = 259.0
-offset_top = 64.0
-offset_right = 452.0
-offset_bottom = 292.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+script = ExtResource("13_safe_area")
 
-[node name="EventCard" parent="." unique_id=363865671 instance=ExtResource("7_u5sy4")]
-layout_mode = 0
-offset_left = 479.0
-offset_top = 58.0
-offset_right = 894.0
-offset_bottom = 293.0
+[node name="Center" type="CenterContainer" parent="SafeArea"]
+layout_mode = 2
 
-[node name="RightOption" parent="." unique_id=892738914 instance=ExtResource("8_gee14")]
-layout_mode = 0
-offset_left = 780.0
-offset_top = 340.0
-offset_right = 981.0
-offset_bottom = 598.4674
+[node name="GameplayBoard" type="Control" parent="SafeArea/Center"]
+custom_minimum_size = Vector2(1600, 900)
+layout_mode = 2
+script = ExtResource("12_layout")
 
-[node name="MiddleOption" parent="." unique_id=834786675 instance=ExtResource("9_0tnpc")]
+[node name="HeroCard" parent="SafeArea/Center/GameplayBoard" instance=ExtResource("5_hero")]
 layout_mode = 0
-offset_left = 541.0
-offset_top = 338.0
+offset_right = 270.0
+offset_bottom = 350.0
+
+[node name="EventCard" parent="SafeArea/Center/GameplayBoard" instance=ExtResource("6_event")]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 24.0
+offset_right = 1360.0
+offset_bottom = 324.0
+
+[node name="OptionsViewport" type="ScrollContainer" parent="SafeArea/Center/GameplayBoard"]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 352.0
+offset_right = 1576.0
+offset_bottom = 846.0
+horizontal_scroll_mode = 0
+
+[node name="OptionsContent" type="Control" parent="SafeArea/Center/GameplayBoard/OptionsViewport"]
+custom_minimum_size = Vector2(1122, 330)
+layout_mode = 2
+
+[node name="LeftOption" parent="SafeArea/Center/GameplayBoard/OptionsViewport/OptionsContent" instance=ExtResource("9_left")]
+layout_mode = 0
+offset_right = 350.0
+offset_bottom = 330.0
+
+[node name="MiddleOption" parent="SafeArea/Center/GameplayBoard/OptionsViewport/OptionsContent" instance=ExtResource("8_middle")]
+layout_mode = 0
+offset_left = 374.0
 offset_right = 724.0
-offset_bottom = 598.7612
+offset_bottom = 330.0
 
-[node name="LeftOption" parent="." unique_id=355224597 instance=ExtResource("10_vtaks")]
+[node name="RightOption" parent="SafeArea/Center/GameplayBoard/OptionsViewport/OptionsContent" instance=ExtResource("7_right")]
 layout_mode = 0
-offset_left = 297.0
-offset_top = 343.0
-offset_right = 489.0
-offset_bottom = 601.81824
+offset_left = 748.0
+offset_right = 1098.0
+offset_bottom = 330.0
 
-[node name="LegendTraits" parent="." instance=ExtResource("13_traits")]
+[node name="LegendTraits" parent="SafeArea/Center/GameplayBoard" instance=ExtResource("11_traits")]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 330.0
-offset_right = 248.0
-offset_bottom = 598.0
+offset_top = 378.0
+offset_right = 270.0
+offset_bottom = 876.0
 
-[node name="DealHint" type="Label" parent="."]
+[node name="DealHint" type="Label" parent="SafeArea/Center/GameplayBoard"]
 visible = false
 layout_mode = 0
-offset_left = 477.0
-offset_top = 614.0
-offset_right = 805.0
-offset_bottom = 640.0
+offset_left = 326.0
+offset_top = 870.0
+offset_right = 1576.0
+offset_bottom = 894.0
 theme_override_colors/font_color = Color(0.82, 0.74, 0.6, 1)
 theme_override_font_sizes/font_size = 14
-text = "Click or press Space to deal quickly"
+text = "Click or press Accept to deal quickly"
 horizontal_alignment = 1
 
-[node name="Vignette" type="ColorRect" parent="." unique_id=226354621]
-material = SubResource("ShaderMaterial_iywne")
+[node name="DrawPile" type="Control" parent="SafeArea/Center/GameplayBoard"]
+layout_mode = 0
+offset_left = 1576.0
+offset_top = 352.0
+offset_right = 1576.0
+offset_bottom = 352.0
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vignette")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -121,5 +149,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="LegendSummary" parent="." instance=ExtResource("11_summary")]
+[node name="LegendSummary" parent="." instance=ExtResource("10_summary")]
 layout_mode = 1
+
+[node name="Fade" parent="." instance=ExtResource("1_fade")]
+layout_mode = 1
+
+[node name="LeaveRunConfirmation" type="ConfirmationDialog" parent="."]
+title = "Leave Current Run"
+dialog_text = "Return to the main menu? Progress in the current run will be lost."
+ok_button_text = "Leave Run"
+cancel_button_text = "Continue Playing"

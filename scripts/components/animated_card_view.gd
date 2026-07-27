@@ -14,10 +14,19 @@ func prepare_face_down(draw_origin: Vector2, starting_rotation_degrees: float = 
 	_animation_speed_scale = 1.0
 	_table_position = position
 	pivot_offset = size * 0.5
+	if SettingsManager.settings.reduced_motion:
+		position = _table_position
+		rotation = 0.0
+		scale = Vector2.ONE
+		modulate = Color.WHITE
+		front_content.hide()
+		card_back.show()
+		show()
+		return
 	position = draw_origin
 	rotation = deg_to_rad(starting_rotation_degrees)
 	scale = Vector2(0.72, 0.72)
-	self_modulate = Color.WHITE
+	modulate = Color.WHITE
 	front_content.hide()
 	card_back.show()
 	show()
@@ -25,6 +34,7 @@ func prepare_face_down(draw_origin: Vector2, starting_rotation_degrees: float = 
 
 func draw_to_table(duration: float = 0.45) -> void:
 	_stop_active_tween()
+	duration = SettingsManager.get_motion_duration(duration)
 	_active_tween = create_tween()
 	_active_tween.set_speed_scale(_animation_speed_scale)
 	_active_tween.set_trans(Tween.TRANS_QUAD)
@@ -38,6 +48,10 @@ func draw_to_table(duration: float = 0.45) -> void:
 
 func flip_to_front(duration: float = 0.3) -> void:
 	_stop_active_tween()
+	if SettingsManager.settings.reduced_motion:
+		show_front_immediately()
+		return
+	duration = SettingsManager.get_motion_duration(duration)
 	var half_duration := duration * 0.5
 
 	_active_tween = create_tween()
@@ -49,7 +63,7 @@ func flip_to_front(duration: float = 0.3) -> void:
 
 	card_back.hide()
 	front_content.show()
-	self_modulate = _get_front_modulate()
+	modulate = _get_front_modulate()
 
 	_active_tween = create_tween()
 	_active_tween.set_speed_scale(_animation_speed_scale)
@@ -75,7 +89,7 @@ func show_front_immediately() -> void:
 	scale = Vector2.ONE
 	card_back.hide()
 	front_content.show()
-	self_modulate = _get_front_modulate()
+	modulate = _get_front_modulate()
 	show()
 
 

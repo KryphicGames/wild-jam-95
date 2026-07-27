@@ -1,18 +1,29 @@
-[gd_scene load_steps=4 format=3 uid="uid://be6unwjlkhc2p"]
+[gd_scene load_steps=5 format=3 uid="uid://be6unwjlkhc2p"]
 
 [ext_resource type="Texture2D" uid="uid://b6xsqkhyageb0" path="res://assets/textures/card_left.png" id="1_texture"]
 [ext_resource type="Script" path="res://scripts/components/option_card_view.gd" id="2_script"]
 [ext_resource type="PackedScene" path="res://components/card_back.tscn" id="3_back"]
+[ext_resource type="Script" path="res://scripts/components/modular_card_art.gd" id="4_art"]
 
 [node name="OptionCard" type="TextureRect" unique_id=363865671]
 offset_right = 804.0
 offset_bottom = 949.0
 clip_contents = true
 focus_mode = 2
-texture = ExtResource("1_texture")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_script")
+
+[node name="CardArt" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_art")
+card_texture = ExtResource("1_texture")
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -48,12 +59,11 @@ stretch_mode = 5
 
 [node name="Description" type="RichTextLabel" parent="Margin/Contents"]
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 14
 text = "Choice description"
-fit_content = false
 scroll_active = false
+autowrap_mode = 2
 
 [node name="Effects" type="Label" parent="Margin/Contents"]
 layout_mode = 2
@@ -62,6 +72,15 @@ theme_override_font_sizes/font_size = 14
 text = "Gain 10 Popularity"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="LockedReason" type="Label" parent="Margin/Contents"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.08, 0.06, 1)
+theme_override_font_sizes/font_size = 13
+text = "Unavailable: Your earlier decisions did not prepare this path."
+horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="CardBack" parent="." instance=ExtResource("3_back")]

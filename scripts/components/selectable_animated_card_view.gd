@@ -28,6 +28,7 @@ func prepare_face_down(
 	starting_rotation_degrees: float = 0.0
 ) -> void:
 	_stop_hover_tween()
+	_is_hovered = false
 	if _has_resting_position:
 		position = _resting_position
 	_has_resting_position = false
@@ -45,6 +46,11 @@ func set_selection_enabled(enabled: bool) -> void:
 	if enabled:
 		_resting_position = position
 		_has_resting_position = true
+		_is_hovered = get_global_rect().has_point(
+			get_viewport().get_mouse_position()
+		)
+	else:
+		_is_hovered = false
 	_refresh_lift()
 
 
@@ -83,12 +89,22 @@ func _refresh_lift() -> void:
 		return
 	_stop_hover_tween()
 
-	var should_lift := _selection_enabled && (_is_hovered || has_focus())
+	var should_lift := _selection_enabled && _is_hovered
+	if SettingsManager.settings.reduced_motion:
+		should_lift = false
 	var target_position := _resting_position + HOVER_LIFT if should_lift else _resting_position
+	if SettingsManager.settings.reduced_motion:
+		position = target_position
+		return
 	_hover_tween = create_tween()
 	_hover_tween.set_trans(Tween.TRANS_QUAD)
 	_hover_tween.set_ease(Tween.EASE_OUT)
-	_hover_tween.tween_property(self, "position", target_position, HOVER_DURATION)
+	_hover_tween.tween_property(
+		self,
+		"position",
+		target_position,
+		SettingsManager.get_motion_duration(HOVER_DURATION)
+	)
 
 
 func _stop_hover_tween() -> void:

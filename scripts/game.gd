@@ -7,8 +7,6 @@ const CARD_DRAW_SFX := "res://assets/audio/sounds/cards/Card draw.wav"
 const CARD_FLIP_SFX := "res://assets/audio/sounds/cards/Card Flip 1.wav"
 const CHOICE_SFX := "res://assets/audio/sounds/ui/Choice selection.wav"
 const FINALE_SFX := "res://assets/audio/sounds/outcomes/success_victory.wav"
-const EVENT_DRAW_ORIGIN := Vector2(1030, 70)
-const OPTION_DRAW_ORIGIN := Vector2(1030, 520)
 const OPTION_START_ROTATIONS := [-8.0, -2.0, 6.0]
 
 @export var loggerPrefix = "Game"
@@ -22,18 +20,20 @@ const OPTION_START_ROTATIONS := [-8.0, -2.0, 6.0]
 @export var current_hero: Dictionary = {}
 @export var current_card: Dictionary = {}
 
-@onready var hero_card_view: HeroCardView = $HeroCard
-@onready var event_card_view: EventCardView = $EventCard
+@onready var gameplay_layout: GameplayLayout = $SafeArea/Center/GameplayBoard
+@onready var hero_card_view: HeroCardView = $SafeArea/Center/GameplayBoard/HeroCard
+@onready var event_card_view: EventCardView = $SafeArea/Center/GameplayBoard/EventCard
 @onready var option_card_views: Array[OptionCardView] = [
-	$LeftOption as OptionCardView,
-	$MiddleOption as OptionCardView,
-	$RightOption as OptionCardView
+	$SafeArea/Center/GameplayBoard/OptionsViewport/OptionsContent/LeftOption as OptionCardView,
+	$SafeArea/Center/GameplayBoard/OptionsViewport/OptionsContent/MiddleOption as OptionCardView,
+	$SafeArea/Center/GameplayBoard/OptionsViewport/OptionsContent/RightOption as OptionCardView
 ]
 @onready var fade_rect: ColorRect = $Fade
 @onready var fade_player: AnimationPlayer = $Fade/AnimationPlayer
 @onready var legend_summary_view: LegendSummaryView = $LegendSummary
-@onready var legend_traits_view: LegendTraitsView = $LegendTraits
-@onready var deal_hint: Label = $DealHint
+@onready var legend_traits_view: LegendTraitsView = $SafeArea/Center/GameplayBoard/LegendTraits
+@onready var deal_hint: Label = $SafeArea/Center/GameplayBoard/DealHint
+@onready var leave_run_confirmation: ConfirmationDialog = $LeaveRunConfirmation
 
 var _dealing_cards := false
 var _deal_animation_in_progress := false
@@ -45,10 +45,11 @@ var _ending_collection := EndingCollectionStore.new()
 func _ready():
 	randomize()
 	fade_rect.show()
-	fade_player.play("fade-in")
+	SettingsManager.play_animation(fade_player, "fade-in")
 	_connect_option_cards()
 	legend_summary_view.play_again_requested.connect(_on_play_again_requested)
 	legend_summary_view.main_menu_requested.connect(_on_main_menu_requested)
+	leave_run_confirmation.confirmed.connect(_on_leave_run_confirmed)
 	if !_initialize_hero():
 		return
 	hero_card_view.present(current_hero, gold, greed, popularity)
@@ -79,15 +80,15 @@ func next_card() -> void:
 	current_card = CardLoader.get_random_card(self)
 	if current_card.is_empty():
 		Log.Warn("No available cards.", loggerPrefix)
-		event_card_view.show_empty_state()
+		await event_card_view.show_empty_state()
 		_clear_options()
 		_dealing_cards = false
 		_deal_animation_in_progress = false
 		deal_hint.hide()
 		return
 
-	event_card_view.present(current_card)
-	event_card_view.prepare_face_down(EVENT_DRAW_ORIGIN, 5.0)
+	await event_card_view.present(current_card)
+	event_card_view.prepare_face_down(gameplay_layout.get_event_draw_origin(), 5.0)
 	AudioManager.play(CARD_DRAW_SFX, AudioManager.Audio.UI, -12.0)
 	var options: Array = current_card.get("options", [])
 	if options.size() != option_card_views.size():
@@ -104,13 +105,14 @@ func next_card() -> void:
 		var option: Dictionary = options[index]
 		var is_available := CardLoader.can_choose_option(self, option)
 		var locked_reason := CardLoader.get_option_lock_reason(self, option)
-		option_card_views[index].present(option, is_available, locked_reason)
+		await option_card_views[index].present(option, is_available, locked_reason)
 		option_card_views[index].set_input_enabled(false)
 		option_card_views[index].prepare_face_down(
-			OPTION_DRAW_ORIGIN,
+			gameplay_layout.get_option_draw_origin(),
 			OPTION_START_ROTATIONS[index]
 		)
 
+	gameplay_layout.refresh_layout()
 	Log.Info("", loggerPrefix)
 	Log.Info("===== NEW CARD =====", loggerPrefix)
 	Log.Info(current_card.title, loggerPrefix)
@@ -125,6 +127,7 @@ func next_card() -> void:
 		await option_card_views[index].draw_and_flip(0.38, 0.28)
 
 	_set_option_input_enabled(true)
+	_focus_first_available_option()
 	_dealing_cards = false
 	_deal_animation_in_progress = false
 	deal_hint.hide()
@@ -145,6 +148,15 @@ func _input(event: InputEvent) -> void:
 		option_card_view.accelerate_animation()
 	deal_hint.hide()
 	get_viewport().set_input_as_handled()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if !event.is_action_pressed("ui_cancel"):
+		return
+	if legend_summary_view.visible || leave_run_confirmation.visible:
+		return
+	get_viewport().set_input_as_handled()
+	leave_run_confirmation.popup_centered()
 
 
 func choose(option_id: String) -> bool:
@@ -182,7 +194,9 @@ func choose(option_id: String) -> bool:
 		Log.Info("Flags:" + str(flags), loggerPrefix)
 		await event_card_view.present_choice_result(option)
 		if completed_finale:
-			await get_tree().create_timer(0.3).timeout
+			await get_tree().create_timer(
+				SettingsManager.get_motion_duration(0.3)
+			).timeout
 			AudioManager.play(FINALE_SFX, AudioManager.Audio.UI, -8.0)
 			_show_legend_summary()
 			_dealing_cards = false
@@ -212,6 +226,13 @@ func _on_option_selected(option_id: String) -> void:
 func _set_option_input_enabled(enabled: bool) -> void:
 	for option_card_view in option_card_views:
 		option_card_view.set_input_enabled(enabled)
+
+
+func _focus_first_available_option() -> void:
+	for option_card_view in option_card_views:
+		if option_card_view.is_selection_enabled():
+			option_card_view.grab_focus()
+			return
 
 
 func _clear_options() -> void:
@@ -244,5 +265,10 @@ func _on_play_again_requested() -> void:
 
 
 func _on_main_menu_requested() -> void:
+	HeroLoader.clear_selection()
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+
+func _on_leave_run_confirmed() -> void:
 	HeroLoader.clear_selection()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
