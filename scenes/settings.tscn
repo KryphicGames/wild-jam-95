@@ -66,6 +66,7 @@ text = "Back"
 
 [node name="Title" type="Label" parent="Content/Layout/Header"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 40
 text = "Settings"

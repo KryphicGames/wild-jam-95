@@ -108,6 +108,7 @@ text = "Back"
 
 [node name="Title" type="Label" parent="Content/Layout/Header"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.91, 0.82, 1)
 theme_override_font_sizes/font_size = 40
@@ -149,6 +150,7 @@ theme_override_constants/separation = 14
 
 [node name="Name" type="Label" parent="Content/Layout/Overview/HeroDetail/Margin/Layout"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_colors/font_color = Color(1, 0.88, 0.62, 1)
 theme_override_font_sizes/font_size = 34
 text = "The Hero"
@@ -260,6 +262,7 @@ theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Content/Layout/Overview/Records/Margin/Layout"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_colors/font_color = Color(0.96, 0.9, 0.8, 1)
 theme_override_font_sizes/font_size = 26
 text = "Legend Records"
@@ -306,6 +309,7 @@ layout_mode = 2
 
 [node name="RosterTitle" type="Label" parent="Content/Layout/RosterHeader"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.91, 0.82, 1)
 theme_override_font_sizes/font_size = 22
