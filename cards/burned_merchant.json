@@ -1,15 +1,23 @@
 {
   "id": "burned_merchant",
   "title": "The Burned Merchant",
-  "description": "The merchant who bought the dragon egg finds you days later. His clothes are scorched, his wagon is destroyed, and an enormous shadow circles the mountains behind him.",
+  "description": "{time_since_origin}, the merchant who bought the egg finds you beneath an enormous circling shadow. Their wagon has burned to its iron frame, and fresh blisters cover both hands. They say the creature hatched during the night, destroyed the camp, and flew toward the mountains carrying the rest of their caravan.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
+  "tags": [
+    "dragon"
+  ],
   "trigger": {
     "flags": [
       "sold_dragon_egg"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_heroes": [
+        "dragon_keeper"
+      ]
+    }
   },
   "options": [
     {
@@ -28,7 +36,9 @@
         "remove_flags": [
           "sold_dragon_egg"
         ]
-      }
+      },
+      "time_days": 7,
+      "result": "You treat the merchant's injuries, gather supplies, and follow the dragon toward the mountains. The creature's trail is impossible to mistake."
     },
     {
       "id": "steal_map",
@@ -46,7 +56,9 @@
         "remove_flags": [
           "sold_dragon_egg"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "While the merchant describes the attack, you take the marked mountain map from the ruined wagon. It shows both the dragon's route and a hidden hoard."
     },
     {
       "id": "demand_payment",
@@ -64,7 +76,9 @@
         "remove_flags": [
           "sold_dragon_egg"
         ]
-      }
+      },
+      "time_days": 2,
+      "result": "The merchant pays because no one else can follow the creature. They make you sign a receipt before revealing where it flew."
     }
   ]
 }

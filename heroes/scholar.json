@@ -16,5 +16,8 @@
   },
   "starting_flags": [
     "hero_scholar"
-  ]
+  ],
+  "unlock_hint": "Available from the beginning.",
+  "ability": "Measured Mind: choices that increase Greed gain up to 5 less.",
+  "drawback": "Limited Means: you begin with less Gold than other heroes."
 }

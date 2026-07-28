@@ -5,6 +5,7 @@ extends TextureRect
 @onready var margin: MarginContainer = $Margin
 @onready var contents: VBoxContainer = $Margin/Contents
 @onready var title_label: Label = $Margin/Contents/Title
+@onready var journey_label: Label = $Margin/Contents/Journey
 @onready var gold_label: Label = $Margin/Contents/Stats/Gold
 @onready var greed_label: Label = $Margin/Contents/Stats/Greed
 @onready var popularity_label: Label = $Margin/Contents/Stats/Popularity
@@ -20,6 +21,10 @@ func refresh_stats(gold: int, greed: int, popularity: int) -> void:
 	gold_label.text = "Gold: " + str(gold)
 	greed_label.text = "Greed: " + str(greed)
 	popularity_label.text = "Popularity: " + str(popularity)
+
+
+func refresh_journey(journey_text: String) -> void:
+	journey_label.text = journey_text
 
 
 func apply_readability_profile(profile: ReadabilityProfile) -> void:

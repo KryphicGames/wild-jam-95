@@ -1,0 +1,86 @@
+{
+  "id": "dragon_keeper_legacy_finale",
+  "title": "Flight Beyond Thunder",
+  "description": "{time_since_origin}, the Sky-Elder reaches a permanent storm where old dragons choose their final course. The metal has been removed, but the creature lacks the strength to return alone. It asks whether to fly beyond known lands, settle where dragons and people can coexist, or leave you one final scale before its life ends.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "hero_scope": "dragon_keeper",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "dragon_keeper_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Fly Beyond the Storm",
+      "description": "Leave the known world as guardian of the last sky-elder.",
+      "image": "",
+      "result": "Leave the known world as guardian of the last sky-elder.",
+      "effects": {
+        "gold": 20,
+        "greed": -10,
+        "popularity": 30,
+        "add_flags": [
+          "dragon_keeper_skybound"
+        ],
+        "remove_flags": [
+          "dragon_keeper_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_2",
+      "title": "Create a Dragon Sanctuary",
+      "description": "Guide the elder home and make the valley a refuge for its kind.",
+      "image": "",
+      "result": "Guide the elder home and make the valley a refuge for its kind.",
+      "effects": {
+        "gold": -40,
+        "greed": -15,
+        "popularity": 45,
+        "add_flags": [
+          "dragon_keeper_sanctuary"
+        ],
+        "remove_flags": [
+          "dragon_keeper_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_3",
+      "title": "Accept the Final Scale",
+      "description": "Let the elder die freely and carry its memory back to the world.",
+      "image": "",
+      "result": "Let the elder die freely and carry its memory back to the world.",
+      "effects": {
+        "gold": 30,
+        "greed": -20,
+        "popularity": 20,
+        "add_flags": [
+          "dragon_keeper_last_scale"
+        ],
+        "remove_flags": [
+          "dragon_keeper_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    }
+  ]
+}

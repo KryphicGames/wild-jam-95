@@ -1,0 +1,94 @@
+{
+  "id": "witch_side_callback",
+  "title": "Black Feathers at Dawn",
+  "description": "The crow has returned with evidence taken from the magistrate who taught it to steal memories. What it recovered and why it trusts you depend on whether you followed openly, traded information, or answered in witches' script. The secret can expose the magistrate, enrich you, or be returned to the person it harmed.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "witch",
+  "tags": [
+    "magic",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "witch_side_helped",
+      "witch_side_bargained",
+      "witch_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "witch"
+      ]
+    }
+  },
+  "variants": {
+    "witch_side_helped": {
+      "title": "Black Feathers at Dawn",
+      "description": "{time_since_origin}, the crow returns to the shuttered tower where your open pursuit exposed a magistrate who steals memories. Several victims are waiting outside, but none can testify without recovering what was taken. The bird knows where the memories are stored and wants you present when the chamber is opened."
+    },
+    "witch_side_bargained": {
+      "title": "Black Feathers at Dawn",
+      "description": "{time_since_origin}, the crow keeps its bargain and delivers the magistrate's most dangerous secret along with proof that your own offering remains protected. The information can remove him from office, but releasing it would also expose people he coerced. The bird waits while you decide who should receive the evidence."
+    },
+    "witch_side_left": {
+      "title": "Black Feathers at Dawn",
+      "description": "{time_since_origin}, black feathers cover your camp in the pattern of the witches' script you left behind. The crow understood your warning and stole the evidence before its master could destroy it. The magistrate is searching every road, and the person harmed by the secret has not yet seen it."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Make the Crow Your Witness",
+      "description": "Bind neither bird nor secret; ask it to remember the truth and speak only when silence would cause harm.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "witch_side_bonded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The crow accepts with a solemn bow. From then on, lies spoken near you attract the sound of distant wings."
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Sell the Magistrate's Secret",
+      "description": "Release the stolen truth to rivals who will pay generously to weaponize it.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "witch_side_rewarded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "By dusk the magistrate's allies are gone and your purse is heavy. The crow refuses to meet your eye."
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Return the Secret to Its Victim",
+      "description": "Send the crow to the person harmed by the magistrate and let them decide how the truth should be used.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "witch_side_released"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The bird flies east. Days later, bells announce a public confession you did not need to force."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "healer_side_story",
+  "title": "The Bannerless Soldier",
+  "description": "A wounded soldier stops your cart and refuses treatment while civilians from a burned village struggle behind him. Their unit has supplies but no trained medic, and enemy scouts are close enough to see from the ridge. The soldier asks you to help the families first, even if waiting costs him the use of his arm.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "healer",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Treat the Civilians First",
+      "description": "Honor the soldier's request and organize a field ward for the wounded families behind him.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "healer_side_helped"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "For two days you work through the camp. Only after the last child is stable does the soldier permit you to bind his wound."
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Trade Medicine for Safe Passage",
+      "description": "Require the soldier's unit to escort your patients before you surrender your dwindling supplies.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "healer_side_bargained"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The bargain moves every patient beyond the fighting, though the soldier watches you count each vial."
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Mark the Road to the Hospice",
+      "description": "Dress the worst of the wound and leave directions to care that can finish what you began.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "healer_side_left"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The soldier memorizes the route and limps onward, leading the civilians toward the mark you left."
+    }
+  ]
+}

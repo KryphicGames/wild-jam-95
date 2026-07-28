@@ -1,0 +1,86 @@
+{
+  "id": "orphan_relic_callback",
+  "title": "The Family It Chose",
+  "description": "The locket leads to a boarding house where six people are waiting with matching ownership stories. None are related by blood, but each received the object after being separated from a family or home. The locket will not choose among them, leaving you to decide whether its purpose is ownership, reunion, or control.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "orphan",
+  "tags": [
+    "community"
+  ],
+  "trigger": {
+    "flags": [
+      "orphan_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "orphan"
+      ],
+      "not_relics": [
+        "family_locket"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Place Everyone's Portrait Inside",
+      "description": "Ask each former owner to add a tiny likeness until the locket holds a family made by choice.",
+      "image": "",
+      "result": "The impossible portraits fit. When the locket closes, every person pictured knows where the others are waiting.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "orphan_relic_claimed"
+        ],
+        "remove_flags": [
+          "orphan_relic_pursued"
+        ],
+        "unlock_relic": "family_locket"
+      },
+      "time_days": 7
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Build a Ledger of the Lost",
+      "description": "Leave the locket with the household but record every name and road it revealed.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "orphan_relic_lesson"
+        ],
+        "remove_flags": [
+          "orphan_relic_pursued"
+        ]
+      },
+      "time_days": 1,
+      "result": "Your ledger begins reconnecting people before the locket can call them. Family becomes work shared by many hands."
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Break the Locket's Claim",
+      "description": "Open the clasp and free its owners from the belief that one object gets to decide who belongs together.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "orphan_relic_rejected"
+        ],
+        "remove_flags": [
+          "orphan_relic_pursued"
+        ]
+      },
+      "time_days": 2,
+      "result": "The magic leaves with a quiet sigh. No one departs; by now, they have chosen one another without it."
+    }
+  ]
+}

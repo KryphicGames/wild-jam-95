@@ -26,7 +26,8 @@ func present(summary: Dictionary, hero: Dictionary) -> void:
 	hero_label.text = "The Legend of " + str(summary.hero_title)
 	portrait.present(hero)
 	stats_label.text = (
-		"Gold: " + str(summary.gold)
+		"Journey: " + str(summary.journey_length)
+		+ "\nGold: " + str(summary.gold)
 		+ "\nGreed: " + str(summary.greed)
 		+ "\nPopularity: " + str(summary.popularity)
 	)

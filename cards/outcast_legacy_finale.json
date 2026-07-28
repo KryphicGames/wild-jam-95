@@ -1,0 +1,85 @@
+{
+  "id": "outcast_legacy_finale",
+  "title": "The Throne of Cinders",
+  "description": "{time_since_origin}, the Hidden Mile opens into a crowded city divided around the Cinder Throne. One group demands a ruler strong enough to resist the surface, another wants the throne destroyed, and a third wants every entrance sealed. They brought you below because no faction trusts the others to decide.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "hero_scope": "outcast",
+  "tags": [
+    "underworld"
+  ],
+  "trigger": {
+    "flags": [
+      "outcast_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "outcast"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Take the Cinder Throne",
+      "description": "Rule the forgotten city and make its enemies remember what they cast away.",
+      "image": "",
+      "result": "Rule the forgotten city and make its enemies remember what they cast away.",
+      "effects": {
+        "gold": 45,
+        "greed": 20,
+        "popularity": -20,
+        "add_flags": [
+          "outcast_king_below"
+        ],
+        "remove_flags": [
+          "outcast_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_2",
+      "title": "Break the Throne",
+      "description": "Leave the city free, bound by mutual debts rather than another crown.",
+      "image": "",
+      "result": "Leave the city free, bound by mutual debts rather than another crown.",
+      "effects": {
+        "gold": 10,
+        "greed": -15,
+        "popularity": 30,
+        "add_flags": [
+          "outcast_free_roads"
+        ],
+        "remove_flags": [
+          "outcast_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 7
+    },
+    {
+      "id": "ending_3",
+      "title": "Seal the Hidden Mile",
+      "description": "Close the road before the city and surface can destroy one another.",
+      "image": "",
+      "result": "Close the road before the city and surface can destroy one another.",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "outcast_city_sealed"
+        ],
+        "remove_flags": [
+          "outcast_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 7
+    }
+  ]
+}

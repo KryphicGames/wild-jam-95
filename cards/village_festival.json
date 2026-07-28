@@ -1,13 +1,35 @@
 {
   "id": "village_festival",
   "title": "The Village Festival",
-  "description": "Colorful banners flutter overhead as music fills the village square. Merchants sell their wares, children laugh through the streets, and contests promise both glory and reward. It's a rare chance to enjoy life before the road calls again.",
+  "description": "Music and cooking smoke draw you toward a village celebrating the end of its harvest. The mayor invites you to join the contests, while families offer food and ask for stories from the road. In the crowded square, several unattended purses and an argument over festival taxes also demand attention.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
     "flags": [],
     "not_flags": []
+  },
+  "hero_options": {
+    "hero_noble": {
+      "replace": "pickpocket_crowd",
+      "option": {
+        "id": "grant_a_holiday",
+        "title": "Grant a Holiday",
+        "description": "Use your name to protect the festival from taxes and official interference.",
+        "image": "",
+        "effects": {
+          "gold": -15,
+          "greed": -10,
+          "popularity": 30,
+          "add_flags": [
+            "noble_holiday_granted"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 14,
+        "result": "You issue a formal protection for the celebration and challenge the disputed taxes. Officials withdraw rather than confront your authority before the crowd."
+      }
+    }
   },
   "options": [
     {
@@ -23,7 +45,9 @@
           "festival_champion"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "You enter the contests and spend the day competing before the entire village. The final result earns both prize money and local recognition."
     },
     {
       "id": "enjoy_festival",
@@ -38,7 +62,9 @@
           "festival_guest"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "You eat, rest, and exchange stories without turning the celebration into another task. The village remembers you as a welcome guest."
     },
     {
       "id": "pickpocket_crowd",
@@ -53,7 +79,9 @@
           "festival_thief"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You collect several purses while attention remains on the contests. The thefts are discovered only after the final music ends."
     }
   ]
 }

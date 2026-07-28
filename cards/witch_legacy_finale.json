@@ -1,0 +1,86 @@
+{
+  "id": "witch_legacy_finale",
+  "title": "The Threefold Moon",
+  "description": "{time_since_origin}, the coven reaches the chamber where the stolen moon hangs inside a ring of black thorns. Restoring it will rebuild the coven, binding it will place its power under your control, and breaking the spell will end both the theft and the old order. The other witches wait for your decision.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "hero_scope": "witch",
+  "tags": [
+    "magic",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "witch_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "witch"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Restore the Moon",
+      "description": "Return the moon and rebuild the coven around a freely shared power.",
+      "image": "",
+      "result": "Return the moon and rebuild the coven around a freely shared power.",
+      "effects": {
+        "gold": 0,
+        "greed": -15,
+        "popularity": 35,
+        "add_flags": [
+          "witch_coven_reborn"
+        ],
+        "remove_flags": [
+          "witch_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_2",
+      "title": "Bind the Moon",
+      "description": "Claim its cycles as a source of power only you can command.",
+      "image": "",
+      "result": "Claim its cycles as a source of power only you can command.",
+      "effects": {
+        "gold": 30,
+        "greed": 25,
+        "popularity": -15,
+        "add_flags": [
+          "witch_moon_bound"
+        ],
+        "remove_flags": [
+          "witch_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_3",
+      "title": "Shatter the Spell",
+      "description": "End the coven's old magic and let an ordinary dawn return.",
+      "image": "",
+      "result": "End the coven's old magic and let an ordinary dawn return.",
+      "effects": {
+        "gold": 10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "witch_night_broken"
+        ],
+        "remove_flags": [
+          "witch_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    }
+  ]
+}

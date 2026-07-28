@@ -1,7 +1,7 @@
 {
   "id": "lost_ring",
   "title": "The Lost Ring",
-  "description": "While walking along a quiet path, you notice a beautifully crafted gold ring lying in the dirt. Moments later, an elderly woman comes searching nearby, clearly distressed. She hasn't noticed you yet.",
+  "description": "While buying food at a roadside market, you notice a gold ring pressed into the mud beneath a vendor's cart. An elderly woman nearby is asking whether anyone has seen a family heirloom. The crest inside the band matches the one stitched onto her worn traveling bag.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -23,7 +23,9 @@
           "returned_ring"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The woman verifies the crest and closes both hands around the ring. She tells nearby vendors exactly who returned it."
     },
     {
       "id": "sell_ring",
@@ -38,7 +40,9 @@
           "sold_ring"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "A jeweler buys the ring without asking where it came from. The elderly owner reaches the stall shortly after you leave."
     },
     {
       "id": "keep_ring",
@@ -53,7 +57,9 @@
           "kept_ring"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You clean the mud from the band and place it among your belongings. The owner continues searching the market behind you."
     }
   ]
 }

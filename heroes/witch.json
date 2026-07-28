@@ -1,0 +1,18 @@
+{
+  "id": "witch",
+  "title": "The Witch",
+  "description": "The old powers answered when you called. Their gifts open paths denied to ordinary travelers, but every village has heard stories about people like you.",
+  "image": "",
+  "starting_stats": {
+    "gold": 20,
+    "greed": 15,
+    "popularity": -10
+  },
+  "starting_flags": [
+    "hero_witch"
+  ],
+  "unlock_hint": "Accept the World Tree's forbidden transformation.",
+  "unlock_message": "The Witch has joined your legends.",
+  "ability": "Forbidden Practice: choices that increase Greed also grant 15 Gold.",
+  "drawback": "Feared Name: positive Popularity gains are reduced by 5."
+}

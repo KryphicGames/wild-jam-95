@@ -110,28 +110,31 @@ func _set_image(image_path: String) -> void:
 
 func _build_result_text(option: Dictionary) -> String:
 	var authored_result := str(option.get("result", ""))
-	if !authored_result.is_empty():
-		return authored_result
+	var result_text := authored_result
+	if result_text.is_empty():
+		var reactions: Array[String] = []
+		var effects: Dictionary = option.get("effects", {})
+		var gold_change := int(effects.get("gold", 0))
+		var greed_change := int(effects.get("greed", 0))
+		var popularity_change := int(effects.get("popularity", 0))
 
-	var reactions: Array[String] = []
-	var effects: Dictionary = option.get("effects", {})
-	var gold_change := int(effects.get("gold", 0))
-	var greed_change := int(effects.get("greed", 0))
-	var popularity_change := int(effects.get("popularity", 0))
+		if gold_change > 0:
+			reactions.append("Your purse grows noticeably heavier.")
+		elif gold_change < 0:
+			reactions.append("Your purse feels lighter once the matter is settled.")
+		if greed_change > 0:
+			reactions.append("Ambition tightens its hold on your legend.")
+		elif greed_change < 0:
+			reactions.append("The pull of greed loosens within you.")
+		if popularity_change > 0:
+			reactions.append("Word of the deed begins spreading in your favor.")
+		elif popularity_change < 0:
+			reactions.append("The story spreads, and not everyone tells it kindly.")
 
-	if gold_change > 0:
-		reactions.append("Your purse grows noticeably heavier.")
-	elif gold_change < 0:
-		reactions.append("Your purse feels lighter once the matter is settled.")
-	if greed_change > 0:
-		reactions.append("Ambition tightens its hold on your legend.")
-	elif greed_change < 0:
-		reactions.append("The pull of greed loosens within you.")
-	if popularity_change > 0:
-		reactions.append("Word of the deed begins spreading in your favor.")
-	elif popularity_change < 0:
-		reactions.append("The story spreads, and not everyone tells it kindly.")
+		result_text = (
+			"The decision is made, and the road ahead subtly changes with it."
+			if reactions.is_empty()
+			else " ".join(reactions)
+		)
 
-	if reactions.is_empty():
-		return "The decision is made, and the road ahead subtly changes with it."
-	return " ".join(reactions)
+	return result_text

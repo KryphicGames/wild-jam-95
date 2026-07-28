@@ -1,0 +1,93 @@
+{
+  "id": "noble_side_callback",
+  "title": "The House Behind the Seal",
+  "description": "The inheritance dispute has exposed records belonging to the household omitted from both claims. What those records prove depends on whether you held a public hearing, divided the income, or suspended ownership pending evidence. All three groups now want a final ruling before the harvest leaves the estate.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "noble",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "noble_side_helped",
+      "noble_side_bargained",
+      "noble_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ]
+    }
+  },
+  "variants": {
+    "noble_side_helped": {
+      "title": "The House Behind the Seal",
+      "description": "{time_since_origin}, testimony from the public hearing reveals a third household whose labor preserved the disputed estate while both noble families were absent. Their records are complete, but recognizing the claim would overturn several later sales. Tenants and creditors gather at the gate to hear how you intend to rule."
+    },
+    "noble_side_bargained": {
+      "title": "The House Behind the Seal",
+      "description": "{time_since_origin}, your agreement to divide the estate's income fails when the forgotten household produces records showing neither claimant owns the harvest. Both families have already borrowed against their expected shares. Enforcing the bargain will dispossess the workers, while breaking it will create debts across the district."
+    },
+    "noble_side_left": {
+      "title": "The House Behind the Seal",
+      "description": "{time_since_origin}, a delegation arrives carrying the same seal pressed into your notice suspending both inheritance claims. They are descendants of the household that maintained the estate after its owners fled. Your demand for proof gave them time to gather records, witnesses, and enough supporters to insist on a hearing."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Restore the Forgotten Household",
+      "description": "Recognize the descendants who maintained the estate and grant them the standing denied to their family.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "noble_side_bonded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The estate's doors open to the household that preserved it. For the first time, their name appears above the gate."
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Sell Your Deciding Vote",
+      "description": "Support the claimant who offers the richest private settlement and let the hidden household take coin instead of land.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "noble_side_rewarded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The papers are signed before sunset. Everyone is compensated, though justice now has a price beside it."
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Turn the Estate into a Commons",
+      "description": "End every private claim and place the land in trust for the families who work it.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "noble_side_released"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "No claimant wins the ancestral seat. By spring, dozens of households hold keys to its granaries."
+    }
+  ]
+}

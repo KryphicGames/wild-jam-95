@@ -1,13 +1,47 @@
 {
   "id": "wounded_wolf",
   "title": "Wounded Wolf",
-  "description": "A wounded wolf lies beside the forest path. An arrow protrudes from its shoulder, yet it growls weakly as you approach. It could become a loyal companion... or an easy target.",
+  "description": "A wolf lies beside the forest path with an arrow lodged beneath its shoulder. It growls when you approach but lacks the strength to stand. The shaft carries a hunter's mark, and fresh tracks show the rest of the pack has been circling nearby rather than abandoning it.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": [
+    "wilderness"
+  ],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_relics": [
+        "wolf_token"
+      ],
+      "not_heroes": [
+        "hunter"
+      ]
+    }
+  },
+  "hero_options": {
+    "hero_healer": {
+      "replace": "kill_wolf",
+      "option": {
+        "id": "treat_the_deep_wound",
+        "title": "Treat the Deep Wound",
+        "description": "Use rare medicine to save the wolf without demanding that it trust you first.",
+        "image": "",
+        "effects": {
+          "gold": -5,
+          "greed": -15,
+          "popularity": 30,
+          "add_flags": [
+            "saved_wolf",
+            "healer_wolf_treated"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 1,
+        "result": "You use rare medicine to control the bleeding without restraining the wolf. It survives the treatment and returns to the waiting pack."
+      }
+    }
   },
   "options": [
     {
@@ -23,12 +57,14 @@
           "saved_wolf"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 30,
+      "result": "You remove the arrow, clean the wound, and remain until the wolf can stand. The pack watches from the trees without interfering."
     },
     {
       "id": "leave_wolf",
-      "title": "Leave It Alone",
-      "description": "Nature will decide its fate. You continue on your journey.",
+      "title": "Trust the Wild to Decide",
+      "description": "Keep your distance and let hunger, weather, and the wolf's own strength determine whether it survives.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -38,7 +74,9 @@
           "ignored_wolf"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "The animal's weak growl follows until the path turns. You leave without knowing whether it was warning, plea, or farewell."
     },
     {
       "id": "kill_wolf",
@@ -53,7 +91,9 @@
           "killed_wolf"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You end the animal's suffering and take the usable pelt. The circling tracks remain around your camp through the night."
     }
   ]
 }

@@ -16,5 +16,8 @@
   },
   "starting_flags": [
     "hero_merchant"
-  ]
+  ],
+  "unlock_hint": "Available from the beginning.",
+  "ability": "Merchant's Instinct: Gold gains increase by one quarter.",
+  "drawback": "Profit Motive: every increased Gold reward also adds 3 Greed."
 }

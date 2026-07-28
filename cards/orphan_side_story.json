@@ -1,0 +1,74 @@
+{
+  "id": "orphan_side_story",
+  "title": "The Chalk Mark",
+  "description": "Near dusk, you stop at an inn whose windows have been shuttered despite the cold. Beside the door, a faded chalk symbol promises young travelers a safe bed, but someone has recently tried to scrape it away. The innkeeper denies knowing what the mark means while keeping one hand on the cellar key.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "orphan",
+  "tags": [
+    "community"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "orphan"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Refresh the Safe-House Mark",
+      "description": "Repaint the fading chalk symbol and confront the innkeeper about whether children are still protected here.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "orphan_side_helped"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The innkeeper opens a hidden loft and admits the network has gone quiet. Your fresh mark tells the road it is alive again."
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Pay for Three Hidden Beds",
+      "description": "Fund the inn's secret loft on the condition that the keeper reserve places for children carrying the mark.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "orphan_side_bargained"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The keeper counts your coins and hands over three wooden tokens. Each represents a night someone will not spend outside."
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Add Your Road Name",
+      "description": "Write the name street children knew you by beneath the mark and wait for someone to answer.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "orphan_side_left"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "At dawn, a second hand has added a meeting place used by a network you thought vanished years ago."
+    }
+  ]
+}

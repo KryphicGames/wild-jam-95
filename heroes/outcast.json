@@ -1,0 +1,18 @@
+{
+  "id": "outcast",
+  "title": "The Outcast",
+  "description": "Cast beyond the protection of respectable society, you learned to survive where reputation means little and favors always carry a price.",
+  "image": "",
+  "starting_stats": {
+    "gold": 35,
+    "greed": 10,
+    "popularity": -25
+  },
+  "starting_flags": [
+    "hero_outcast"
+  ],
+  "unlock_hint": "Finish a legend with -25 Popularity or less.",
+  "unlock_message": "The Outcast has chosen to walk beside you.",
+  "ability": "Living Outside the Law: choices that cost Popularity also grant 10 Gold.",
+  "drawback": "Distrusted: positive Popularity gains are reduced by 5."
+}

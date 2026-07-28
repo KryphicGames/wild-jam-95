@@ -1,0 +1,77 @@
+{
+  "id": "hunter_relic_story",
+  "title": "The Northless Compass",
+  "description": "Inside a poacher's abandoned camp, you find a compass made from bone and antler. Its needle ignores north and turns toward tracks that disappear whenever you face them directly. A field journal calls it the Northless Compass and warns that following it changes the hunter as often as the quarry.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "hunter",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ],
+      "not_relics": [
+        "hunters_compass"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Follow the Needle That Points Sideways",
+      "description": "Trust the northless compass when it turns toward a trail visible only from the corner of your eye.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_relic_pursued"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "Seven days of walking between ordinary paths brings you to a glade occupied by the same creature twice."
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Map the Impossible Bearings",
+      "description": "Record each direction the compass chooses and sell the pattern without following it yourself.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "hunter_relic_observed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 3,
+      "result": "Your map resembles no country anyone knows, yet a collector recognizes the shape and pays before you can ask why."
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Hang It from an Antler Shrine",
+      "description": "Return the compass to the wilderness and leave its unseen quarry unhunted.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_relic_bypassed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The needle spins once, then points toward you until the shrine vanishes among the trees."
+    }
+  ]
+}

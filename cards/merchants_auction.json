@@ -1,12 +1,14 @@
 {
   "id": "merchants_auction",
   "title": "The Midnight Auction",
-  "description": "A private auction gathers beneath lantern light. You recognize false bids, hidden value, and three different attempts to manipulate the room.",
+  "description": "A private auction is underway in the cellar of a prosperous inn. Merchants are bidding on confiscated art, sealed letters, and property deeds while hired guards watch the stairs. A nervous clerk quietly tells you the auctioneer has been using false bidders to drive every price higher.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
-    "flags": ["hero_merchant"],
+    "flags": [
+      "hero_merchant"
+    ],
     "not_flags": []
   },
   "options": [
@@ -19,9 +21,13 @@
         "gold": -35,
         "greed": 5,
         "popularity": 20,
-        "add_flags": ["masterpiece_found"],
+        "add_flags": [
+          "masterpiece_found"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You outbid the false buyers and secure the covered painting. The clerk quietly provides documents proving where it was confiscated."
     },
     {
       "id": "control_the_bidding",
@@ -32,9 +38,13 @@
         "gold": 60,
         "greed": 20,
         "popularity": -15,
-        "add_flags": ["auction_manipulated"],
+        "add_flags": [
+          "auction_manipulated"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You cooperate with the auctioneer and drive prices higher for several lots. Your agreed share is paid through the innkeeper."
     },
     {
       "id": "expose_the_rigging",
@@ -45,9 +55,13 @@
         "gold": 10,
         "greed": -10,
         "popularity": 25,
-        "add_flags": ["auction_exposed"],
+        "add_flags": [
+          "auction_exposed"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You compare the bidder records in front of the room and prove several participants do not exist. The guards stand aside as angry buyers demand refunds."
     }
   ]
 }

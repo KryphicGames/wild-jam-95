@@ -1,0 +1,75 @@
+{
+  "id": "dragon_keeper_side_story",
+  "title": "The Poacher's Chain",
+  "description": "A broken chain lies across the road with a young dragon's scales caught between its links. The metal bears the crest of a respected hunter who claims to capture only dangerous animals. Drag marks lead toward the hills, while a second trail shows several people following the same captive.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "dragon_keeper",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Follow the Chain to Its Owner",
+      "description": "Track the famous hunter before the captive young dragon is moved beyond rescue.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "dragon_keeper_side_helped"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "Two days of ash and broken brush lead toward a camp ringed with storm-iron cages."
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Sell the Hunter a False Nest",
+      "description": "Trade convincing directions to an empty rookery for the location of the captured dragon.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "dragon_keeper_side_bargained"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The hunter pays and rides toward barren cliffs. Their chain points you toward the real camp."
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Mark the Chain with Dragon-Speech",
+      "description": "Leave a warning the captive can smell in the metal, promising that someone knows where it was taken.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "dragon_keeper_side_left"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "Smoke curls from the carved mark without heat. By morning, distant smoke answers from beyond the ridge."
+    }
+  ]
+}

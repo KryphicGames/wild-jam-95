@@ -1,0 +1,78 @@
+{
+  "id": "dragon_keeper_relic_story",
+  "title": "The Elder's Loose Scale",
+  "description": "A scale larger than a shield hangs loose from a sleeping elder dragon by a single silver strand. Scholars would pay enough to fund years of travel, but cutting it may reopen the wound beneath. The dragon's breathing changes whenever your hand approaches the strand, suggesting it is less unconscious than it appears.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "dragon_keeper",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ],
+      "not_relics": [
+        "dragon_scale"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Guard the Silver Thread",
+      "description": "Walk beside the elder without touching the loose scale until the dragon wakes or the thread breaks naturally.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "dragon_keeper_relic_pursued"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "For seven days the scale sings in high winds. At dawn on the eighth, the elder opens one eye and asks why you stayed."
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Measure the Elder Scale",
+      "description": "Record its impossible growth rings and sell the findings without disturbing the silver thread.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "dragon_keeper_relic_observed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 3,
+      "result": "Scholars pay handsomely for your measurements. None believe the scale hummed when you wrote the dragon's age."
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Reinforce the Thread",
+      "description": "Bind the loose scale gently and leave the sleeping elder with one less wound to carry.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "dragon_keeper_relic_bypassed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The thread brightens around your knot. A warm breath follows you down the mountain like a word of thanks."
+    }
+  ]
+}

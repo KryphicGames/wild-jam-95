@@ -1,0 +1,77 @@
+{
+  "id": "gambler_relic_story",
+  "title": "The Die with Seven Faces",
+  "description": "A bone die rolls from beneath your bed at a crowded inn, though no one admits owning it. Six faces show ordinary numbers; the seventh appears only when no one else looks directly at it. A note inside the dice cup names a player who has never lost and provides tomorrow's meeting place.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "gambler",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ],
+      "not_relics": [
+        "loaded_die"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Roll the Seventh Face",
+      "description": "Cast the impossible die where witnesses can see and accept whatever player answers its result.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_relic_pursued"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "The die lands on a symbol no one recognizes. A week later, a stranger sits at your campfire and names the roll."
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Shave the Ordinary Faces",
+      "description": "Rig the six familiar outcomes and sell the die before anyone notices the seventh.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "gambler_relic_observed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 3,
+      "result": "The buyer tests it three times and wins each wager. When you leave, the hidden face is showing in their palm."
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Drop It into Running Water",
+      "description": "Give chance back to the river rather than learning what the extra outcome demands.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_relic_bypassed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The die skips upstream against the current and vanishes beneath a bridge you have not yet crossed."
+    }
+  ]
+}

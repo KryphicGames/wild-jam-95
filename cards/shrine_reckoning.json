@@ -1,27 +1,40 @@
 {
   "id": "shrine_reckoning",
   "title": "The Shrine's Answer",
-  "description": "The ancient shrine has not forgotten your visit.",
+  "description": "The presence from the roadside shrine has caught up with you. Its appearance and intentions reflect whether you honored the altar, searched beneath it, or took what had been left there. The road becomes silent as it waits for you to acknowledge the earlier encounter.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": [
+    "wilderness",
+    "magic"
+  ],
   "trigger": {
     "flags": [],
-    "any_flags": ["honored_shrine", "searched_shrine", "desecrated_shrine"],
-    "not_flags": []
+    "any_flags": [
+      "honored_shrine",
+      "searched_shrine",
+      "desecrated_shrine"
+    ],
+    "not_flags": [],
+    "progression": {
+      "not_relics": [
+        "shrine_candle"
+      ]
+    }
   },
   "variants": {
     "honored_shrine": {
       "title": "The Shrine's Blessing",
-      "description": "Warm light gathers around your footsteps. The offering you left has been accepted, and something unseen walks beside you."
+      "description": "{time_since_origin}, warm light begins gathering around your footsteps whenever you stop walking. The presence from the shrine says your offering maintained a protection the surrounding villages no longer understand. It now asks whether you will carry that duty, accept a smaller blessing, or end the connection before it becomes permanent."
     },
     "searched_shrine": {
       "title": "What the Stones Concealed",
-      "description": "Dust falls from an object hidden in your pack. Something from beneath the shrine's stones has awakened."
+      "description": "{time_since_origin}, an object taken from beneath the shrine starts beating like a second heart inside your pack. Its keeper appears beside the road and explains that your search disturbed a sealed chamber. You may return what awakened, accept responsibility for it, or break the object before the chamber opens completely."
     },
     "desecrated_shrine": {
       "title": "The Shrine's Curse",
-      "description": "Fresh flowers wither wherever you pass. The presence from the shrine has followed you, and it is no longer silent."
+      "description": "{time_since_origin}, fresh flowers wither as you pass and altar smoke rises from cold ground around your camp. The shrine's keeper has followed the missing valuables and names each item you removed. It offers one chance to repay the loss before the curse reaches people traveling beside you."
     }
   },
   "options": [
@@ -34,22 +47,37 @@
         "gold": 0,
         "greed": -10,
         "popularity": 15,
-        "add_flags": ["shrine_reconciled"],
+        "add_flags": [
+          "shrine_reconciled"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You acknowledge the presence and accept the responsibility attached to its sign. The mark remains visible after the light withdraws."
     },
     {
       "id": "claim_the_relic",
-      "title": "Claim the Relic",
-      "description": "Power is useful whether it arrives as blessing or curse.",
+      "title": "Carry the Shrine Candle",
+      "description": "Accept a small flame from the presence whose shrine you honored.",
       "image": "",
+      "requirements": {
+        "flags": [
+          "honored_shrine"
+        ]
+      },
+      "locked_reason": "The shrine offers its candle only to someone who honored it freely.",
       "effects": {
-        "gold": 35,
-        "greed": 15,
-        "popularity": -10,
-        "add_flags": ["shrine_relic_claimed"],
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "unlock_relic": "shrine_candle",
+        "add_flags": [
+          "shrine_relic_claimed"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The keeper permits you to take a controlled piece of the shrine's power. It cools into a relic once you accept its conditions."
     },
     {
       "id": "break_the_connection",
@@ -60,9 +88,13 @@
         "gold": -10,
         "greed": 0,
         "popularity": 5,
-        "add_flags": ["shrine_connection_broken"],
+        "add_flags": [
+          "shrine_connection_broken"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You reject the presence's claim and destroy the object linking it to your path. The surrounding road becomes ordinary again."
     }
   ]
 }

@@ -1,13 +1,38 @@
 {
   "id": "broken_bridge",
   "title": "The Broken Bridge",
-  "description": "The only bridge across a raging river has collapsed. Several weary travelers stand nearby, unsure how to continue. Time is running short, and every choice comes with a cost.",
+  "description": "Three days of rain have torn the bridge away from a busy trade road. Merchants, families, and livestock crowd the muddy bank while a boatman charges more with every crossing. Farther downstream, stranded travelers have begun leaving their goods unattended while they search for another route.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": [
+    "wilderness"
+  ],
   "trigger": {
     "flags": [],
     "not_flags": []
+  },
+  "hero_options": {
+    "hero_hunter": {
+      "replace": "pay_boatman",
+      "option": {
+        "id": "find_the_game_trail",
+        "title": "Find the Game Trail",
+        "description": "Follow animal tracks to a safe crossing no road builder ever noticed.",
+        "image": "",
+        "effects": {
+          "gold": 10,
+          "greed": 0,
+          "popularity": 10,
+          "add_flags": [
+            "hunter_found_crossing"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 7,
+        "result": "Animal tracks lead to a shallow stone crossing concealed by reeds. You guide several travelers through before the river rises again."
+      }
+    }
   },
   "options": [
     {
@@ -23,7 +48,9 @@
           "repaired_bridge"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 30,
+      "result": "You organize the stranded travelers and spend a month rebuilding the crossing. Trade resumes, and the first wagon crosses without paying a toll."
     },
     {
       "id": "pay_boatman",
@@ -38,7 +65,9 @@
           "crossed_by_boat"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The boatman accepts the inflated fare and carries you safely across. The remaining travelers continue waiting on the muddy bank."
     },
     {
       "id": "rob_travelers",
@@ -53,7 +82,9 @@
           "robbed_travelers"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "You take valuables from carts whose owners are searching downstream. By the time they return, you are already across the river."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "peoples_petition",
   "title": "The People's Petition",
-  "description": "Your reputation has traveled ahead of you. Villagers gather with a petition, believing that someone as admired as you can force a cruel magistrate to listen.",
+  "description": "Representatives from three farming villages stop you outside the magistrate's hall. Their petition describes illegal tolls, seized grain, and families removed from land they have worked for generations. The magistrate has refused to hear them, but both sides know your public support could force a hearing.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -9,7 +9,9 @@
     "flags": [],
     "not_flags": [],
     "stats": {
-      "popularity": {"min": 30}
+      "popularity": {
+        "min": 30
+      }
     }
   },
   "options": [
@@ -22,9 +24,13 @@
         "gold": -15,
         "greed": -10,
         "popularity": 25,
-        "add_flags": ["magistrate_opposed"],
+        "add_flags": [
+          "magistrate_opposed"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You enter the hall with the villagers and demand a public hearing. The magistrate agrees once the crowd outside begins repeating your name."
     },
     {
       "id": "sell_endorsement",
@@ -35,9 +41,13 @@
         "gold": 50,
         "greed": 20,
         "popularity": -30,
-        "add_flags": ["magistrate_endorsed"],
+        "add_flags": [
+          "magistrate_endorsed"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You publicly support the magistrate's account after accepting payment. The petitioners understand the arrangement before the speech is finished."
     },
     {
       "id": "offer_advice",
@@ -48,9 +58,13 @@
         "gold": 0,
         "greed": 0,
         "popularity": 5,
-        "add_flags": ["petitioners_advised"],
+        "add_flags": [
+          "petitioners_advised"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You help the villages organize witnesses, records, and a legal fund without becoming their public champion. They leave prepared to continue without you."
     }
   ]
 }

@@ -1,0 +1,87 @@
+{
+  "id": "witch_relic_callback",
+  "title": "The Fourth Voice",
+  "description": "The silent path ends beneath a blackthorn tree where a fourth voice finally speaks. It offers a small charm without promising safety, power, or profit, and asks why you distrusted the clearer bargains. The object will not leave the tree unless you accept its uncertainty without demanding better terms.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "witch",
+  "tags": [
+    "magic",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "witch_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "witch"
+      ],
+      "not_relics": [
+        "blackthorn_charm"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Accept the Promise That Says Nothing",
+      "description": "Take the wordless charm without demanding certainty about what it will ask of you.",
+      "image": "",
+      "result": "The fourth voice settles into a knot of blackthorn and silver thread. Its silence feels more honest than any promise.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "witch_relic_claimed"
+        ],
+        "remove_flags": [
+          "witch_relic_pursued"
+        ],
+        "unlock_relic": "blackthorn_charm"
+      },
+      "time_days": 1
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Ask the Fourth Voice to Speak",
+      "description": "Leave the charm rooted and request the one truth the grove's promises concealed.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "witch_relic_lesson"
+        ],
+        "remove_flags": [
+          "witch_relic_pursued"
+        ]
+      },
+      "time_days": 1,
+      "result": "It tells you that every bargain reveals the bargainer. You leave with the lesson and your hands empty."
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Give the Grove No Answer",
+      "description": "Turn back without accepting, refusing, or naming the offer waiting beneath the tree.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "witch_relic_rejected"
+        ],
+        "remove_flags": [
+          "witch_relic_pursued"
+        ]
+      },
+      "time_days": 2,
+      "result": "The grove cannot bind a choice you never make. Its path disappears behind you before dawn."
+    }
+  ]
+}

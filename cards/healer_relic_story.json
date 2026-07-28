@@ -1,0 +1,77 @@
+{
+  "id": "healer_relic_story",
+  "title": "The Empty Medicine Chest",
+  "description": "An abandoned medicine chest blocks the door of a rural hospice. Inside, a dead healer's journal describes pale flowers that bloom only after someone chooses compassion over personal safety. The final entry includes a route into the marsh and warns that the garden takes payment in memories rather than coin.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "healer",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ],
+      "not_relics": [
+        "healers_satchel"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Seek the Compassion Blooms",
+      "description": "Follow the dead healer's notes into marshland where the flowers are said to open for acts of mercy.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "healer_relic_pursued"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "A week of following faded annotations brings you to moonlit water and a garden that should not exist."
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Copy the Remedy",
+      "description": "Sell careful copies of the notes to apothecaries while avoiding the marsh named in their final page.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "healer_relic_observed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 3,
+      "result": "The copies earn a tidy sum. None of the apothecaries believe a flower can judge the hand that gathers it."
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Return the Chest to the Hospice",
+      "description": "Give the dead healer's work to those who can search without abandoning patients already in their care.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "healer_relic_bypassed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The hospice places the chest beside its oldest remedies. A young apprentice promises to finish the search someday."
+    }
+  ]
+}

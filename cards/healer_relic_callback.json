@@ -1,0 +1,86 @@
+{
+  "id": "healer_relic_callback",
+  "title": "The Midnight Garden",
+  "description": "Following the journal brings you to a cultivated garden hidden deep in the marsh. Every flower bears the name of a patient someone failed to save, and one unopened bloom reacts when you approach. The garden will provide a lasting remedy, but only after you decide what part of the healer's burden to carry.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "healer",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [
+      "healer_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ],
+      "not_relics": [
+        "healers_satchel"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Give the Garden a Memory",
+      "description": "Speak the name of a patient you could not save and gather the blossom that grows from honest grief.",
+      "image": "",
+      "result": "The garden receives the name without judgment. A pale bloom folds itself into a salve that never dries.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "healer_relic_claimed"
+        ],
+        "remove_flags": [
+          "healer_relic_pursued"
+        ],
+        "unlock_relic": "healers_satchel"
+      },
+      "time_days": 1
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Gather Seeds for Others",
+      "description": "Leave the miraculous flower rooted, taking only seeds that ordinary healers may cultivate.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "healer_relic_lesson"
+        ],
+        "remove_flags": [
+          "healer_relic_pursued"
+        ]
+      },
+      "time_days": 1,
+      "result": "You depart with no perfect cure, but dozens of hospices may one day grow medicine of their own."
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Refuse to Feed Grief",
+      "description": "Leave when the garden asks you to turn a lost life into payment.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "healer_relic_rejected"
+        ],
+        "remove_flags": [
+          "healer_relic_pursued"
+        ]
+      },
+      "time_days": 2,
+      "result": "The flowers close as you retreat. Some cures cost more than their patients would ever ask you to surrender."
+    }
+  ]
+}

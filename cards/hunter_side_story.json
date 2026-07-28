@@ -1,0 +1,74 @@
+{
+  "id": "hunter_side_story",
+  "title": "The Broken Snare",
+  "description": "A steel snare lies broken beside a game trail, cut from the inside without opening its lock. The prints around it change from bare feet to paws and back again. A naturalist offers payment for proof of the creature, while fresh blood on the leaves shows it cannot have gone far.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "hunter",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Free Whatever Cut the Snare",
+      "description": "Follow the mingled boot and paw prints before another hunter resets the trap.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "hunter_side_helped"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "After two days you find a shapeshifter bleeding beside a broken snare and cut away the last iron teeth."
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Sell the Strange Tracks",
+      "description": "Copy the prints for a naturalist who pays well for evidence of creatures between human and beast.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "hunter_side_bargained"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The naturalist buys your drawings and immediately hires hunters to find the living proof."
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Warn in Hunter's Cant",
+      "description": "Mark the snare as forbidden quarry and leave the broken chain where its maker will see it.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_side_left"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The warning remains untouched overnight. Beside it, fresh paw prints form the hunter's sign for gratitude."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "hunter_relic_callback",
+  "title": "The Quarry Between Paths",
+  "description": "The compass leads to a clearing occupied by the same animal in two different places. Each body reacts to the other's movement, and neither leaves tracks outside the grass. The former owner has set traps around the clearing, forcing you to decide whether the creature is prey, evidence, or something that should remain unmeasured.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "hunter",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "hunter_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ],
+      "not_relics": [
+        "hunters_compass"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Spare Both Creatures",
+      "description": "Lower your bow and accept that the quarry's two bodies are one life beyond ordinary hunting.",
+      "image": "",
+      "result": "The paired creature steps together and leaves the Northless Compass at your feet—a guide earned through restraint.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "hunter_relic_claimed"
+        ],
+        "remove_flags": [
+          "hunter_relic_pursued"
+        ],
+        "unlock_relic": "hunters_compass"
+      },
+      "time_days": 1
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Mark the Crossing, Not the Quarry",
+      "description": "Chart the place where paths overlap so future travelers can avoid hunting what they do not understand.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "hunter_relic_lesson"
+        ],
+        "remove_flags": [
+          "hunter_relic_pursued"
+        ]
+      },
+      "time_days": 1,
+      "result": "You leave stone markers around the glade. When you look back, the creature is gone from both places."
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Break the Impossible Trail",
+      "description": "Destroy your map and walk due south until the compass can no longer tempt you.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "hunter_relic_rejected"
+        ],
+        "remove_flags": [
+          "hunter_relic_pursued"
+        ]
+      },
+      "time_days": 2,
+      "result": "The needle fights every step, then falls still. Some quarry remains wild only because someone chooses not to know it."
+    }
+  ]
+}

@@ -1,68 +1,190 @@
 {
   "id": "ring_reckoning",
   "title": "The Ring's Owner",
-  "description": "The lost ring has brought your earlier decision back to you.",
+  "description": "The ring you found has returned to the center of another dispute. Its owner, her family, and the person who now possesses it each know a different part of the story. Your earlier decision determines who recognizes you first and what they believe you owe.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
     "flags": [],
-    "any_flags": ["returned_ring", "sold_ring", "kept_ring"],
+    "any_flags": [
+      "returned_ring",
+      "sold_ring",
+      "kept_ring"
+    ],
     "not_flags": []
   },
   "variants": {
     "returned_ring": {
       "title": "A Family Remembers",
-      "description": "The elderly woman's family finds you at an inn. The ring was an heirloom, and they have not forgotten the stranger who returned it."
+      "description": "{time_since_origin}, the ring owner's family finds you at an inn and reserves a place at their table. The heirloom is home, and they have learned it contains the seal needed to claim property taken during the war. They offer thanks, but each relative has a different idea of what you deserve.",
+      "options": [
+        {
+          "id": "accept_family_thanks",
+          "title": "Accept Their Thanks",
+          "description": "Share their table and accept the reward they insist you earned.",
+          "image": "",
+          "effects": {
+            "gold": 20,
+            "greed": -5,
+            "popularity": 15,
+            "add_flags": [
+              "ring_thanks_accepted"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You share their meal and accept the reward they prepared. The family records your name beside the history of the returned heirloom."
+        },
+        {
+          "id": "refuse_family_reward",
+          "title": "Refuse the Reward",
+          "description": "Tell them that returning what was theirs requires no payment.",
+          "image": "",
+          "effects": {
+            "gold": 0,
+            "greed": -10,
+            "popularity": 25,
+            "add_flags": [
+              "ring_reward_refused"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You decline payment and explain that returning the ring settled the matter. The family uses the money to repair the owner's home."
+        },
+        {
+          "id": "request_family_favor",
+          "title": "Ask for a Favor",
+          "description": "Their gratitude may be worth more than a purse of coins.",
+          "image": "",
+          "effects": {
+            "gold": 10,
+            "greed": 5,
+            "popularity": 10,
+            "add_flags": [
+              "ring_favor_requested"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You ask for introductions and assistance instead of coin. The family agrees and provides letters recognized throughout the district."
+        }
+      ]
     },
     "sold_ring": {
       "title": "A Familiar Ring for Sale",
-      "description": "A jeweler displays the ring you sold, while an elderly woman argues that it was stolen from her family. Then she notices you."
+      "description": "{time_since_origin}, a jeweler displays the ring you sold while its elderly owner demands that it be removed from auction. The merchant identifies you as the seller and produces a receipt bearing your name. Returning the heirloom now will require money, honesty, or someone willing to accept the blame.",
+      "options": [
+        {
+          "id": "confess_ring_sale",
+          "title": "Confess the Sale",
+          "description": "Admit that you found the ring and sold it before learning its history.",
+          "image": "",
+          "effects": {
+            "gold": -30,
+            "greed": -10,
+            "popularity": 10,
+            "add_flags": [
+              "ring_sale_confessed"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You admit finding and selling the ring before understanding its history. The owner accepts the truth but still expects the loss to be repaired."
+        },
+        {
+          "id": "buy_ring_back",
+          "title": "Buy It Back",
+          "description": "Pay the jeweler and return the heirloom without making excuses.",
+          "image": "",
+          "effects": {
+            "gold": -50,
+            "greed": -5,
+            "popularity": 20,
+            "add_flags": [
+              "ring_reclaimed_for_family"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You repay the jeweler and return the heirloom at your own expense. The family takes the ring and withdraws its accusation."
+        },
+        {
+          "id": "blame_ring_jeweler",
+          "title": "Blame the Jeweler",
+          "description": "Insist that the merchant knew more about the ring than you did.",
+          "image": "",
+          "effects": {
+            "gold": 10,
+            "greed": 10,
+            "popularity": -20,
+            "add_flags": [
+              "ring_blame_shifted"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You accuse the jeweler of recognizing stolen property and arranging the sale. The dispute shifts toward the merchant, who produces your signed receipt."
+        }
+      ]
     },
     "kept_ring": {
       "title": "The Ring Is Recognized",
-      "description": "The ring slips into view while you pay for a meal. Across the room, its elderly owner gasps and points directly at you."
+      "description": "{time_since_origin}, the ring slips into view while you pay for a meal. Its elderly owner recognizes the worn family crest and asks where you found it. Her relatives block the exits while the innkeeper sends for a magistrate, leaving little time to decide what possession means.",
+      "options": [
+        {
+          "id": "return_kept_ring",
+          "title": "Return It Now",
+          "description": "Give back the heirloom and admit that you should have done so sooner.",
+          "image": "",
+          "effects": {
+            "gold": 0,
+            "greed": -10,
+            "popularity": 10,
+            "add_flags": [
+              "kept_ring_returned"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You surrender the heirloom and admit you should have returned it earlier. The owner accepts the ring but not your explanation."
+        },
+        {
+          "id": "demand_finders_fee",
+          "title": "Demand a Finder's Fee",
+          "description": "Offer the ring back only if its owner pays for your trouble.",
+          "image": "",
+          "effects": {
+            "gold": 25,
+            "greed": 10,
+            "popularity": -10,
+            "add_flags": [
+              "ring_fee_demanded"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You hold the ring until the family agrees to pay. They recover the heirloom and ensure everyone in the inn understands the terms."
+        },
+        {
+          "id": "claim_kept_ring",
+          "title": "Claim It as Yours",
+          "description": "Refuse to surrender something that has been in your possession this long.",
+          "image": "",
+          "effects": {
+            "gold": 0,
+            "greed": 10,
+            "popularity": -20,
+            "add_flags": [
+              "ring_ownership_claimed"
+            ],
+            "remove_flags": []
+          },
+          "time_days": 1,
+          "result": "You refuse to surrender the ring and require the magistrate to prove ownership. The family begins gathering witnesses while you retain possession."
+        }
+      ]
     }
-  },
-  "options": [
-    {
-      "id": "tell_the_truth",
-      "title": "Tell the Truth",
-      "description": "Explain exactly what happened and accept the consequences.",
-      "image": "",
-      "effects": {
-        "gold": -10,
-        "greed": -5,
-        "popularity": 20,
-        "add_flags": ["ring_truth_told"],
-        "remove_flags": []
-      }
-    },
-    {
-      "id": "bargain_over_ring",
-      "title": "Strike a Bargain",
-      "description": "Memory has value, but so does leverage.",
-      "image": "",
-      "effects": {
-        "gold": 25,
-        "greed": 10,
-        "popularity": -5,
-        "add_flags": ["ring_bargain_struck"],
-        "remove_flags": []
-      }
-    },
-    {
-      "id": "deny_everything",
-      "title": "Deny Everything",
-      "description": "A familiar face is not proof of anything.",
-      "image": "",
-      "effects": {
-        "gold": 0,
-        "greed": 5,
-        "popularity": -15,
-        "add_flags": ["ring_claim_denied"],
-        "remove_flags": []
-      }
-    }
-  ]
+  }
 }

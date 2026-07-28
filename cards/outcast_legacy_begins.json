@@ -1,0 +1,78 @@
+{
+  "id": "outcast_legacy_begins",
+  "title": "The City Beneath the Road",
+  "description": "At a roadside prison camp, a dying inmate presses a map scratched onto tin into your hand. It marks an entrance beneath the old imperial road and names a city built by people the surface cast out. The guards have noticed the exchange, and the hidden route will not remain secret for long.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "hero_scope": "outcast",
+  "tags": [
+    "underworld"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_outcast"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "outcast"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Descend the Hidden Mile",
+      "description": "Follow the prison-tin map below the imperial road and hear the exiles' case before choosing their future.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "outcast_legacy_quest",
+          "outcast_legacy_committed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "Seven days underground teach you how carefully the forgotten city has survived. Its people ask you to remain for the judgment ahead."
+    },
+    {
+      "id": "close_this_path",
+      "title": "Burn the Prison-Tin Map",
+      "description": "Destroy the only route you know and leave the hidden city to decide its fate without a surface-born judge.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "outcast_legacy_declined"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The map curls into ash. Whatever rises beneath the road will do so without your name attached to it."
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Warn the Tunnel Watch",
+      "description": "Carry word of an approaching patrol to the nearest hidden gate, but refuse passage into the city itself.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "outcast_legacy_limited_help"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The watch pays for your warning and seals the gate. Their deeper struggle remains beyond the stone."
+    }
+  ]
+}

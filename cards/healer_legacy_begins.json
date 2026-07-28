@@ -1,0 +1,78 @@
+{
+  "id": "healer_legacy_begins",
+  "title": "The Red Bells",
+  "description": "Red cloth hangs from every doorway as you approach a valley village under quarantine. Its warning bells have rung for nine days, and the exhausted gate watch says the fever now changes symptoms between patients. Entering means the gates will close behind you until the outbreak ends or everyone inside dies.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "hero_scope": "healer",
+  "tags": [
+    "village"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_healer"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "healer"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Enter Before the Gates Close",
+      "description": "Carry your remedies into the quarantined valley and accept that no one leaves until the red bells fall silent.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "healer_legacy_quest",
+          "healer_legacy_committed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 14,
+      "result": "The gate closes behind you. For two weeks you move from bed to bed, learning that the fever changes whenever the bells ring."
+    },
+    {
+      "id": "close_this_path",
+      "title": "Send Instructions Through the Gate",
+      "description": "Leave your treatment notes with the frightened watch and continue before quarantine traps you inside.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "healer_legacy_declined"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The watch copies every line. Whether paper can substitute for a healer is a question you choose not to witness."
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Treat the Gatehouse",
+      "description": "Stabilize the guards and travelers outside the walls without entering the infected valley.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "healer_legacy_limited_help"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "After two exhausting days, the gatehouse can function again. The fever beyond it remains someone else's burden."
+    }
+  ]
+}

@@ -1,15 +1,23 @@
 {
   "id": "price_of_knowledge",
   "title": "The Price of Knowledge",
-  "description": "The witch smiles as she closes her ancient tome. \"Knowledge is never free,\" she whispers. \"Now... what will you offer in return?\"",
+  "description": "{time_since_origin}, the witch closes the book after giving you the answer you requested. She now explains that the cost was never the journey to her cottage. You may pay with coin, promise future service, or refuse and accept what she will do with the debt.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
+  "tags": [
+    "magic"
+  ],
   "trigger": {
     "flags": [
       "accepted_bargain"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_heroes": [
+        "witch"
+      ]
+    }
   },
   "options": [
     {
@@ -28,7 +36,9 @@
         "remove_flags": [
           "accepted_bargain"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "The witch counts the payment and marks the debt satisfied. The information remains yours without any future claim on your service."
     },
     {
       "id": "offer_loyalty",
@@ -46,7 +56,9 @@
         "remove_flags": [
           "accepted_bargain"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You promise to answer when the witch calls. She records the oath in the same book that contained your requested knowledge."
     },
     {
       "id": "refuse_payment",
@@ -64,7 +76,9 @@
         "remove_flags": [
           "accepted_bargain"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You reject every price after taking the answer. The witch allows you to leave, but begins preparing another way to collect."
     }
   ]
 }

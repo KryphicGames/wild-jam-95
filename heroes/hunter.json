@@ -1,0 +1,18 @@
+{
+  "id": "hunter",
+  "title": "The Hunter",
+  "description": "Tracks, broken branches, and distant calls tell you what others cannot see. The wilderness is familiar; crowded halls are another matter.",
+  "image": "",
+  "starting_stats": {
+    "gold": 25,
+    "greed": 0,
+    "popularity": 5
+  },
+  "starting_flags": [
+    "hero_hunter"
+  ],
+  "unlock_hint": "Collect Wolf's Token by bringing the pack's story to a peaceful end.",
+  "unlock_message": "The Hunter has agreed to guide your path.",
+  "ability": "Trailcraft: wilderness events provide 5 additional Gold and Popularity.",
+  "drawback": "Uncomfortable at Court: courtly events add 5 Greed."
+}

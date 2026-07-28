@@ -1,0 +1,93 @@
+{
+  "id": "hunter_side_callback",
+  "title": "Tracks Beside Your Own",
+  "description": "The person or creature connected to the broken snare has found your trail. Whether they approach for protection, payment, or judgment depends on whether you followed the tracks, sold your evidence, or left a hunter's warning. Another group is close behind them, and the meeting cannot remain private for long.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "hunter",
+  "tags": [
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "hunter_side_helped",
+      "hunter_side_bargained",
+      "hunter_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "hunter"
+      ]
+    }
+  },
+  "variants": {
+    "hunter_side_helped": {
+      "title": "Tracks Beside Your Own",
+      "description": "{time_since_origin}, the shapeshifter you freed from the broken snare finds your trail and approaches in human form. Trophy hunters have surrounded its refuge after following the blood you could not conceal. It trusts you because you helped before, but several trapped hunters inside the refuge now need protection as well."
+    },
+    "hunter_side_bargained": {
+      "title": "Tracks Beside Your Own",
+      "description": "{time_since_origin}, the naturalist who purchased your drawings has located the shapeshifter's camp and offers you a final share of the bounty. Armed collectors are preparing to enter at dawn, while the creature has taken one of their scouts prisoner. Both sides believe your earlier sale placed you on their side."
+    },
+    "hunter_side_left": {
+      "title": "Tracks Beside Your Own",
+      "description": "{time_since_origin}, paw prints appear beside your own and follow the warning marks you left near the broken snare. The shapeshifter understood your message, but a hunter copied the signs and used them to locate its refuge. The creature asks whether the warning was protection or another trap."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Offer the Shapeshifter Sanctuary",
+      "description": "Guide the hunted creature to a valley where neither form will be treated as prey.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "hunter_side_bonded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The shapeshifter accepts your route and promises to guard the valley's boundary in return."
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Claim the Naturalist's Bounty",
+      "description": "Trade the hidden camp's location for enough gold to keep other hunters away from your own trails.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "hunter_side_rewarded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The payment is excellent. By nightfall, armed collectors are already moving toward the coordinates you sold."
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Teach Both Sides the Boundary",
+      "description": "Bring hunter and shapeshifter together and mark where traps, villages, and wild paths must end.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "hunter_side_released"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "Neither side trusts the other, but both understand the marks you carve. For now, the snares remain empty."
+    }
+  ]
+}

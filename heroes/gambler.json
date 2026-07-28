@@ -1,0 +1,18 @@
+{
+  "id": "gambler",
+  "title": "The Gambler",
+  "description": "You have never trusted a safe road when a dangerous one promised a better story. Fortune rewards conviction, right until it does not.",
+  "image": "",
+  "starting_stats": {
+    "gold": 40,
+    "greed": 15,
+    "popularity": 0
+  },
+  "starting_flags": [
+    "hero_gambler"
+  ],
+  "unlock_hint": "Finish a legend with at least 120 Gold and 25 Greed.",
+  "unlock_message": "The Gambler has wagered their fate on your journey.",
+  "ability": "All In: every stat gain is increased by half.",
+  "drawback": "All In: every stat loss is also increased by half."
+}

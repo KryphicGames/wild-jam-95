@@ -1,7 +1,7 @@
 {
   "id": "mysterious_stranger",
   "title": "A Mysterious Stranger",
-  "description": "As dusk settles over the road, a hooded traveler approaches without a sound. They silently hold out a small wooden box before disappearing into the fog. The box is warm to the touch.",
+  "description": "Shortly before dawn, a hooded stranger steps into your camp and places a locked wooden box beside the fire. They say it must reach the next town unopened, but refuse to explain what it contains or why they cannot carry it. Before you can answer, hoofbeats sound on the road behind them.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -23,7 +23,9 @@
           "opened_mysterious_box"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You force the lock after the stranger disappears. Something unseen leaves the box, and your shadow no longer moves at exactly the same time."
     },
     {
       "id": "return_box",
@@ -38,12 +40,14 @@
           "returned_mysterious_box"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You track the stranger's route and return the sealed box before the riders find you. They accept it and record that you resisted opening it."
     },
     {
       "id": "leave_box",
-      "title": "Leave It Alone",
-      "description": "Some mysteries are better left unsolved.",
+      "title": "Refuse the Box",
+      "description": "Leave the sealed burden in the stranger's hands and continue without learning why they chose you.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -53,7 +57,9 @@
           "ignored_mysterious_box"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The hooded figure makes no second offer. That night, you dream of a latch clicking open somewhere far behind you."
     }
   ]
 }

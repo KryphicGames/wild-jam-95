@@ -1,15 +1,24 @@
 {
   "id": "dragon_hatching",
   "title": "Cracks in the Night",
-  "description": "As you rest beside your campfire, faint cracking echoes through the darkness. The egg begins to split open. A tiny dragon struggles to free itself, looking to you as the first creature it sees.",
+  "description": "{time_since_origin}, cracking sounds wake you beside the campfire. The egg splits open, and a small dragon struggles through the shell before fixing its attention on you. It is hungry, frightened, and already strong enough to scorch the blanket you use to lift it.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
+  "tags": [
+    "wilderness",
+    "dragon"
+  ],
   "trigger": {
     "flags": [
       "kept_dragon_egg"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_heroes": [
+        "dragon_keeper"
+      ]
+    }
   },
   "options": [
     {
@@ -28,7 +37,9 @@
         "remove_flags": [
           "kept_dragon_egg"
         ]
-      }
+      },
+      "time_days": 14,
+      "result": "You feed the hatchling, shelter it from the search party, and treat its damaged wing. It begins following your commands voluntarily."
     },
     {
       "id": "train_hatchling",
@@ -46,7 +57,9 @@
         "remove_flags": [
           "kept_dragon_egg"
         ]
-      }
+      },
+      "time_days": 30,
+      "result": "Over the next month, the dragon learns to carry weight, respond to signals, and control its fire. It also learns exactly when you reward obedience."
     },
     {
       "id": "abandon_hatchling",
@@ -64,7 +77,9 @@
         "remove_flags": [
           "kept_dragon_egg"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You leave food beside the broken shell and depart before the hatchling can follow. Its calls continue until distance covers them."
     }
   ]
 }

@@ -1,13 +1,45 @@
 {
   "id": "ancient_shrine",
   "title": "Ancient Shrine",
-  "description": "Hidden deep within the woods stands a weathered shrine, untouched by time. Fresh flowers rest upon the altar despite no one being in sight. A faint warmth lingers in the air, as though something is quietly watching.",
+  "description": "Late in the afternoon, you find a roadside shrine half buried beneath ivy and fallen branches. The altar has been cleaned recently, but no footprints lead away from it. A shallow bowl waits beneath the weathered figure, holding three fresh flowers and a single old coin.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "tags": [
+    "wilderness",
+    "magic"
+  ],
   "trigger": {
     "flags": [],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_relics": [
+        "shrine_candle"
+      ]
+    }
+  },
+  "hero_options": {
+    "hero_witch": {
+      "replace": "search_shrine",
+      "option": {
+        "id": "speak_to_the_presence",
+        "title": "Speak to the Presence",
+        "description": "Address the watcher by the old name hidden beneath the shrine stones.",
+        "image": "",
+        "effects": {
+          "gold": 10,
+          "greed": 10,
+          "popularity": 5,
+          "add_flags": [
+            "honored_shrine",
+            "witch_spoke_to_shrine"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 1,
+        "result": "The hidden presence answers the old name and explains why the shrine was sealed. It recognizes your training and permits you to pass safely."
+      }
+    }
   },
   "options": [
     {
@@ -23,7 +55,9 @@
           "honored_shrine"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You clean the altar and leave your coins beside the fresh flowers. The air warms briefly before you return to the road."
     },
     {
       "id": "search_shrine",
@@ -38,7 +72,9 @@
           "searched_shrine"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "A loose stone reveals a narrow compartment containing old coins and a wrapped object. Removing them disturbs something beneath the altar."
     },
     {
       "id": "loot_shrine",
@@ -53,7 +89,9 @@
           "desecrated_shrine"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You empty the bowl and pry valuables from the figure before anyone arrives. The fresh flowers turn brown as you leave."
     }
   ]
 }

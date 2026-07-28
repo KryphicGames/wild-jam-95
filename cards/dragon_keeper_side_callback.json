@@ -1,0 +1,94 @@
+{
+  "id": "dragon_keeper_side_callback",
+  "title": "Smoke over the Camp",
+  "description": "The trail from the poacher's chain ends at a camp built around storm-iron cages. The camp's defenses and the prisoners' condition depend on whether you followed directly, sent hunters toward a false nest, or marked the chain for the captive to recognize. Both dragons and people are being held inside.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "dragon_keeper",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [],
+    "any_flags": [
+      "dragon_keeper_side_helped",
+      "dragon_keeper_side_bargained",
+      "dragon_keeper_side_left"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ]
+    }
+  },
+  "variants": {
+    "dragon_keeper_side_helped": {
+      "title": "Smoke over the Camp",
+      "description": "{time_since_origin}, the poacher's trail ends at a camp built around storm-iron cages. Because you followed quickly, the young dragon remains alive inside the nearest enclosure, but several captured hunters are held beside it. The camp leader threatens to kill one group if you move to free the other."
+    },
+    "dragon_keeper_side_bargained": {
+      "title": "Smoke over the Camp",
+      "description": "{time_since_origin}, the false-nest directions have drawn most of the hunters toward empty cliffs. Their reduced camp still holds several young dragons and the people who tried to free them. The payment you accepted bought this opening, but the returning patrol will recognize the deception before nightfall."
+    },
+    "dragon_keeper_side_left": {
+      "title": "Smoke over the Camp",
+      "description": "{time_since_origin}, smoke answers the warning you carved into the broken chain. The captive dragon used the mark to guide you toward the camp, but its captors noticed the signal and prepared an ambush. Storm-iron cages hold both dragons and local villagers when you arrive."
+    }
+  },
+  "options": [
+    {
+      "id": "honor_the_connection",
+      "title": "Free Captive and Hunter Alike",
+      "description": "Break the cages, then spare the poachers who surrender so the young dragon's first lesson is not vengeance.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": -10,
+        "popularity": 20,
+        "add_flags": [
+          "dragon_keeper_side_bonded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The captives climb into open air. The hunters leave without weapons, carrying a mercy none expected."
+    },
+    {
+      "id": "accept_the_reward",
+      "title": "Claim the Poachers' Storm-Iron",
+      "description": "Rescue the dragons and take the valuable cage metal as payment for the risk.",
+      "image": "",
+      "effects": {
+        "gold": 30,
+        "greed": 5,
+        "popularity": 5,
+        "add_flags": [
+          "dragon_keeper_side_rewarded"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The freed dragons watch as you dismantle every bar. Your wagons leave heavy, but no cage remains usable."
+    },
+    {
+      "id": "send_them_forward",
+      "title": "Turn the Camp into a Sanctuary",
+      "description": "Make former hunters rebuild their cages as shelters and serve the creatures they captured.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 10,
+        "add_flags": [
+          "dragon_keeper_side_released"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "Work begins under watchful wings. In time, smoke from this camp may mean refuge rather than fear."
+    }
+  ]
+}

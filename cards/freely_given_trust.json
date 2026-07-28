@@ -1,7 +1,7 @@
 {
   "id": "freely_given_trust",
   "title": "A Key Freely Given",
-  "description": "A dying innkeeper presses a key into your hand. Your selfless reputation convinced her that a stranger could be trusted with the future of her family.",
+  "description": "An elderly courier collapses beside your camp after several days without sleep. She gives you a brass key and asks you to deliver it to a village vault before the people pursuing her arrive. She refuses payment and says she chose you because someone once described a decision you made on the road.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -9,7 +9,9 @@
     "flags": [],
     "not_flags": [],
     "stats": {
-      "greed": {"max": -5}
+      "greed": {
+        "max": -5
+      }
     }
   },
   "options": [
@@ -22,9 +24,13 @@
         "gold": -10,
         "greed": -10,
         "popularity": 25,
-        "add_flags": ["innkeepers_trust_honored"],
+        "add_flags": [
+          "innkeepers_trust_honored"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 14,
+      "result": "You deliver the key and remain until the vault is secured. The villagers confirm that nothing was taken and record the courier's final message."
     },
     {
       "id": "open_the_vault",
@@ -35,9 +41,13 @@
         "gold": 60,
         "greed": 25,
         "popularity": -20,
-        "add_flags": ["innkeepers_trust_broken"],
+        "add_flags": [
+          "innkeepers_trust_broken"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The key opens a store of emergency coin and sealed records. You take what you want before the village understands why the courier failed to arrive."
     },
     {
       "id": "share_the_burden",
@@ -48,9 +58,13 @@
         "gold": 0,
         "greed": -5,
         "popularity": 15,
-        "add_flags": ["innkeepers_key_returned"],
+        "add_flags": [
+          "innkeepers_key_returned"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You bring the key to the village council and require witnesses for every step. The vault is opened, counted, and secured in public."
     }
   ]
 }

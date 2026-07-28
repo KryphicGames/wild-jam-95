@@ -1,15 +1,23 @@
 {
   "id": "floating_fortress",
   "title": "The Floating Fortress",
-  "description": "Without warning, the sky darkens. A fortress the size of a mountain descends from the clouds, casting its shadow across the kingdom. Panic spreads as people flee in every direction. Whatever happened to the King suddenly seems insignificant.",
+  "description": "{time_since_origin}, warning bells sound across the capital as a fortress descends from the clouds. Its lower towers carry the missing king's banners, and armed figures are gathering along its walls. The court, the army, and the people you met during the crisis now look to you for a final decision.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "tags": [
+    "courtly"
+  ],
   "trigger": {
     "flags": [
       "kingdom_finale_ready"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_heroes": [
+        "noble"
+      ]
+    }
   },
   "options": [
     {
@@ -18,7 +26,11 @@
       "description": "Lead the people to safety and organize a desperate defense against the colossal fortress.",
       "result": "The alliances and loyalties formed along your journey answer your call. A frightened kingdom becomes a united defense.",
       "requirements": {
-        "any_flags": ["supported_heir", "searched_for_king", "joined_soldiers"]
+        "any_flags": [
+          "supported_heir",
+          "searched_for_king",
+          "joined_soldiers"
+        ]
       },
       "locked_reason": "You did not build the trust or alliances required to rally the kingdom.",
       "image": "",
@@ -41,7 +53,8 @@
           "defied_the_crown",
           "paid_summons"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "claim_the_fortress",
@@ -49,7 +62,10 @@
       "description": "If such power exists, it should belong to you. Board the fortress and seize control.",
       "result": "Your earlier defiance prepared you to seize power rather than ask for it. The fortress becomes the throne you chose for yourself.",
       "requirements": {
-        "any_flags": ["claimed_throne", "defied_the_crown"]
+        "any_flags": [
+          "claimed_throne",
+          "defied_the_crown"
+        ]
       },
       "locked_reason": "Your path never established the ambition or authority needed to claim the fortress.",
       "image": "",
@@ -72,7 +88,8 @@
           "defied_the_crown",
           "paid_summons"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "loot_the_chaos",
@@ -80,7 +97,11 @@
       "description": "While everyone else focuses on survival, you quietly gather whatever treasures have been abandoned.",
       "result": "You recognize the opportunities hidden inside disaster. By the time order returns, the abandoned wealth has already changed hands.",
       "requirements": {
-        "any_flags": ["bribed_captain", "paid_summons", "searched_for_king"]
+        "any_flags": [
+          "bribed_captain",
+          "paid_summons",
+          "searched_for_king"
+        ]
       },
       "locked_reason": "Your earlier choices did not provide the contacts or information needed to profit from the chaos.",
       "image": "",
@@ -103,7 +124,8 @@
           "defied_the_crown",
           "paid_summons"
         ]
-      }
+      },
+      "time_days": 30
     }
   ]
 }

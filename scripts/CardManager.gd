@@ -46,7 +46,11 @@ func load_cards():
 		var card: Dictionary = json.data
 		if !_has_valid_card_type(card, path):
 			continue
+		if !_has_valid_hero_scope(card, path):
+			continue
 		if !_has_valid_callback_variants(card, path):
+			continue
+		if !_has_valid_choice_durations(card, path):
 			continue
 		cards.append(card)
 	dir.list_dir_end()
@@ -57,7 +61,7 @@ func load_cards():
 func get_random_card(game) -> Dictionary:
 	var available := []
 	for card in cards:
-		if used_cards.has(card.id) && !card.repeatable:
+		if used_cards.has(card.id):
 			continue
 		if can_trigger(game, card):
 			available.append(card)
@@ -69,11 +73,15 @@ func get_random_card(game) -> Dictionary:
 
 
 func can_trigger(game, card: Dictionary) -> bool:
+	if !_matches_active_hero(game, str(card.get("hero_scope", ""))):
+		return false
 	if !_can_draw_card_type(game, str(card.card_type)):
 		return false
 	if !card.has("trigger"):
 		return true
 	var trigger = card.trigger
+	if !_meets_progression_requirements(trigger.get("progression", {})):
+		return false
 	if trigger.has("flags"):
 		for flag in trigger.flags:
 			if !game.flags.has(flag):
@@ -104,20 +112,63 @@ func can_trigger(game, card: Dictionary) -> bool:
 	return true
 
 
+func _meets_progression_requirements(requirements: Dictionary) -> bool:
+	for hero_id in requirements.get("heroes", []):
+		if !ProgressionManager.is_hero_unlocked(str(hero_id)):
+			return false
+	for hero_id in requirements.get("not_heroes", []):
+		if ProgressionManager.is_hero_unlocked(str(hero_id)):
+			return false
+	for relic_id in requirements.get("relics", []):
+		if !ProgressionManager.is_relic_unlocked(str(relic_id)):
+			return false
+	for relic_id in requirements.get("not_relics", []):
+		if ProgressionManager.is_relic_unlocked(str(relic_id)):
+			return false
+	return true
+
+
 func _resolve_card_variant(game, card: Dictionary) -> Dictionary:
 	var resolved_card := card.duplicate(true)
-	if !card.has("variants") || typeof(card.variants) != TYPE_DICTIONARY:
-		return resolved_card
+	var trigger: Dictionary = card.get("trigger", {})
+	var callback_flags: Array = trigger.get("flags", []).duplicate()
+	callback_flags.append_array(trigger.get("any_flags", []))
+	resolved_card["_callback_flags"] = callback_flags
+	resolved_card["_is_callback"] = card.has("variants")
+	if card.has("variants") && typeof(card.variants) == TYPE_DICTIONARY:
+		for required_flag in card.variants:
+			if !game.flags.has(required_flag):
+				continue
+			var variant: Dictionary = card.variants[required_flag]
+			for field in variant:
+				resolved_card[field] = variant[field]
+			resolved_card["_callback_flag"] = str(required_flag)
+			break
+	resolved_card.erase("variants")
 
-	for required_flag in card.variants:
-		if !game.flags.has(required_flag):
-			continue
-		var variant: Dictionary = card.variants[required_flag]
-		for field in variant:
-			resolved_card[field] = variant[field]
-		resolved_card.erase("variants")
-		return resolved_card
+	if card.has("hero_options") && typeof(card.hero_options) == TYPE_DICTIONARY:
+		for hero_flag in card.hero_options:
+			if !game.flags.has(hero_flag):
+				continue
+			var hero_option: Dictionary = card.hero_options[hero_flag]
+			_replace_option(
+				resolved_card,
+				str(hero_option.get("replace", "")),
+				hero_option.get("option", {})
+			)
+			break
+	resolved_card.erase("hero_options")
 	return resolved_card
+
+
+func _replace_option(card: Dictionary, option_id: String, replacement: Dictionary) -> void:
+	if option_id.is_empty() || replacement.is_empty():
+		return
+	var options: Array = card.get("options", [])
+	for index in range(options.size()):
+		if str(options[index].get("id", "")) == option_id:
+			options[index] = replacement.duplicate(true)
+			return
 
 
 func _has_valid_card_type(card: Dictionary, path: String) -> bool:
@@ -128,6 +179,22 @@ func _has_valid_card_type(card: Dictionary, path: String) -> bool:
 		Log.Error("Unsupported card_type '" + str(card.card_type) + "' in " + path, loggerPrefix)
 		return false
 	return true
+
+
+func _has_valid_hero_scope(card: Dictionary, path: String) -> bool:
+	if !card.has("hero_scope"):
+		return true
+	if typeof(card.hero_scope) != TYPE_STRING || str(card.hero_scope).is_empty():
+		Log.Error("Card hero_scope must be a non-empty hero id: " + path, loggerPrefix)
+		return false
+	return true
+
+
+func _matches_active_hero(game, hero_scope: String) -> bool:
+	if hero_scope.is_empty():
+		return true
+	var active_hero: Dictionary = game.get("current_hero")
+	return str(active_hero.get("id", "")) == hero_scope
 
 
 func _has_valid_callback_variants(card: Dictionary, path: String) -> bool:
@@ -156,6 +223,32 @@ func _has_valid_callback_variants(card: Dictionary, path: String) -> bool:
 	return true
 
 
+func _has_valid_choice_durations(card: Dictionary, path: String) -> bool:
+	var option_groups: Array = [card.get("options", [])]
+	var variants: Dictionary = card.get("variants", {})
+	for variant_value in variants.values():
+		var variant: Dictionary = variant_value
+		if variant.has("options"):
+			option_groups.append(variant.options)
+	var hero_options: Dictionary = card.get("hero_options", {})
+	for hero_option_value in hero_options.values():
+		var hero_option: Dictionary = hero_option_value
+		option_groups.append([hero_option.get("option", {})])
+
+	for options_value in option_groups:
+		var options: Array = options_value
+		for option_value in options:
+			var option: Dictionary = option_value
+			if !option.has("time_days") || int(option.time_days) <= 0:
+				Log.Error(
+					"Choice '" + str(option.get("id", "unknown"))
+					+ "' must define a positive time_days value: " + path,
+					loggerPrefix
+				)
+				return false
+	return true
+
+
 func _can_draw_card_type(game, card_type: String) -> bool:
 	var quest_is_active: bool = game.flags.has(ACTIVE_QUEST_FLAG)
 	match card_type:
@@ -177,14 +270,24 @@ func can_apply_effects(game, effects: Dictionary) -> bool:
 	return true
 
 
-func can_choose_option(game, option: Dictionary) -> bool:
-	if !can_apply_effects(game, option.get("effects", {})):
+func can_choose_option(
+	game,
+	option: Dictionary,
+	effective_effects: Dictionary = {}
+) -> bool:
+	var effects := _get_choice_effects(option, effective_effects)
+	if !can_apply_effects(game, effects):
 		return false
 	return _meets_option_requirements(game, option.get("requirements", {}))
 
 
-func get_option_lock_reason(game, option: Dictionary) -> String:
-	if !can_apply_effects(game, option.get("effects", {})):
+func get_option_lock_reason(
+	game,
+	option: Dictionary,
+	effective_effects: Dictionary = {}
+) -> String:
+	var effects := _get_choice_effects(option, effective_effects)
+	if !can_apply_effects(game, effects):
 		return "You do not have enough Gold to choose this."
 	if !_meets_option_requirements(game, option.get("requirements", {})):
 		return str(option.get(
@@ -192,6 +295,12 @@ func get_option_lock_reason(game, option: Dictionary) -> String:
 			"Your earlier decisions did not prepare this path."
 		))
 	return ""
+
+
+func _get_choice_effects(option: Dictionary, effective_effects: Dictionary) -> Dictionary:
+	if !effective_effects.is_empty():
+		return effective_effects
+	return option.get("effects", {})
 
 
 func _meets_option_requirements(game, requirements: Dictionary) -> bool:
@@ -232,6 +341,8 @@ func apply_effects(game, effects: Dictionary):
 			"remove_flags":
 				for flag in effects[key]:
 					game.flags.erase(flag)
+			"unlock_relic":
+				continue
 			_:
 				game.set(
 					key,

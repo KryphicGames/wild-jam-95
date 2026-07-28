@@ -1,0 +1,77 @@
+{
+  "id": "noble_relic_story",
+  "title": "The Signet Without a King",
+  "description": "A royal signet lies beneath the altar of a chapel damaged during the succession wars. The priest says it still compels minor officials to obey whoever presents it, even though no recognized monarch remains. Riders from two rival courts are already searching the ruins, and both will pay for the seal.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "noble",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ],
+      "not_relics": [
+        "royal_signet"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "follow_the_relic",
+      "title": "Carry the Signet to Court",
+      "description": "Bring the kingless seal before local rulers and discover whose commands it can still compel.",
+      "image": "",
+      "effects": {
+        "gold": -5,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "noble_relic_pursued"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "For a week, doors open before the signet while every official insists they obeyed from choice. One ancient witness asks to see it."
+    },
+    {
+      "id": "study_from_afar",
+      "title": "Take Impressions of the Seal",
+      "description": "Record its heraldry for historians, then sell authenticated copies to collectors.",
+      "image": "",
+      "effects": {
+        "gold": 10,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "noble_relic_observed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 3,
+      "result": "The copies bring money and invitations. You keep the true signet wrapped, unwilling to learn whom it might command."
+    },
+    {
+      "id": "leave_it_undisturbed",
+      "title": "Return It Beneath the Altar",
+      "description": "Seal the signet where no claimant can turn dead authority into living obedience.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "noble_relic_bypassed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "Stone closes over the royal mark. The ruined chapel feels lighter without a king waiting inside it."
+    }
+  ]
+}

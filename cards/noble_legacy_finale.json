@@ -1,0 +1,85 @@
+{
+  "id": "noble_legacy_finale",
+  "title": "The Hall of Oaths",
+  "description": "{time_since_origin}, every claimant gathers beneath the cracked seal in the Hall of Oaths. The testimony you collected has discredited simple claims of birthright, but the realm still needs a government. You can restore the crown under new terms, establish a public council, or claim authority before another faction takes it by force.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_end",
+  "hero_scope": "noble",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [
+      "noble_legacy_quest"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ending_1",
+      "title": "Restore the Crown",
+      "description": "Return the realm to lawful rule under binding promises of reform.",
+      "image": "",
+      "result": "Return the realm to lawful rule under binding promises of reform.",
+      "effects": {
+        "gold": -20,
+        "greed": -10,
+        "popularity": 45,
+        "add_flags": [
+          "noble_crown_restored"
+        ],
+        "remove_flags": [
+          "noble_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_2",
+      "title": "Found a Council",
+      "description": "Replace the empty throne with voices drawn from every province.",
+      "image": "",
+      "result": "Replace the empty throne with voices drawn from every province.",
+      "effects": {
+        "gold": -10,
+        "greed": -15,
+        "popularity": 35,
+        "add_flags": [
+          "noble_council_founded"
+        ],
+        "remove_flags": [
+          "noble_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    },
+    {
+      "id": "ending_3",
+      "title": "Claim the Crown",
+      "description": "Declare that only your authority can end the uncertainty.",
+      "image": "",
+      "result": "Declare that only your authority can end the uncertainty.",
+      "effects": {
+        "gold": 40,
+        "greed": 25,
+        "popularity": -10,
+        "add_flags": [
+          "noble_crown_claimed"
+        ],
+        "remove_flags": [
+          "noble_legacy_quest",
+          "active_quest"
+        ]
+      },
+      "time_days": 30
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "gambler_relic_callback",
+  "title": "The Player Who Never Lost",
+  "description": "The die's former owner waits at a private table with witnesses and a written set of rules. They predict your first three rolls before you touch the cup and offer the die if you can produce an outcome they did not purchase in advance. Several former opponents are watching for proof that the game was fixed.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "gambler",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [
+      "gambler_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ],
+      "not_relics": [
+        "loaded_die"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Wager the Result, Not the Roll",
+      "description": "Challenge the undefeated player to predict what you will do after the die stops.",
+      "image": "",
+      "result": "They name every number and still lose: you never pick up the die. Laughing, they surrender it to you.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "gambler_relic_claimed"
+        ],
+        "remove_flags": [
+          "gambler_relic_pursued"
+        ],
+        "unlock_relic": "loaded_die"
+      },
+      "time_days": 1
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Expose the Loaded Table",
+      "description": "Prove that the stranger's perfect record comes from owning the rules rather than mastering chance.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "gambler_relic_lesson"
+        ],
+        "remove_flags": [
+          "gambler_relic_pursued"
+        ]
+      },
+      "time_days": 1,
+      "result": "The watching players overturn the table. You leave the seventh face behind, but take the secret of spotting a rigged game."
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Refuse to Be an Outcome",
+      "description": "Walk away when the stranger insists that one of your futures must be lost before play can begin.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "gambler_relic_rejected"
+        ],
+        "remove_flags": [
+          "gambler_relic_pursued"
+        ]
+      },
+      "time_days": 2,
+      "result": "For the first time, the undefeated player has no move prepared. Their smile fades as distance grows between you."
+    }
+  ]
+}

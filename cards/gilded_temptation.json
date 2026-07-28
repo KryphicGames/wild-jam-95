@@ -1,7 +1,7 @@
 {
   "id": "gilded_temptation",
   "title": "The Gilded Door",
-  "description": "A door of polished gold appears where no building stood yesterday. A voice beyond it promises that ambition has finally made you worthy to enter.",
+  "description": "At noon, you find a gold-covered door standing by itself in an empty field. It opens onto a furnished room where food is warm, coins are stacked, and no host can be seen. A written invitation promises that you may take anything inside if you leave something of equal importance behind.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -9,7 +9,9 @@
     "flags": [],
     "not_flags": [],
     "stats": {
-      "greed": {"min": 25}
+      "greed": {
+        "min": 25
+      }
     }
   },
   "options": [
@@ -22,9 +24,13 @@
         "gold": 75,
         "greed": 20,
         "popularity": -20,
-        "add_flags": ["gilded_bargain"],
+        "add_flags": [
+          "gilded_bargain"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You accept the invitation and enter before the door closes. The room provides what it promised, then names what it expects in return."
     },
     {
       "id": "strip_the_gold",
@@ -35,9 +41,13 @@
         "gold": 40,
         "greed": 10,
         "popularity": -5,
-        "add_flags": ["gilded_door_looted"],
+        "add_flags": [
+          "gilded_door_looted"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You remove gold from the outer frame without entering. The door collapses once its covering is gone, sealing whatever waited behind it."
     },
     {
       "id": "turn_away_from_gold",
@@ -48,9 +58,13 @@
         "gold": 0,
         "greed": -20,
         "popularity": 15,
-        "add_flags": ["gilded_door_refused"],
+        "add_flags": [
+          "gilded_door_refused"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You refuse the invitation and mark the field as dangerous for later travelers. The door is gone when you look back."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "empty_throne",
   "title": "The Empty Throne",
-  "description": "You arrive at the royal castle only to find the throne abandoned. The court is in chaos. Some nobles urge you to support the young heir, while others whisper that the kingdom needs a stronger ruler.",
+  "description": "{time_since_origin}, you reach the royal castle and find its gates open, its guards divided, and the throne empty. The young heir claims the king vanished during the night, while several nobles insist the kingdom cannot wait for an explanation. Both sides expect your arrival to settle the dispute.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
@@ -28,7 +28,9 @@
         "remove_flags": [
           "accepted_summons"
         ]
-      }
+      },
+      "time_days": 2,
+      "result": "You present the royal summons and stand beside the heir before the assembled court. Enough undecided nobles recognize the succession to prevent an immediate coup."
     },
     {
       "id": "claim_throne",
@@ -46,7 +48,9 @@
         "remove_flags": [
           "accepted_summons"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You sit before another claimant can act and order the guards to seal the chamber. The court must now oppose you openly or accept your authority."
     },
     {
       "id": "investigate",
@@ -64,7 +68,9 @@
         "remove_flags": [
           "accepted_summons"
         ]
-      }
+      },
+      "time_days": 3,
+      "result": "You refuse both factions and search the king's private rooms. Evidence points upward, toward a fortress no one believed was real."
     }
   ]
 }

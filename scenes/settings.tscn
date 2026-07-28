@@ -66,6 +66,7 @@ text = "Back"
 
 [node name="Title" type="Label" parent="Content/Layout/Header"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 40
 text = "Settings"
@@ -345,6 +346,7 @@ theme_override_font_sizes/font_size = 18
 
 [node name="Footer" type="HBoxContainer" parent="Content/Layout"]
 layout_mode = 2
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="ResetAll" type="Button" parent="Content/Layout/Footer"]
@@ -352,6 +354,12 @@ custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Reset All Settings"
+
+[node name="ResetProgress" type="Button" parent="Content/Layout/Footer"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Reset Game Progress"
 
 [node name="Fade" parent="." instance=ExtResource("3_fade")]
 visible = false
@@ -371,3 +379,9 @@ title = "Reset All Settings"
 dialog_text = "Reset Audio, Display, and Accessibility settings to their defaults?"
 ok_button_text = "Reset Settings"
 cancel_button_text = "Cancel"
+
+[node name="ProgressResetConfirmation" type="ConfirmationDialog" parent="."]
+title = "Reset Game Progress"
+dialog_text = "This will permanently erase all unlocked relics, discovered endings, heroes, and other game progress. Your settings will not be changed.\n\nLiving Legends will start as if you are a brand-new player. This cannot be undone."
+ok_button_text = "Erase All Progress"
+cancel_button_text = "Keep Progress"

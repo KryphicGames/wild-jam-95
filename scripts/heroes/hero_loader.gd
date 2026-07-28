@@ -7,10 +7,17 @@ const REQUIRED_FIELDS := [
 	"description",
 	"image",
 	"starting_stats",
-	"starting_flags"
+	"starting_flags",
+	"unlock_hint",
+	"ability",
+	"drawback"
 ]
 const REQUIRED_STATS := ["gold", "greed", "popularity"]
 const IMAGE_REGION_FIELDS := ["x", "y", "width", "height"]
+const ROSTER_ORDER := [
+	"knight", "merchant", "scholar", "outcast", "healer", "witch",
+	"noble", "hunter", "gambler", "orphan", "dragon_keeper"
+]
 
 @export var logger_prefix := "HeroLoader"
 
@@ -95,19 +102,39 @@ func draw_random_heroes(count: int = 3) -> Array[Dictionary]:
 	return drawn_heroes
 
 
+func get_all_heroes() -> Array[Dictionary]:
+	var all_heroes: Array[Dictionary] = []
+	for hero in heroes:
+		all_heroes.append(hero.duplicate(true))
+	all_heroes.sort_custom(func(left: Dictionary, right: Dictionary):
+		return ROSTER_ORDER.find(str(left.id)) < ROSTER_ORDER.find(str(right.id))
+	)
+	return all_heroes
+
+
+func get_hero(hero_id: String) -> Dictionary:
+	for hero in heroes:
+		if str(hero.id) == hero_id:
+			return hero.duplicate(true)
+	return {}
+
+
 func select_hero(hero_id: String) -> bool:
 	if !selected_hero.is_empty():
 		Log.Warn("A hero has already been selected for this run.", logger_prefix)
 		return false
 
-	for hero in _drawn_heroes:
+	for hero in heroes:
 		if hero.id != hero_id:
 			continue
+		if !ProgressionManager.is_hero_unlocked(hero_id):
+			Log.Warn("Hero '" + hero_id + "' is still locked.", logger_prefix)
+			return false
 		selected_hero = hero.duplicate(true)
 		Log.Info("Selected hero: " + str(selected_hero.title), logger_prefix)
 		return true
 
-	Log.Error("Cannot select hero id '" + hero_id + "' because it was not drawn.", logger_prefix)
+	Log.Error("Cannot select unknown hero id '" + hero_id + "'.", logger_prefix)
 	return false
 
 
@@ -193,6 +220,11 @@ func _is_valid_hero(hero: Dictionary, path: String) -> bool:
 	for flag in hero.starting_flags:
 		if typeof(flag) != TYPE_STRING || flag.strip_edges().is_empty():
 			Log.Error("Hero flags must be non-empty strings in " + path, logger_prefix)
+			return false
+
+	for text_field in ["unlock_hint", "ability", "drawback"]:
+		if typeof(hero[text_field]) != TYPE_STRING || str(hero[text_field]).strip_edges().is_empty():
+			Log.Error("Hero field '" + text_field + "' must be a non-empty string in " + path, logger_prefix)
 			return false
 
 	return true

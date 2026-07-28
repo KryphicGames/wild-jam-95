@@ -1,0 +1,78 @@
+{
+  "id": "orphan_legacy_begins",
+  "title": "The House of Open Doors",
+  "description": "An abandoned manor has become a crowded home for children, laborers, and travelers with nowhere else to stay. The landlord arrives with an eviction order and enough hired guards to enforce it before winter. The residents ask you to remain while they prepare a defense, but helping them will make the dispute your responsibility.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "hero_scope": "orphan",
+  "tags": [
+    "community"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_orphan"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "orphan"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Stand with the Open House",
+      "description": "Remain at the manor and learn why magistrates, landlords, and frightened neighbors all want its doors closed.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "orphan_legacy_quest",
+          "orphan_legacy_committed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 30,
+      "result": "For a month you repair walls, hear every resident's story, and prepare the house for the eviction promised at winter's first frost."
+    },
+    {
+      "id": "close_this_path",
+      "title": "Find Them Separate Homes",
+      "description": "Help the youngest residents enter established households, then let the improvised family scatter.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "orphan_legacy_declined"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "A week of introductions finds several safe beds. The manor grows quieter, though no new home can keep everyone together."
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Pay the Winter Rent",
+      "description": "Cover one season's debt without joining the coming fight over whether the household may remain.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "orphan_legacy_limited_help"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The landlord accepts your gold and delays eviction. Everyone knows the open doors have purchased time, not safety."
+    }
+  ]
+}

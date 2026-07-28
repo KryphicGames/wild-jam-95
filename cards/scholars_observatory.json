@@ -1,12 +1,14 @@
 {
   "id": "scholars_observatory",
   "title": "The Forgotten Observatory",
-  "description": "An abandoned observatory contains star charts written in a language only a dedicated scholar would recognize. One final calculation remains unfinished.",
+  "description": "An abandoned observatory stands above the road with its main door hanging open. Inside, a half-finished calculation covers every wall, and the telescope remains fixed on an unfamiliar point in the sky. A journal says the missing scholars expected something to arrive before the next new moon.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
-    "flags": ["hero_scholar"],
+    "flags": [
+      "hero_scholar"
+    ],
     "not_flags": []
   },
   "options": [
@@ -19,9 +21,13 @@
         "gold": 0,
         "greed": -5,
         "popularity": 25,
-        "add_flags": ["stars_understood"],
+        "add_flags": [
+          "stars_understood"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 14,
+      "result": "You spend two weeks completing the missing work and send copies to several schools. The result predicts where the object will next appear."
     },
     {
       "id": "sell_star_charts",
@@ -32,9 +38,13 @@
         "gold": 45,
         "greed": 15,
         "popularity": -5,
-        "add_flags": ["star_charts_sold"],
+        "add_flags": [
+          "star_charts_sold"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "A private collector buys the charts and the scholars' journal. They remove both before any local institution learns the observatory was open."
     },
     {
       "id": "preserve_observatory",
@@ -45,9 +55,13 @@
         "gold": -10,
         "greed": -5,
         "popularity": 10,
-        "add_flags": ["observatory_preserved"],
+        "add_flags": [
+          "observatory_preserved"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You seal the entrance, inventory the records, and notify scholars capable of protecting the site. Nothing leaves before they arrive."
     }
   ]
 }

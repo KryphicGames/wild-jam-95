@@ -1,0 +1,87 @@
+{
+  "id": "dragon_keeper_relic_callback",
+  "title": "A Gift, Not a Trophy",
+  "description": "The elder dragon wakes and asks why you remained beside the loose scale. It knows whether you guarded the strand, studied it for profit, or repaired the wound before leaving. The scale can become a gift, remain part of the dragon, or teach you something that cannot be carried as an object.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "dragon_keeper",
+  "tags": [
+    "dragon",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "dragon_keeper_relic_pursued"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "dragon_keeper"
+      ],
+      "not_relics": [
+        "dragon_scale"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "claim_the_relic",
+      "title": "Ask for a Gift, Not a Trophy",
+      "description": "Tell the elder you guarded the scale because trust cannot be cut from a sleeping creature.",
+      "image": "",
+      "result": "The dragon severs the silver thread with one claw and places the scale before you. Freely given, it becomes lighter than wood.",
+      "effects": {
+        "gold": 0,
+        "greed": 5,
+        "popularity": 10,
+        "add_flags": [
+          "dragon_keeper_relic_claimed"
+        ],
+        "remove_flags": [
+          "dragon_keeper_relic_pursued"
+        ],
+        "unlock_relic": "dragon_scale"
+      },
+      "time_days": 1
+    },
+    {
+      "id": "choose_the_lesson",
+      "title": "Learn the Thread-Keeper's Knot",
+      "description": "Leave the scale where it belongs and ask how dragons bind wounds across centuries.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": -10,
+        "popularity": 10,
+        "add_flags": [
+          "dragon_keeper_relic_lesson"
+        ],
+        "remove_flags": [
+          "dragon_keeper_relic_pursued"
+        ]
+      },
+      "time_days": 1,
+      "result": "The elder teaches you a knot made with breath and patience. You carry no scale, but every creature you tend will know the lesson."
+    },
+    {
+      "id": "reject_the_price",
+      "title": "Admit You Followed from Curiosity",
+      "description": "Refuse both gift and wisdom rather than invent a noble purpose the dragon can reward.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 0,
+        "add_flags": [
+          "dragon_keeper_relic_rejected"
+        ],
+        "remove_flags": [
+          "dragon_keeper_relic_pursued"
+        ]
+      },
+      "time_days": 2,
+      "result": "The elder studies you, then laughs like distant thunder. Honest curiosity is permitted to leave empty-handed."
+    }
+  ]
+}

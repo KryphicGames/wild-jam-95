@@ -1,7 +1,7 @@
 {
   "id": "bandit_ambush",
   "title": "Bandit Ambush",
-  "description": "As you travel along a quiet forest road, masked bandits emerge from the trees. Their leader smirks and points a sword toward your pack. \"Your gold or your life,\" he says.",
+  "description": "A fallen tree blocks the narrow road just before sunset. When you dismount to inspect it, six armed travelers step from the brush and surround your cart. Their leader asks for your purse, then studies your equipment and suggests that someone with your experience might prefer steadier work.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -23,7 +23,9 @@
           "defeated_bandits"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The fight ends quickly once their leader falls. The surviving bandits flee into the brush, leaving the road and their collected tolls behind."
     },
     {
       "id": "pay_bandits",
@@ -38,7 +40,9 @@
           "paid_bandits"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "Their leader counts the payment twice, then orders the tree moved. Your cart passes without violence, but word of the easy toll may spread."
     },
     {
       "id": "join_bandits",
@@ -53,7 +57,9 @@
           "joined_bandits"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You help redirect the next wealthy cart and receive a share of the take. The bandits now consider you a useful associate."
     }
   ]
 }

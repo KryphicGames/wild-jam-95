@@ -31,6 +31,7 @@ const OPTION_START_ROTATIONS := [-8.0, -2.0, 6.0]
 @onready var fade_rect: ColorRect = $Fade
 @onready var fade_player: AnimationPlayer = $Fade/AnimationPlayer
 @onready var legend_summary_view: LegendSummaryView = $LegendSummary
+@onready var unlock_celebration_view: UnlockCelebrationView = $UnlockCelebration
 @onready var legend_traits_view: LegendTraitsView = $SafeArea/Center/GameplayBoard/LegendTraits
 @onready var deal_hint: Label = $SafeArea/Center/GameplayBoard/DealHint
 @onready var leave_run_confirmation: ConfirmationDialog = $LeaveRunConfirmation
@@ -40,6 +41,10 @@ var _deal_animation_in_progress := false
 var _choice_history: Array[Dictionary] = []
 var _legend_builder := LegendBuilder.new()
 var _ending_collection := EndingCollectionStore.new()
+var _relics := RunRelicController.new()
+var _hero_ability := HeroAbilityController.new()
+var _hero_unlocks := HeroUnlockEvaluator.new()
+var _journey_clock := JourneyClock.new()
 
 
 func _ready():
@@ -52,8 +57,11 @@ func _ready():
 	leave_run_confirmation.confirmed.connect(_on_leave_run_confirmed)
 	if !_initialize_hero():
 		return
+	_relics.initialize(RelicManager.get_selected_relic_ids())
+	_hero_ability.initialize(str(current_hero.id))
 	hero_card_view.present(current_hero, gold, greed, popularity)
-	legend_traits_view.present(flags)
+	hero_card_view.refresh_journey(_journey_clock.format_elapsed())
+	_refresh_legend_panel()
 	CardLoader.load_cards()
 	await next_card()
 
@@ -77,7 +85,7 @@ func next_card() -> void:
 	_dealing_cards = true
 	_deal_animation_in_progress = true
 	deal_hint.show()
-	current_card = CardLoader.get_random_card(self)
+	current_card = _journey_clock.resolve_card_text(CardLoader.get_random_card(self))
 	if current_card.is_empty():
 		Log.Warn("No available cards.", loggerPrefix)
 		await event_card_view.show_empty_state()
@@ -103,9 +111,25 @@ func next_card() -> void:
 			option_card_views[index].clear_option()
 			continue
 		var option: Dictionary = options[index]
-		var is_available := CardLoader.can_choose_option(self, option)
-		var locked_reason := CardLoader.get_option_lock_reason(self, option)
-		await option_card_views[index].present(option, is_available, locked_reason)
+		var hero_preview := _hero_ability.preview_choice(current_card, option)
+		var preview := _relics.preview_choice(current_card, option, hero_preview.effects)
+		var effective_effects: Dictionary = preview.effects
+		var modifier_notes: Array = []
+		modifier_notes.append_array(hero_preview.notes)
+		modifier_notes.append_array(preview.notes)
+		var is_available := CardLoader.can_choose_option(
+			self, option, effective_effects
+		)
+		var locked_reason := CardLoader.get_option_lock_reason(
+			self, option, effective_effects
+		)
+		await option_card_views[index].present(
+			option,
+			is_available,
+			locked_reason,
+			effective_effects,
+			modifier_notes
+		)
 		option_card_views[index].set_input_enabled(false)
 		option_card_views[index].prepare_face_down(
 			gameplay_layout.get_option_draw_origin(),
@@ -153,6 +177,9 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if !event.is_action_pressed("ui_cancel"):
 		return
+	if unlock_celebration_view.visible:
+		get_viewport().set_input_as_handled()
+		return
 	if legend_summary_view.visible || leave_run_confirmation.visible:
 		return
 	get_viewport().set_input_as_handled()
@@ -168,7 +195,10 @@ func choose(option_id: String) -> bool:
 		var option: Dictionary = options[option_index]
 		if option.id != option_id:
 			continue
-		if !CardLoader.can_choose_option(self, option):
+		var hero_preview := _hero_ability.preview_choice(current_card, option)
+		var preview := _relics.preview_choice(current_card, option, hero_preview.effects)
+		var effective_effects: Dictionary = preview.effects
+		if !CardLoader.can_choose_option(self, option, effective_effects):
 			Log.Warn(
 				"The player cannot choose option '" + option_id + "'.",
 				loggerPrefix
@@ -179,12 +209,27 @@ func choose(option_id: String) -> bool:
 		var completed_finale := str(current_card.get("card_type", "")) == CARD_TYPE_QUEST_END
 		_choice_history.append({
 			"card_title": str(current_card.get("title", "Unknown Event")),
-			"option_title": str(option.get("title", "Unknown Choice"))
+			"option_title": str(option.get("title", "Unknown Choice")),
+			"time_days": int(option.get("time_days", 1)),
+			"started_on_day": _journey_clock.get_elapsed_days()
 		})
 		AudioManager.play(CHOICE_SFX, AudioManager.Audio.UI, -12.0)
-		CardLoader.apply_effects(self, option.effects)
+		_journey_clock.advance(
+			int(option.get("time_days", 1)),
+			option.get("effects", {}).get("add_flags", [])
+		)
+		_choice_history[-1]["ended_on_day"] = _journey_clock.get_elapsed_days()
+		CardLoader.apply_effects(self, effective_effects)
+		_relics.commit_choice(preview)
+		var discovery := _relics.discover_from_effects(option.effects)
+		var unlocked_heroes := _hero_unlocks.evaluate(self, completed_finale)
+		var unlock_presentations := _build_unlock_presentations(
+			discovery,
+			unlocked_heroes
+		)
 		hero_card_view.refresh_stats(gold, greed, popularity)
-		legend_traits_view.present(flags)
+		hero_card_view.refresh_journey(_journey_clock.format_elapsed())
+		_refresh_legend_panel()
 		for option_card_view in option_card_views:
 			option_card_view.begin_dismiss()
 		Log.Info("", loggerPrefix)
@@ -192,7 +237,10 @@ func choose(option_id: String) -> bool:
 		Log.Info("Greed:" + str(greed), loggerPrefix)
 		Log.Info("Popularity:" + str(popularity), loggerPrefix)
 		Log.Info("Flags:" + str(flags), loggerPrefix)
-		await event_card_view.present_choice_result(option)
+		var result_option := option.duplicate(true)
+		result_option["effects"] = effective_effects
+		await event_card_view.present_choice_result(result_option)
+		await unlock_celebration_view.present_unlocks(unlock_presentations)
 		if completed_finale:
 			await get_tree().create_timer(
 				SettingsManager.get_motion_duration(0.3)
@@ -208,6 +256,47 @@ func choose(option_id: String) -> bool:
 	_set_option_input_enabled(true)
 	_dealing_cards = false
 	return false
+
+
+func _build_unlock_presentations(
+	discovery: Dictionary,
+	unlocked_hero_ids: Array[String]
+) -> Array[Dictionary]:
+	var presentations: Array[Dictionary] = []
+	if !discovery.is_empty():
+		var relic: Dictionary = discovery.definition
+		var availability_text := (
+			"It joins this journey immediately as your bonus relic."
+			if bool(discovery.became_active)
+			else "It will be available when preparing your next journey."
+		)
+		presentations.append({
+			"category": "NEW RELIC DISCOVERED",
+			"title": str(relic.title),
+			"message": str(relic.get(
+				"unlock_message",
+				"This relic has become part of your legend."
+			)),
+			"description": str(relic.description) + "\n\n" + availability_text,
+			"image": str(relic.get("image", ""))
+		})
+
+	for hero_id in unlocked_hero_ids:
+		var hero := HeroLoader.get_hero(hero_id)
+		if hero.is_empty():
+			continue
+		presentations.append({
+			"category": "NEW HERO UNLOCKED",
+			"title": str(hero.title),
+			"message": str(hero.get(
+				"unlock_message",
+				str(hero.title) + " has joined your legends."
+			)),
+			"description": "Available when beginning your next journey.",
+			"image": str(hero.get("image", "")),
+			"image_region": hero.get("image_region", {})
+		})
+	return presentations
 
 
 func _connect_option_cards() -> void:
@@ -240,6 +329,10 @@ func _clear_options() -> void:
 		option_card_view.clear_option()
 
 
+func _refresh_legend_panel() -> void:
+	legend_traits_view.present(flags, _relics.get_active_relics())
+
+
 func _show_legend_summary() -> void:
 	var summary := _legend_builder.build_summary(
 		current_hero,
@@ -247,7 +340,8 @@ func _show_legend_summary() -> void:
 		greed,
 		popularity,
 		flags,
-		_choice_history
+		_choice_history,
+		_journey_clock.get_elapsed_days()
 	)
 	_ending_collection.record_ending(str(summary.ending_id))
 	var ending_definitions := _legend_builder.get_ending_definitions()
@@ -261,14 +355,17 @@ func _show_legend_summary() -> void:
 
 func _on_play_again_requested() -> void:
 	HeroLoader.clear_selection()
+	RelicManager.clear_selection()
 	get_tree().change_scene_to_file(HERO_SELECTION_SCENE)
 
 
 func _on_main_menu_requested() -> void:
 	HeroLoader.clear_selection()
+	RelicManager.clear_selection()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 
 func _on_leave_run_confirmed() -> void:
 	HeroLoader.clear_selection()
+	RelicManager.clear_selection()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

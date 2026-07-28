@@ -75,6 +75,7 @@ theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Background/Margin/Layout"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_colors/font_color = Color(0.12, 0.05, 0.02, 1)
 theme_override_font_sizes/font_size = 38
 text = "Your Legend"
@@ -82,6 +83,7 @@ horizontal_alignment = 1
 
 [node name="Hero" type="Label" parent="Background/Margin/Layout"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_colors/font_color = Color(0.2, 0.08, 0.03, 1)
 theme_override_font_sizes/font_size = 20
 text = "The Legend of the Hero"

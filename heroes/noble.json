@@ -1,0 +1,18 @@
+{
+  "id": "noble",
+  "title": "The Noble",
+  "description": "Your family name opens gates and commands attention. It also ensures that every triumph and failure becomes a matter of public record.",
+  "image": "",
+  "starting_stats": {
+    "gold": 50,
+    "greed": 5,
+    "popularity": 25
+  },
+  "starting_flags": [
+    "hero_noble"
+  ],
+  "unlock_hint": "Save the kingdom while holding at least 40 Popularity.",
+  "unlock_message": "The Noble has pledged their name to your cause.",
+  "ability": "Noble Bearing: positive Popularity gains are increased by half.",
+  "drawback": "Public Obligation: Popularity losses are doubled."
+}

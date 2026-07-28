@@ -1,0 +1,79 @@
+{
+  "id": "witch_legacy_begins",
+  "title": "The Coven Without a Moon",
+  "description": "Three witches wait around an unlit fire in a clearing where moonlight no longer reaches the ground. They say a fourth member vanished while trying to recover something stolen from the night sky. The empty chair responds when you approach, but accepting it would bind you to the coven until the matter is settled.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "hero_scope": "witch",
+  "tags": [
+    "magic",
+    "wilderness"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_witch"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "witch"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Take the Fourth Chair",
+      "description": "Join the unfinished rite and learn who stole the moonlight from the coven's fire.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "witch_legacy_quest",
+          "witch_legacy_committed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "Seven nights of ritual reveal a silver path leading to the place where the moon is held captive."
+    },
+    {
+      "id": "close_this_path",
+      "title": "Extinguish the Empty Fire",
+      "description": "End the rite before the vacant chair can bind you to a coven and its ancient quarrel.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "witch_legacy_declined"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The cold embers scatter beneath your boot. The three witches let you go, but the moonless sky follows for miles."
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Lend Them One Night",
+      "description": "Stabilize the circle until dawn, then refuse the longer oath the fourth chair demands.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "witch_legacy_limited_help"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "The coven survives the night and pays in old coin. When dawn comes, the fourth chair is empty again."
+    }
+  ]
+}

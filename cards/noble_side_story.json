@@ -1,0 +1,74 @@
+{
+  "id": "noble_side_story",
+  "title": "A Disputed Inheritance",
+  "description": "Two families occupy opposite wings of the same estate, each carrying documents that appear to prove ownership. Tenants say neither family has lived there in years, yet both intend to collect the coming harvest. A third household maintains the buildings but is not named in either claim.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "standalone",
+  "hero_scope": "noble",
+  "tags": [
+    "courtly"
+  ],
+  "trigger": {
+    "flags": [],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "noble"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "intervene",
+      "title": "Convene a Public Hearing",
+      "description": "Place both inheritance letters before tenants, servants, and neighbors who remember the estate's true history.",
+      "image": "",
+      "effects": {
+        "gold": -10,
+        "greed": -5,
+        "popularity": 15,
+        "add_flags": [
+          "noble_side_helped"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "Two days of testimony reveal that both families omitted the household that actually kept the land alive."
+    },
+    {
+      "id": "make_a_bargain",
+      "title": "Divide the Estate's Income",
+      "description": "Broker a profitable truce that pays both claimants while postponing the question of ownership.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 10,
+        "popularity": 0,
+        "add_flags": [
+          "noble_side_bargained"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "Both families sign because the harvest is near. Their agreement makes money, but leaves an erased household unnamed."
+    },
+    {
+      "id": "leave_a_sign",
+      "title": "Seal the Estate Pending Proof",
+      "description": "Freeze both claims and post a royal notice inviting any forgotten heir to come forward.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "noble_side_left"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The gates remain closed. Before you leave, someone presses an unfamiliar household seal into the wet notice."
+    }
+  ]
+}

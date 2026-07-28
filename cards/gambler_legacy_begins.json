@@ -1,0 +1,78 @@
+{
+  "id": "gambler_legacy_begins",
+  "title": "The House at the End of Chance",
+  "description": "A gaming house appears overnight beside a road you traveled the previous day. Inside, the tables accept memories, opportunities, and years of good fortune instead of ordinary coin. The owner offers you a seat in a private game and claims one of your possible futures is already being held as collateral.",
+  "image": "",
+  "repeatable": false,
+  "card_type": "quest_start",
+  "hero_scope": "gambler",
+  "tags": [
+    "chance"
+  ],
+  "trigger": {
+    "flags": [
+      "hero_gambler"
+    ],
+    "not_flags": [],
+    "progression": {
+      "heroes": [
+        "gambler"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "answer_the_call",
+      "title": "Stake Your Unchosen Future",
+      "description": "Take a seat and wager the life you might have lived against the identity of the dealer behind the house.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": 0,
+        "popularity": 5,
+        "add_flags": [
+          "active_quest",
+          "gambler_legacy_quest",
+          "gambler_legacy_committed"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 7,
+      "result": "For seven nights every hand costs you a possible tomorrow. At the final table, the dealer removes their mask."
+    },
+    {
+      "id": "close_this_path",
+      "title": "Fold Before the First Deal",
+      "description": "Refuse a game that can only win by convincing you every future belongs on the table.",
+      "image": "",
+      "effects": {
+        "gold": 0,
+        "greed": -5,
+        "popularity": 5,
+        "add_flags": [
+          "gambler_legacy_declined"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 1,
+      "result": "The gaming house disappears when you step outside. One blank playing card remains in your pocket."
+    },
+    {
+      "id": "take_a_small_favor",
+      "title": "Play for Coin Alone",
+      "description": "Win what you can from the lesser tables, then leave before the dealer permits wagers of fate.",
+      "image": "",
+      "effects": {
+        "gold": 15,
+        "greed": 5,
+        "popularity": 0,
+        "add_flags": [
+          "gambler_legacy_limited_help"
+        ],
+        "remove_flags": []
+      },
+      "time_days": 2,
+      "result": "Two nights of careful play fill your purse. The house applauds politely, as if certain you will return."
+    }
+  ]
+}

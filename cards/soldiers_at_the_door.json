@@ -1,15 +1,23 @@
 {
   "id": "soldiers_at_the_door",
   "title": "Soldiers at the Door",
-  "description": "Several days after refusing the King's request, armored soldiers arrive at your home. Their captain explains that the kingdom is falling into chaos and that your decision has not gone unnoticed.",
+  "description": "{time_since_origin}, soldiers surround your camp with the refused royal summons in hand. Their captain says the capital has lost contact with the king and several towns have stopped obeying the court. They offer one final chance to enter the crisis willingly before treating you as an obstacle.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
+  "tags": [
+    "courtly"
+  ],
   "trigger": {
     "flags": [
       "refused_summons"
     ],
-    "not_flags": []
+    "not_flags": [],
+    "progression": {
+      "not_heroes": [
+        "noble"
+      ]
+    }
   },
   "options": [
     {
@@ -28,7 +36,9 @@
         "remove_flags": [
           "refused_summons"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You accept the captain's escort and travel toward the capital under guard. The soldiers treat you as an ally, though not yet as a trusted one."
     },
     {
       "id": "bribe_the_captain",
@@ -46,7 +56,9 @@
         "remove_flags": [
           "refused_summons"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "The captain takes the money and reports that your camp was empty. Their unit withdraws before another officer can question the search."
     },
     {
       "id": "fight_the_soldiers",
@@ -64,7 +76,9 @@
         "remove_flags": [
           "refused_summons"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You break the encirclement and force the surviving soldiers to retreat. The captain promises the next group will arrive prepared."
     }
   ]
 }
