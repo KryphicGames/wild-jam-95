@@ -1,10 +1,11 @@
 {
   "id": "hunter_side_story",
   "title": "The Broken Snare",
-  "description": "A snare has been cut from the inside, and the tracks around it belong to both boots and paws.",
+  "description": "A steel snare lies broken beside a game trail, cut from the inside without opening its lock. The prints around it change from bare feet to paws and back again. A naturalist offers payment for proof of the creature, while fresh blood on the leaves shows it cannot have gone far.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "hunter",
   "tags": [
     "wilderness"
   ],
@@ -20,8 +21,8 @@
   "options": [
     {
       "id": "intervene",
-      "title": "Intervene Openly",
-      "description": "Place your name and resources behind a direct solution.",
+      "title": "Free Whatever Cut the Snare",
+      "description": "Follow the mingled boot and paw prints before another hunter resets the trap.",
       "image": "",
       "effects": {
         "gold": -10,
@@ -31,12 +32,14 @@
           "hunter_side_helped"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "After two days you find a shapeshifter bleeding beside a broken snare and cut away the last iron teeth."
     },
     {
       "id": "make_a_bargain",
-      "title": "Make a Quiet Bargain",
-      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "title": "Sell the Strange Tracks",
+      "description": "Copy the prints for a naturalist who pays well for evidence of creatures between human and beast.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -46,12 +49,14 @@
           "hunter_side_bargained"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The naturalist buys your drawings and immediately hires hunters to find the living proof."
     },
     {
       "id": "leave_a_sign",
-      "title": "Leave a Sign",
-      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "title": "Warn in Hunter's Cant",
+      "description": "Mark the snare as forbidden quarry and leave the broken chain where its maker will see it.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -61,7 +66,9 @@
           "hunter_side_left"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The warning remains untouched overnight. Beside it, fresh paw prints form the hunter's sign for gratitude."
     }
   ]
 }

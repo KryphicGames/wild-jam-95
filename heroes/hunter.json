@@ -12,6 +12,7 @@
     "hero_hunter"
   ],
   "unlock_hint": "Collect Wolf's Token by bringing the pack's story to a peaceful end.",
+  "unlock_message": "The Hunter has agreed to guide your path.",
   "ability": "Trailcraft: wilderness events provide 5 additional Gold and Popularity.",
   "drawback": "Uncomfortable at Court: courtly events add 5 Greed."
 }

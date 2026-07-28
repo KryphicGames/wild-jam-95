@@ -1,10 +1,11 @@
 {
   "id": "noble_legacy_finale",
   "title": "The Hall of Oaths",
-  "description": "Every claimant stands beneath the cracked royal seal. Your word will determine the realm's next age.",
+  "description": "{time_since_origin}, every claimant gathers beneath the cracked seal in the Hall of Oaths. The testimony you collected has discredited simple claims of birthright, but the realm still needs a government. You can restore the crown under new terms, establish a public council, or claim authority before another faction takes it by force.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "hero_scope": "noble",
   "tags": [
     "courtly"
   ],
@@ -37,7 +38,8 @@
           "noble_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_2",
@@ -56,7 +58,8 @@
           "noble_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_3",
@@ -75,7 +78,8 @@
           "noble_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     }
   ]
 }

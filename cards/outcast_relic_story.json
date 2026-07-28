@@ -1,10 +1,11 @@
 {
   "id": "outcast_relic_story",
   "title": "The Coin That Burns",
-  "description": "A black coin grows warm whenever you pass a road that respectable maps refuse to show.",
+  "description": "At a roadside market, a black coin grows hot in your purse despite never belonging to you. Its markings identify roads removed from official maps, and it warms whenever you face one of their hidden entrances. A collector offers immediate payment before you can decide whether to follow where it points.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "outcast",
   "tags": [
     "underworld"
   ],
@@ -23,8 +24,8 @@
   "options": [
     {
       "id": "follow_the_relic",
-      "title": "Follow Its Story",
-      "description": "Accept the uncertainty and discover where the relic came from.",
+      "title": "Take the Unmarked Road",
+      "description": "Let the hot coin guide you onto a path that vanishes whenever you glance behind.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -34,12 +35,14 @@
           "outcast_relic_pursued"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "For seven days the Ashen Coin leads you through country erased from every official map, toward a stair descending beneath the road."
     },
     {
       "id": "study_from_afar",
-      "title": "Study It from Afar",
-      "description": "Learn what you safely can without becoming part of its story.",
+      "title": "Sell a Rubbing of the Coin",
+      "description": "Copy its markings for a collector while keeping the dangerous original at arm's length.",
       "image": "",
       "effects": {
         "gold": 10,
@@ -49,12 +52,14 @@
           "outcast_relic_observed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "The collector pays well, but the copied mark blackens their ledger before your eyes. You decide not to follow it."
     },
     {
       "id": "leave_it_undisturbed",
-      "title": "Leave It Undisturbed",
-      "description": "Some objects should be allowed to wait for another traveler.",
+      "title": "Bury It at the Crossroads",
+      "description": "Return the coin to the nameless roads and mark the place so another exile may find it.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -64,7 +69,9 @@
           "outcast_relic_bypassed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You cover the warm metal with earth. By dawn, barefoot tracks lead away from the crossroads."
     }
   ]
 }

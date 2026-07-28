@@ -1,29 +1,42 @@
 {
   "id": "wolf_returns",
   "title": "The Pack Returns",
-  "description": "Howls surround the road, carrying the memory of your earlier encounter.",
+  "description": "The wolf pack has found your trail. Whether they approach as allies, survivors, or judges depends on what you did when one of them lay wounded beside the road. Their leader stops within speaking distance and waits while the rest of the pack closes every easy route away.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
-  "tags": ["wilderness"],
+  "tags": [
+    "wilderness"
+  ],
   "trigger": {
     "flags": [],
-    "any_flags": ["saved_wolf", "ignored_wolf", "killed_wolf"],
+    "any_flags": [
+      "saved_wolf",
+      "ignored_wolf",
+      "killed_wolf"
+    ],
     "not_flags": [],
-    "progression": {"not_relics": ["wolf_token"], "not_heroes": ["hunter"]}
+    "progression": {
+      "not_relics": [
+        "wolf_token"
+      ],
+      "not_heroes": [
+        "hunter"
+      ]
+    }
   },
   "variants": {
     "saved_wolf": {
       "title": "A Debt Repaid",
-      "description": "The wolf you saved emerges from the trees at the head of its pack. It lowers its head, then turns toward danger hidden farther down the road."
+      "description": "{time_since_origin}, the wolf you treated emerges at the head of its pack and lowers its head when it recognizes you. Hunters have built a trap line farther down the road, and several pups are caught beyond it. The pack waits to see whether your earlier mercy included accepting a new risk."
     },
     "ignored_wolf": {
       "title": "The Wound Remembered",
-      "description": "A scarred wolf blocks the path. It survived without your help, and the pack behind it watches to see what you will do now."
+      "description": "{time_since_origin}, a scarred wolf steps into the road and blocks your cart. It survived the wound you left to nature, but the pack behind it has been driven from its territory by hunters. The animal keeps its distance while waiting to see whether your answer will change this time."
     },
     "killed_wolf": {
       "title": "The Pack's Judgment",
-      "description": "The pack has found the place where one of its own died. Their accusing eyes settle upon you as the circle tightens."
+      "description": "{time_since_origin}, wolves close the road on both sides while the pelt you took shifts in the wind. The pack has followed its scent and found the place where you camped. Their leader approaches without attacking, giving you one opportunity to return what remains or defend what you claimed."
     }
   },
   "options": [
@@ -32,16 +45,24 @@
       "title": "Offer Peace",
       "description": "Lower your hands and trust that mercy can still be understood.",
       "image": "",
-      "requirements": {"flags": ["saved_wolf"]},
+      "requirements": {
+        "flags": [
+          "saved_wolf"
+        ]
+      },
       "locked_reason": "The pack offers its token only because you saved the wounded wolf.",
       "effects": {
         "gold": 0,
         "greed": -5,
         "popularity": 15,
         "unlock_relic": "wolf_token",
-        "add_flags": ["wolf_pack_allies"],
+        "add_flags": [
+          "wolf_pack_allies"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You lower your hands and allow the pack to approach. Its leader accepts your intent and directs attention toward the hunters ahead."
     },
     {
       "id": "seize_advantage",
@@ -52,9 +73,13 @@
         "gold": 25,
         "greed": 10,
         "popularity": -5,
-        "add_flags": ["outwitted_pack"],
+        "add_flags": [
+          "outwitted_pack"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You use the pack's distraction to recover supplies and valuables hidden near the trap line. The wolves notice what you chose to prioritize."
     },
     {
       "id": "keep_distance",
@@ -65,9 +90,13 @@
         "gold": 0,
         "greed": 0,
         "popularity": 0,
-        "add_flags": ["avoided_wolf_pack"],
+        "add_flags": [
+          "avoided_wolf_pack"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You retreat without threatening the pack and take another road. The wolves follow briefly, then return to their territory."
     }
   ]
 }

@@ -12,6 +12,7 @@
     "hero_orphan"
   ],
   "unlock_hint": "Offer the returning orphan a permanent place beside you.",
+  "unlock_message": "The Orphan has agreed to join your cause.",
   "ability": "Remembered Faces: callback events grant 10 additional Gold and 5 Popularity.",
   "drawback": "Empty Pockets: you begin with very little Gold."
 }

@@ -1,10 +1,11 @@
 {
   "id": "hunter_legacy_finale",
   "title": "The Heart of the Wild Hunt",
-  "description": "At the forest's heart, the beast reveals itself as guardian, predator, and prisoner all at once.",
+  "description": "{time_since_origin}, the trackless trail ends at a chained creature in the forest's center. It has killed hunters who approached, but the surrounding animals treat it as a guardian. The villages want the threat removed, trophy hunters want proof of the kill, and the creature offers a truce if someone breaks its restraints.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "hero_scope": "hunter",
   "tags": [
     "wilderness"
   ],
@@ -37,7 +38,8 @@
           "hunter_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 7
     },
     {
       "id": "ending_2",
@@ -56,7 +58,8 @@
           "hunter_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_3",
@@ -75,7 +78,8 @@
           "hunter_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     }
   ]
 }

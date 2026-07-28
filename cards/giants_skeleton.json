@@ -1,11 +1,13 @@
 {
   "id": "giants_skeleton",
   "title": "The Giant's Skeleton",
-  "description": "Half-buried beneath the earth lies the skeleton of a giant. Its ribcage rises higher than the surrounding trees, and an ancient weapon still rests in its massive hand.",
+  "description": "The road passes through the ribs of a giant whose remains have been exposed by a landslide. Old weapons and offerings lie scattered between the bones, but recent tool marks show that grave robbers have started cutting into the skull. A carved warning appears beneath one enormous hand.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
-  "tags": ["wilderness"],
+  "tags": [
+    "wilderness"
+  ],
   "trigger": {
     "flags": [],
     "not_flags": []
@@ -14,19 +16,21 @@
     "hero_dragon_keeper": {
       "replace": "take_weapon",
       "option": {
-            "id": "read_the_dragon_marks",
-            "title": "Read the Dragon Marks",
-            "description": "Recognize that the giant died protecting a dragon nest and preserve the warning carved into its bones.",
-            "image": "",
-            "effects": {
-                  "gold": 5,
-                  "greed": -10,
-                  "popularity": 20,
-                  "add_flags": [
-                        "dragon_keeper_read_marks"
-                  ],
-                  "remove_flags": []
-            }
+        "id": "read_the_dragon_marks",
+        "title": "Read the Dragon Marks",
+        "description": "Recognize that the giant died protecting a dragon nest and preserve the warning carved into its bones.",
+        "image": "",
+        "effects": {
+          "gold": 5,
+          "greed": -10,
+          "popularity": 20,
+          "add_flags": [
+            "dragon_keeper_read_marks"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 14,
+        "result": "The marks identify the giant as a defender of a nearby dragon nest. You preserve the warning and redirect travelers away from the surviving eggs."
       }
     }
   },
@@ -44,7 +48,9 @@
           "explored_giant"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You climb through the ribs and find a pack left by an earlier expedition. Its maps identify untouched chambers beneath the skull."
     },
     {
       "id": "take_weapon",
@@ -59,7 +65,9 @@
           "claimed_giant_weapon"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You remove the giant's weapon with ropes and several hours of work. The grave robbers retreat rather than contest your claim."
     },
     {
       "id": "honor_the_dead",
@@ -74,7 +82,9 @@
           "honored_giant"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "You replace the disturbed offerings and cover the exposed remains as well as you can. The local guides agree to guard the site."
     }
   ]
 }

@@ -12,6 +12,7 @@
     "hero_dragon_keeper"
   ],
   "unlock_hint": "Defend the colossal dragon or become its master.",
+  "unlock_message": "The Dragon Keeper has entrusted you with their path.",
   "ability": "Draconic Bond: dragon events reduce Greed and grant additional Popularity.",
   "drawback": "Costly Companion: non-dragon choices that cost Gold cost 5 more."
 }

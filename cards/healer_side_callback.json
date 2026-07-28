@@ -1,10 +1,11 @@
 {
   "id": "healer_side_callback",
   "title": "The Soldier Returns",
-  "description": "The soldier survived, and now arrives carrying news about the people your earlier choice affected.",
+  "description": "The soldier and refugees have returned with news about the people affected by your earlier decision. Their condition, their trust in you, and the resources they bring depend on whether you treated them freely, negotiated for safe passage, or directed them toward a hospice. They now need a plan that lasts beyond one emergency.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "healer",
   "tags": [
     "village"
   ],
@@ -25,22 +26,22 @@
   "variants": {
     "healer_side_helped": {
       "title": "The Soldier Returns",
-      "description": "The soldier survived, and now arrives carrying news about the people your earlier choice affected. They remember that you intervened without hiding."
+      "description": "{time_since_origin}, the recovered soldier finds you beside a wagon train of healthy refugees. Because you treated the civilians first, every family survived the retreat and several volunteers learned basic care. They now ask you to help turn the temporary wagons into a clinic that can follow the displaced population."
     },
     "healer_side_bargained": {
       "title": "The Soldier Returns",
-      "description": "The soldier survived, and now arrives carrying news about the people your earlier choice affected. The bargain you made has acquired new terms."
+      "description": "{time_since_origin}, the soldier returns with the civilians your agreement escorted to safety and the army medicine promised in exchange. Their officers now claim the supplies were stolen and have ordered both the soldier and the refugees arrested. The group needs either protection, a settlement, or a way to make the medicine public."
     },
     "healer_side_left": {
       "title": "The Soldier Returns",
-      "description": "The soldier survived, and now arrives carrying news about the people your earlier choice affected. The sign you left was understood by exactly the right person."
+      "description": "{time_since_origin}, the soldier reaches you after following the hospice directions you left behind. The treatment was completed, but dozens of displaced people arrived after the hospice ran out of beds and medicine. They bring a list of settlements willing to support a traveling clinic if someone organizes it."
     }
   },
   "options": [
     {
       "id": "honor_the_connection",
-      "title": "Honor the Connection",
-      "description": "Treat this return as the beginning of a lasting bond.",
+      "title": "Open a Traveling Ward",
+      "description": "Join the recovered soldier in turning supply wagons into a clinic that can follow the displaced.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -50,12 +51,14 @@
           "healer_side_bonded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "By the next dawn, canvas awnings shelter a line of patients and the soldier is teaching others to boil instruments."
     },
     {
       "id": "accept_the_reward",
-      "title": "Accept Their Reward",
-      "description": "Let the story end with a practical expression of gratitude.",
+      "title": "Take the Army's Medicine",
+      "description": "Accept a chest of military remedies seized from officers who hoarded them.",
       "image": "",
       "effects": {
         "gold": 30,
@@ -65,12 +68,14 @@
           "healer_side_rewarded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The soldier presses the key into your hand. You leave richer in medicine, though the army will notice what vanished."
     },
     {
       "id": "send_them_forward",
-      "title": "Send Them Forward",
-      "description": "Ask them to carry what they learned into someone else's story.",
+      "title": "Commission a Corps of Medics",
+      "description": "Ask the soldier to train volunteers so the next village will not need to wait for a wandering healer.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -80,7 +85,9 @@
           "healer_side_released"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "They salute with their bandaged arm. Weeks later, red-crossed wagons begin appearing on roads behind you."
     }
   ]
 }

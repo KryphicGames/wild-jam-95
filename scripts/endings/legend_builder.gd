@@ -170,7 +170,8 @@ func build_summary(
 	greed: int,
 	popularity: int,
 	flags: Array,
-	journey: Array[Dictionary]
+	journey: Array[Dictionary],
+	elapsed_days: int
 ) -> Dictionary:
 	var ending: Dictionary = _find_ending(flags)
 	var trait_catalog = LEGEND_TRAIT_CATALOG.new()
@@ -182,6 +183,7 @@ func build_summary(
 		"gold": gold,
 		"greed": greed,
 		"popularity": popularity,
+		"journey_length": JourneyClock.format_duration(elapsed_days),
 		"traits": trait_catalog.format_traits(flags),
 		"journey": _build_journey_text(journey)
 	}
@@ -249,7 +251,11 @@ func _build_journey_text(journey: Array[Dictionary]) -> String:
 	for entry in journey:
 		lines.append(
 			"• " + str(entry.get("card_title", "Unknown Event"))
+			+ " on Day " + str(int(entry.get("started_on_day", 0)) + 1)
 			+ ": " + str(entry.get("option_title", "Unknown Choice"))
+			+ " (" + JourneyClock.format_duration(
+				int(entry.get("time_days", 1))
+			) + ")"
 		)
 	if lines.is_empty():
 		return "No deeds were recorded."

@@ -12,6 +12,7 @@
     "hero_healer"
   ],
   "unlock_hint": "Collect the Shrine Candle, Wolf's Token, and Traveler's Ribbon.",
+  "unlock_message": "The Healer has answered your call.",
   "ability": "Caregiver: compassionate choices that cost Gold cost up to 10 less.",
   "drawback": "Selfless Calling: Gold rewards are reduced by one quarter."
 }

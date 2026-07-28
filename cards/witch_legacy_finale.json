@@ -1,10 +1,11 @@
 {
   "id": "witch_legacy_finale",
   "title": "The Threefold Moon",
-  "description": "The stolen moon hangs within reach. The coven waits to learn whether you will restore it, command it, or break its hold.",
+  "description": "{time_since_origin}, the coven reaches the chamber where the stolen moon hangs inside a ring of black thorns. Restoring it will rebuild the coven, binding it will place its power under your control, and breaking the spell will end both the theft and the old order. The other witches wait for your decision.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "hero_scope": "witch",
   "tags": [
     "magic",
     "wilderness"
@@ -38,7 +39,8 @@
           "witch_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_2",
@@ -57,7 +59,8 @@
           "witch_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_3",
@@ -76,7 +79,8 @@
           "witch_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     }
   ]
 }

@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/relic_selection.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://nmakvgr7t5ry" path="res://assets/textures/bg.png" id="2_background"]
 [ext_resource type="PackedScene" uid="uid://cyk0ty5fwu5s2" path="res://components/fade.tscn" id="3_fade"]
 [ext_resource type="Shader" uid="uid://btixtusi73vku" path="res://shaders/vignette.gdshader" id="4_vignette"]
+[ext_resource type="FontFile" uid="uid://bgnkmvgcch72j" path="res://assets/fonts/living_legends/Literata-SemiBold.ttf" id="5_cta_font"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
 shader = ExtResource("4_vignette")
@@ -99,6 +100,7 @@ text = "Back"
 [node name="Continue" type="Button" parent="Content/Layout/Actions"]
 custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_cta_font")
 theme_override_font_sizes/font_size = 18
 text = "Begin Journey"
 

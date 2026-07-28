@@ -1,17 +1,23 @@
 {
   "id": "whispering_tome",
   "title": "The Whispering Tome",
-  "description": "That night, the stolen spellbook begins whispering your name. Its pages turn by themselves, revealing secrets no mortal was meant to know.",
+  "description": "{time_since_origin}, you wake to pages turning inside the spellbook you stole. The tome speaks your name in familiar voices and opens to instructions for a ritual the witch refused to teach. Smoke is already leaking from the binding, and the first step has written itself across your hand.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_step",
-  "tags": ["magic"],
+  "tags": [
+    "magic"
+  ],
   "trigger": {
     "flags": [
       "stole_spellbook"
     ],
     "not_flags": [],
-    "progression": {"not_heroes": ["witch"]}
+    "progression": {
+      "not_heroes": [
+        "witch"
+      ]
+    }
   },
   "options": [
     {
@@ -30,7 +36,9 @@
         "remove_flags": [
           "stole_spellbook"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You complete the ritual described on the open pages. The knowledge works, but the tome adds your name to its record of readers."
     },
     {
       "id": "sell_the_tome",
@@ -48,7 +56,9 @@
         "remove_flags": [
           "stole_spellbook"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "A collector pays for the book and removes it in a locked case. Whispering continues from inside as their wagon departs."
     },
     {
       "id": "burn_the_tome",
@@ -66,7 +76,9 @@
         "remove_flags": [
           "stole_spellbook"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "You keep the book in the fire until every page and clasp is destroyed. The final whisper stops when the binding collapses."
     }
   ]
 }

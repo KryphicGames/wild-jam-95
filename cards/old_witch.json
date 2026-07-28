@@ -1,15 +1,22 @@
 {
   "id": "old_witch",
   "title": "The Old Witch",
-  "description": "Deep within the forest, an old witch stirs a bubbling cauldron. Without looking up, she smiles and says, \"I've been expecting you.\" She offers knowledge, but every gift has a price.",
+  "description": "Deep in the forest, you find an old woman preparing medicine outside a cottage marked with protective symbols. She greets you by name and says she knows which danger waits farther along your road. The answer is available, but she expects payment before she explains what form that payment will take.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
-  "tags": ["wilderness", "magic"],
+  "tags": [
+    "wilderness",
+    "magic"
+  ],
   "trigger": {
     "flags": [],
     "not_flags": [],
-    "progression": {"not_heroes": ["witch"]}
+    "progression": {
+      "not_heroes": [
+        "witch"
+      ]
+    }
   },
   "options": [
     {
@@ -27,7 +34,9 @@
           "accepted_bargain"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "You accept the witch's terms and receive the promised warning. Only afterward does she explain when the debt will be collected."
     },
     {
       "id": "steal_spellbook",
@@ -44,12 +53,14 @@
           "stole_spellbook"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You take the spellbook while the witch is outside gathering medicine. Its pages begin whispering before you clear the forest."
     },
     {
       "id": "walk_away",
-      "title": "Walk Away",
-      "description": "Some doors are better left unopened.",
+      "title": "Refuse the Witch",
+      "description": "Leave the offered knowledge untouched and step back onto a road whose dangers remain unknown.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -60,7 +71,9 @@
           "witch_path_closed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The witch does not stop you. Her laughter follows between the trees until sunset, but the debt she wanted remains unmade."
     }
   ]
 }

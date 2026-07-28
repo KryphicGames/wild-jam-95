@@ -1,7 +1,7 @@
 {
   "id": "fallen_star",
   "title": "The Fallen Star",
-  "description": "A brilliant streak of light tears across the night sky before crashing beyond the nearby hills. By the time you arrive, a glowing stone rests in the center of a smoking crater, warm enough to melt the earth beneath it.",
+  "description": "A streak of light crosses the night sky and strikes the hills less than a mile from your camp. By the time you reach the crater, the surrounding grass has turned to glass. A warm stone rests at its center, glowing steadily while nearby animals watch from a careful distance.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -23,7 +23,9 @@
           "claimed_fallen_star"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You lift the stone from the crater and wrap it before the heat burns through your gloves. Its light continues beneath every covering."
     },
     {
       "id": "study_star",
@@ -38,12 +40,14 @@
           "studied_fallen_star"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "Three days of measurements reveal a repeating signal inside the light. Your notes will be valuable even if the stone remains where it fell."
     },
     {
       "id": "leave_star",
-      "title": "Leave It Alone",
-      "description": "Some things fall from the heavens for reasons beyond mortal understanding.",
+      "title": "Let the Crater Cool",
+      "description": "Mark the fallen star's location and leave the glowing stone to whatever purpose brought it from the heavens.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -53,7 +57,9 @@
           "left_fallen_star"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You walk away while the crater still smokes. By dawn, the light behind you has vanished from the horizon."
     }
   ]
 }

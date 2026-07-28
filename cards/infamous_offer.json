@@ -1,7 +1,7 @@
 {
   "id": "infamous_offer",
   "title": "An Offer Made in Shadows",
-  "description": "Your reputation has reached people who prefer feared associates. A masked envoy offers profitable work precisely because respectable heroes would refuse it.",
+  "description": "A masked envoy approaches after dark and addresses you by every name used in the latest rumors. Their employer needs work completed by someone the authorities already distrust. The payment is substantial, but the sealed instructions name several people who would suffer if the plan succeeds.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -9,7 +9,9 @@
     "flags": [],
     "not_flags": [],
     "stats": {
-      "popularity": {"max": -10}
+      "popularity": {
+        "max": -10
+      }
     }
   },
   "options": [
@@ -22,9 +24,13 @@
         "gold": 60,
         "greed": 20,
         "popularity": -15,
-        "add_flags": ["shadow_contract"],
+        "add_flags": [
+          "shadow_contract"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 14,
+      "result": "You complete the assignment over two careful weeks and collect the promised payment. The people named in the instructions lose more than the employer admitted."
     },
     {
       "id": "betray_the_envoy",
@@ -35,9 +41,13 @@
         "gold": 10,
         "greed": -5,
         "popularity": 25,
-        "add_flags": ["envoy_exposed"],
+        "add_flags": [
+          "envoy_exposed"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You deliver the instructions and the envoy's identity to the authorities. The planned attack is stopped, but the employer now knows who interfered."
     },
     {
       "id": "demand_more",
@@ -48,9 +58,13 @@
         "gold": 85,
         "greed": 30,
         "popularity": -20,
-        "add_flags": ["shadow_contract_expanded"],
+        "add_flags": [
+          "shadow_contract_expanded"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The envoy agrees to a higher price after confirming your reputation. They add a warning that failure will now carry an equally higher cost."
     }
   ]
 }

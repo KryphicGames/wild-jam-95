@@ -1,14 +1,21 @@
 {
   "id": "the_orphan",
   "title": "The Orphan",
-  "description": "As rain begins to fall, you notice a young child sitting alone beneath a dead tree. Their clothes are torn, and they clutch an empty satchel. 'Have you seen my parents?' they ask quietly.",
+  "description": "Cold rain begins near dusk as you pass a child sitting beneath a dead tree beside the road. Their coat is torn, their pack is empty, and no adult answers when you call toward the nearby fields. The child asks whether you know a safe place to sleep.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
     "flags": [],
     "not_flags": [],
-    "progression": {"not_relics": ["travelers_ribbon"], "not_heroes": ["orphan"]}
+    "progression": {
+      "not_relics": [
+        "travelers_ribbon"
+      ],
+      "not_heroes": [
+        "orphan"
+      ]
+    }
   },
   "options": [
     {
@@ -24,7 +31,9 @@
           "helped_orphan"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 14,
+      "result": "You remain through the night and locate a household willing to provide food and shelter. The child enters only after you promise to return."
     },
     {
       "id": "give_gold",
@@ -39,12 +48,14 @@
           "gave_orphan_gold"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "You leave enough coin for food and several nights indoors. The child accepts it carefully and asks which direction you will travel."
     },
     {
       "id": "ignore_child",
-      "title": "Walk Away",
-      "description": "You lower your head and continue down the road, leaving the child behind.",
+      "title": "Leave the Child Behind",
+      "description": "Continue down the rain-dark road and decide that this burden belongs to someone who can remain.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -54,7 +65,9 @@
           "ignored_orphan"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You do not look back. Long after the rain ends, the memory of the child beneath the dead tree keeps pace beside you."
     }
   ]
 }

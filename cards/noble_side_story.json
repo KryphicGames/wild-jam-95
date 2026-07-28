@@ -1,10 +1,11 @@
 {
   "id": "noble_side_story",
   "title": "A Disputed Inheritance",
-  "description": "Two families present equally convincing letters claiming the same ancestral estate.",
+  "description": "Two families occupy opposite wings of the same estate, each carrying documents that appear to prove ownership. Tenants say neither family has lived there in years, yet both intend to collect the coming harvest. A third household maintains the buildings but is not named in either claim.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "noble",
   "tags": [
     "courtly"
   ],
@@ -20,8 +21,8 @@
   "options": [
     {
       "id": "intervene",
-      "title": "Intervene Openly",
-      "description": "Place your name and resources behind a direct solution.",
+      "title": "Convene a Public Hearing",
+      "description": "Place both inheritance letters before tenants, servants, and neighbors who remember the estate's true history.",
       "image": "",
       "effects": {
         "gold": -10,
@@ -31,12 +32,14 @@
           "noble_side_helped"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "Two days of testimony reveal that both families omitted the household that actually kept the land alive."
     },
     {
       "id": "make_a_bargain",
-      "title": "Make a Quiet Bargain",
-      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "title": "Divide the Estate's Income",
+      "description": "Broker a profitable truce that pays both claimants while postponing the question of ownership.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -46,12 +49,14 @@
           "noble_side_bargained"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "Both families sign because the harvest is near. Their agreement makes money, but leaves an erased household unnamed."
     },
     {
       "id": "leave_a_sign",
-      "title": "Leave a Sign",
-      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "title": "Seal the Estate Pending Proof",
+      "description": "Freeze both claims and post a royal notice inviting any forgotten heir to come forward.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -61,7 +66,9 @@
           "noble_side_left"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The gates remain closed. Before you leave, someone presses an unfamiliar household seal into the wet notice."
     }
   ]
 }

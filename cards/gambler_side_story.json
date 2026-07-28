@@ -1,10 +1,11 @@
 {
   "id": "gambler_side_story",
   "title": "The Debtor's Token",
-  "description": "A desperate traveler offers a brass token in exchange for taking their place in a wager.",
+  "description": "A desperate traveler offers you a brass token in exchange for taking their place in a roadside wager. The token carries no monetary value, but seven small notches have been cut into its edge. The collector arrives before the traveler can explain what each notch represents.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "gambler",
   "tags": [
     "chance"
   ],
@@ -20,8 +21,8 @@
   "options": [
     {
       "id": "intervene",
-      "title": "Intervene Openly",
-      "description": "Place your name and resources behind a direct solution.",
+      "title": "Take the Debtor's Seat",
+      "description": "Enter the roadside wager in the traveler's place and demand to see every term before play begins.",
       "image": "",
       "effects": {
         "gold": -10,
@@ -31,12 +32,14 @@
           "gambler_side_helped"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "Two days of games reveal that the brass token does not represent money—it represents seven years of the traveler's luck."
     },
     {
       "id": "make_a_bargain",
-      "title": "Make a Quiet Bargain",
-      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "title": "Buy Half the Debt",
+      "description": "Pay the traveler now in exchange for half of anything the mysterious wager eventually returns.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -46,12 +49,14 @@
           "gambler_side_bargained"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "They accept too quickly. The token splits cleanly in two, though brass should not break that way."
     },
     {
       "id": "leave_a_sign",
-      "title": "Leave a Sign",
-      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "title": "Mark the Token as Crooked",
+      "description": "Scratch the gamblers' warning for a rigged wager into its face and leave it where the collector must find it.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -61,7 +66,9 @@
           "gambler_side_left"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "By morning, the warning has been crossed out and replaced with a time and place for settlement."
     }
   ]
 }

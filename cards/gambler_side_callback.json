@@ -1,10 +1,11 @@
 {
   "id": "gambler_side_callback",
   "title": "The Debt Comes Due",
-  "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected.",
+  "description": "The wager attached to the brass token has reached its settlement date. The collector's terms and the traveler's remaining claim depend on whether you accepted the seat, purchased part of the debt, or marked the game as crooked. Several other debtors have arrived, hoping your decision will apply to them as well.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "gambler",
   "tags": [
     "chance"
   ],
@@ -25,22 +26,22 @@
   "variants": {
     "gambler_side_helped": {
       "title": "The Debt Comes Due",
-      "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected. They remember that you intervened without hiding."
+      "description": "{time_since_origin}, the collector summons you to settle the wager you accepted in the traveler's place. Seven years of the traveler's good fortune are recorded beside your name, and the final game begins at midnight. The traveler has returned, uncertain whether you intend to win the years back or keep them."
     },
     "gambler_side_bargained": {
       "title": "The Debt Comes Due",
-      "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected. The bargain you made has acquired new terms."
+      "description": "{time_since_origin}, both halves of the brass token begin pulling toward the same private gaming room. Your agreement gives you half of whatever the wager returns, but the collector claims the token now represents a person's remaining lifetime. The traveler wants the contract broken before either share becomes due."
     },
     "gambler_side_left": {
       "title": "The Debt Comes Due",
-      "description": "The holder of the wager arrives to collect, but the terms are not what either of you expected. The sign you left was understood by exactly the right person."
+      "description": "{time_since_origin}, you reach the meeting place scratched beneath your warning on the token. The collector has gathered every debtor who ever marked one of the wagers as crooked and intends to make an example of them. The debtors expect the person who exposed the game to provide a fair replacement."
     }
   },
   "options": [
     {
       "id": "honor_the_connection",
-      "title": "Honor the Connection",
-      "description": "Treat this return as the beginning of a lasting bond.",
+      "title": "Return Seven Years of Luck",
+      "description": "Give the traveler's stolen fortune back without demanding a share of what it may bring.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -50,12 +51,14 @@
           "gambler_side_bonded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The token dissolves into warm light. Somewhere down the road, the traveler laughs as though a storm has finally passed."
     },
     {
       "id": "accept_the_reward",
-      "title": "Accept Their Reward",
-      "description": "Let the story end with a practical expression of gratitude.",
+      "title": "Cash Out the Brass Token",
+      "description": "Claim the accumulated luck as winnings and let its former owner live with ordinary chance.",
       "image": "",
       "effects": {
         "gold": 30,
@@ -65,12 +68,14 @@
           "gambler_side_rewarded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "Every game in the room turns your way. The token becomes dull brass only after your purse can barely close."
     },
     {
       "id": "send_them_forward",
-      "title": "Send Them Forward",
-      "description": "Ask them to carry what they learned into someone else's story.",
+      "title": "Make the Collector Play Fair",
+      "description": "Rewrite the wager so every debtor can win back their own years through an honest game.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -80,7 +85,9 @@
           "gambler_side_released"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The collector signs because refusing would reveal the fraud. A line of former debtors begins forming before dawn."
     }
   ]
 }

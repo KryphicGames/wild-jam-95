@@ -1,15 +1,22 @@
 {
   "id": "dragon_egg",
   "title": "The Dragon Egg",
-  "description": "Deep inside an abandoned cave, you discover an enormous egg resting in a nest of scorched bones. Its shell is warm, and something inside is moving.",
+  "description": "Sheltering from a storm, you enter a cave and discover an enormous egg resting among scorched bones. The shell is warm enough to steam in the cold air, and something inside strikes back when you touch it. Boot prints near the entrance show that other people are already searching for it.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
-  "tags": ["wilderness", "dragon"],
+  "tags": [
+    "wilderness",
+    "dragon"
+  ],
   "trigger": {
     "flags": [],
     "not_flags": [],
-    "progression": {"not_heroes": ["dragon_keeper"]}
+    "progression": {
+      "not_heroes": [
+        "dragon_keeper"
+      ]
+    }
   },
   "options": [
     {
@@ -27,7 +34,9 @@
           "kept_dragon_egg"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "You wrap the warm egg and carry it out before the searchers arrive. Something inside shifts whenever you speak."
     },
     {
       "id": "sell_egg",
@@ -44,7 +53,9 @@
           "sold_dragon_egg"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "A wealthy buyer pays immediately and removes the egg in an iron wagon. Scratching begins inside before the wagon reaches the road."
     },
     {
       "id": "leave_egg",
@@ -59,7 +70,9 @@
           "dragon_path_closed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You conceal the cave entrance and remove signs of your visit. The egg remains warm and hidden when you depart."
     }
   ]
 }

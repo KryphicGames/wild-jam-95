@@ -1,10 +1,11 @@
 {
   "id": "witch_side_story",
   "title": "The Crow That Knows Your Name",
-  "description": "A one-eyed crow recites a secret you have never spoken aloud, then asks for a favor.",
+  "description": "A one-eyed crow lands on your pack and repeats a private fact it could not have overheard. It then drops a magistrate's seal into the dirt and asks you to follow. Someone has trained the bird to collect secrets, and the owner now knows enough about your travels to become dangerous.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "witch",
   "tags": [
     "magic",
     "wilderness"
@@ -21,8 +22,8 @@
   "options": [
     {
       "id": "intervene",
-      "title": "Intervene Openly",
-      "description": "Place your name and resources behind a direct solution.",
+      "title": "Follow the Crow in Daylight",
+      "description": "Pursue the bird openly and confront whoever taught it a secret stolen from your memory.",
       "image": "",
       "effects": {
         "gold": -10,
@@ -32,12 +33,14 @@
           "witch_side_helped"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The crow leads you through two days of alleys to a shuttered tower, then drops a black feather at the door."
     },
     {
       "id": "make_a_bargain",
-      "title": "Make a Quiet Bargain",
-      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "title": "Trade Secret for Secret",
+      "description": "Tell the crow one harmless truth in exchange for the name of the person who sent it.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -47,12 +50,14 @@
           "witch_side_bargained"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The bird repeats your offering perfectly, then gives you a magistrate's name and a meeting place at dawn."
     },
     {
       "id": "leave_a_sign",
-      "title": "Leave a Sign",
-      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "title": "Answer in Witches' Script",
+      "description": "Write a warning only a familiar or spellworker could read and let the crow carry it home.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -62,7 +67,9 @@
           "witch_side_left"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The crow swallows the paper. Before sunrise, black feathers form a reply across your windowsill."
     }
   ]
 }

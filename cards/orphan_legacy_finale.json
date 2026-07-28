@@ -1,10 +1,11 @@
 {
   "id": "orphan_legacy_finale",
   "title": "The Night of a Hundred Knocks",
-  "description": "People from every earlier kindness arrive as the manor faces its final threat.",
+  "description": "{time_since_origin}, a hundred people gather inside the manor as the eviction party reaches the gates. Some arrived because the house sheltered them; others came because of choices made during your travels. You can defend the open doors, hide the household from the law, or abandon the building and keep the family together on the road.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "hero_scope": "orphan",
   "tags": [
     "community"
   ],
@@ -37,7 +38,8 @@
           "orphan_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_2",
@@ -56,7 +58,8 @@
           "orphan_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_3",
@@ -75,7 +78,8 @@
           "orphan_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     }
   ]
 }

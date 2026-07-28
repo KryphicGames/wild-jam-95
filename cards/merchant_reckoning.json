@@ -1,28 +1,36 @@
 {
   "id": "merchant_reckoning",
   "title": "The Merchant Remembers",
-  "description": "The traveling merchant recognizes you before you recognize him.",
+  "description": "The traveling merchant has found you again, and the meeting reflects exactly how the first transaction ended. Their wagon is better guarded, their prices have been prepared, and a ledger bearing your name rests beside the scales. They invite you to settle the account before either of you continues.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
     "flags": [],
-    "any_flags": ["traded_fairly", "haggled_merchant", "robbed_merchant"],
+    "any_flags": [
+      "traded_fairly",
+      "haggled_merchant",
+      "robbed_merchant"
+    ],
     "not_flags": [],
-    "progression": {"not_relics": ["merchants_ledger"]}
+    "progression": {
+      "not_relics": [
+        "merchants_ledger"
+      ]
+    }
   },
   "variants": {
     "traded_fairly": {
       "title": "A Fair Deal Repaid",
-      "description": "The merchant saved his finest goods for the traveler who treated him honestly. This time, the first offer truly is generous."
+      "description": "{time_since_origin}, the merchant waves you toward a private wagon and produces goods withheld from other customers. They remember that you paid the first price without taking advantage of their isolation. A new trade route is opening nearby, and they want a reliable partner before competitors learn about it."
     },
     "haggled_merchant": {
       "title": "The Rematch",
-      "description": "The merchant grins and produces a ledger. He has spent weeks preparing for the next time you tried to out-negotiate him."
+      "description": "{time_since_origin}, the merchant blocks the road with ledgers, witnesses, and a prepared list of counteroffers. They have recorded every argument from your first negotiation and intend to recover the profit they lost. A crowd gathers as the merchant publicly challenges you to make a better deal this time."
     },
     "robbed_merchant": {
       "title": "The Merchant's Reckoning",
-      "description": "The merchant is no longer alone. Armed guards step from behind his wagon as he demands payment for what you stole."
+      "description": "{time_since_origin}, you recognize the merchant's wagon moments before hired guards close the road behind you. The stolen goods have been traced through several buyers, and a magistrate is waiting inside the wagon. The merchant offers to settle privately if you return more than the original value."
     }
   },
   "options": [
@@ -35,9 +43,13 @@
         "gold": -20,
         "greed": -5,
         "popularity": 10,
-        "add_flags": ["merchant_trust_earned"],
+        "add_flags": [
+          "merchant_trust_earned"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You complete a second fair transaction under the merchant's prepared terms. Both of you leave with profit and a reason to trade again."
     },
     {
       "id": "demand_a_favor",
@@ -49,9 +61,13 @@
         "greed": 15,
         "popularity": -5,
         "unlock_relic": "merchants_ledger",
-        "add_flags": ["merchant_favor_claimed"],
+        "add_flags": [
+          "merchant_favor_claimed"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You use the earlier account to secure transport, information, and a written introduction. The merchant agrees, then marks the debt settled."
     },
     {
       "id": "avoid_the_merchant",
@@ -62,9 +78,13 @@
         "gold": 0,
         "greed": 0,
         "popularity": -5,
-        "add_flags": ["merchant_avoided"],
+        "add_flags": [
+          "merchant_avoided"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You leave the road before the merchant can approach. Their guards do not follow beyond the next crossroads."
     }
   ]
 }

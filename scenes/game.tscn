@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://d3t55yyxnfb56"]
+[gd_scene load_steps=17 format=3 uid="uid://d3t55yyxnfb56"]
 
 [ext_resource type="PackedScene" uid="uid://cyk0ty5fwu5s2" path="res://components/fade.tscn" id="1_fade"]
 [ext_resource type="Script" uid="uid://5m1wm6pufj05" path="res://scripts/game.gd" id="1_game"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://components/legend_traits.tscn" id="11_traits"]
 [ext_resource type="Script" path="res://scripts/layout/gameplay_layout.gd" id="12_layout"]
 [ext_resource type="Script" path="res://scripts/layout/safe_area_container.gd" id="13_safe_area"]
+[ext_resource type="PackedScene" path="res://components/unlock_celebration.tscn" id="14_unlock"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
 shader = ExtResource("3_vignette")
@@ -148,6 +149,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="UnlockCelebration" parent="." instance=ExtResource("14_unlock")]
+layout_mode = 1
 
 [node name="LegendSummary" parent="." instance=ExtResource("10_summary")]
 layout_mode = 1

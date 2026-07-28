@@ -1,7 +1,7 @@
 {
   "id": "old_well",
   "title": "The Old Well",
-  "description": "An ancient stone well stands alone beside the road. As you peer into its depths, you hear a faint voice whisper, 'Make a wish... but every wish has a price.'",
+  "description": "A dry village well begins whispering whenever someone walks past it alone. The villagers have covered the opening with boards, but fresh coins keep appearing on the stones below. When you lean closer, the voice offers to answer one question in exchange for something you will miss.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -13,19 +13,21 @@
     "hero_gambler": {
       "replace": "walk_past",
       "option": {
-            "id": "wager_with_the_echo",
-            "title": "Wager with the Echo",
-            "description": "Call a coin toss into the darkness and demand that the well honor the result.",
-            "image": "",
-            "effects": {
-                  "gold": 45,
-                  "greed": 20,
-                  "popularity": -10,
-                  "add_flags": [
-                        "gambler_well_wager"
-                  ],
-                  "remove_flags": []
-            }
+        "id": "wager_with_the_echo",
+        "title": "Wager with the Echo",
+        "description": "Call a coin toss into the darkness and demand that the well honor the result.",
+        "image": "",
+        "effects": {
+          "gold": 45,
+          "greed": 20,
+          "popularity": -10,
+          "add_flags": [
+            "gambler_well_wager"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 1,
+        "result": "You call the coin toss before it lands in the darkness. The well honors the result and reveals where previous offerings were hidden."
       }
     }
   },
@@ -43,7 +45,9 @@
           "made_wish"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You drop coins into the well and state your request clearly. The whisper answers with a condition you did not include."
     },
     {
       "id": "search_well",
@@ -58,7 +62,9 @@
           "searched_well"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You climb down and recover coins from a ledge above the waterline. The voice stops speaking until you return to the surface."
     },
     {
       "id": "walk_past",
@@ -73,7 +79,9 @@
           "ignored_well"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "You replace the loose boards and leave the village without answering the whisper. No one follows you from the well."
     }
   ]
 }

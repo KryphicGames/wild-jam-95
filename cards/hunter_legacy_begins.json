@@ -1,10 +1,11 @@
 {
   "id": "hunter_legacy_begins",
   "title": "The Beast Without Tracks",
-  "description": "Something enormous has crossed three forests without leaving a print. Every animal is fleeing toward settled land.",
+  "description": "Animals from three forests are moving toward settled land without stopping to feed or rest. Hunters report that something enormous follows them without leaving tracks, while villagers have begun building barricades across the migration route. Finding the cause means traveling against thousands of frightened animals into country no local guide will enter.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
+  "hero_scope": "hunter",
   "tags": [
     "wilderness"
   ],
@@ -22,8 +23,8 @@
   "options": [
     {
       "id": "answer_the_call",
-      "title": "Enter the Silent Forest",
-      "description": "Track what cannot be tracked before panic reaches the villages.",
+      "title": "Track the Trackless Beast",
+      "description": "Follow the fleeing herds backward through three forests and learn what can move without leaving a print.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -35,12 +36,14 @@
           "hunter_legacy_committed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 30,
+      "result": "A month of broken camps and silent trails leads you beyond mapped country, where the beast's passage can be felt but never seen."
     },
     {
       "id": "close_this_path",
-      "title": "Bring the Matter to a Close",
-      "description": "Choose a final answer now and leave this path for another legend.",
+      "title": "Turn the Herds from the Villages",
+      "description": "Protect the settlements from the stampede, then leave the unseen creature to the deep forest.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -50,12 +53,14 @@
           "hunter_legacy_declined"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "You spend a week driving frightened animals toward open country. The villages are safe, but the trackless cause remains."
     },
     {
       "id": "take_a_small_favor",
-      "title": "Offer Limited Help",
-      "description": "Help with the immediate danger without accepting the greater calling.",
+      "title": "Sell the Hunters a False Trail",
+      "description": "Lead trophy seekers away from the migration in exchange for enough coin to outfit the villages.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -65,7 +70,9 @@
           "hunter_legacy_limited_help"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The hunters chase a convincing lie for days. You take their gold, knowing the true trail still waits."
     }
   ]
 }

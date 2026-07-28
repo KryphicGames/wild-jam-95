@@ -1,10 +1,11 @@
 {
   "id": "healer_side_story",
   "title": "The Bannerless Soldier",
-  "description": "A wounded soldier refuses treatment until the civilians behind him have been seen first.",
+  "description": "A wounded soldier stops your cart and refuses treatment while civilians from a burned village struggle behind him. Their unit has supplies but no trained medic, and enemy scouts are close enough to see from the ridge. The soldier asks you to help the families first, even if waiting costs him the use of his arm.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "healer",
   "tags": [
     "village"
   ],
@@ -20,8 +21,8 @@
   "options": [
     {
       "id": "intervene",
-      "title": "Intervene Openly",
-      "description": "Place your name and resources behind a direct solution.",
+      "title": "Treat the Civilians First",
+      "description": "Honor the soldier's request and organize a field ward for the wounded families behind him.",
       "image": "",
       "effects": {
         "gold": -10,
@@ -31,12 +32,14 @@
           "healer_side_helped"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "For two days you work through the camp. Only after the last child is stable does the soldier permit you to bind his wound."
     },
     {
       "id": "make_a_bargain",
-      "title": "Make a Quiet Bargain",
-      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "title": "Trade Medicine for Safe Passage",
+      "description": "Require the soldier's unit to escort your patients before you surrender your dwindling supplies.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -46,12 +49,14 @@
           "healer_side_bargained"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The bargain moves every patient beyond the fighting, though the soldier watches you count each vial."
     },
     {
       "id": "leave_a_sign",
-      "title": "Leave a Sign",
-      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "title": "Mark the Road to the Hospice",
+      "description": "Dress the worst of the wound and leave directions to care that can finish what you began.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -61,7 +66,9 @@
           "healer_side_left"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The soldier memorizes the route and limps onward, leading the civilians toward the mark you left."
     }
   ]
 }

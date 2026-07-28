@@ -1,10 +1,11 @@
 {
   "id": "orphan_side_callback",
   "title": "The Message Underneath",
-  "description": "A second mark appears beneath your answer, inviting you into a network built by former street children.",
+  "description": "Someone has answered the chalk mark at the inn. Who arrives and what they expect depend on whether you restored the safe-house sign, paid for hidden beds, or added your own road name. The old network is still operating, but several of its shelters have gone silent during the past month.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "orphan",
   "tags": [
     "community"
   ],
@@ -25,22 +26,22 @@
   "variants": {
     "orphan_side_helped": {
       "title": "The Message Underneath",
-      "description": "A second mark appears beneath your answer, inviting you into a network built by former street children. They remember that you intervened without hiding."
+      "description": "{time_since_origin}, your restored safe-house mark brings three network couriers to the inn. The hidden loft is still protecting children, but nearby shelters have stopped answering and one courier is missing. They need someone trusted by both the road and its young travelers to investigate without drawing official attention."
     },
     "orphan_side_bargained": {
       "title": "The Message Underneath",
-      "description": "A second mark appears beneath your answer, inviting you into a network built by former street children. The bargain you made has acquired new terms."
+      "description": "{time_since_origin}, one of your wooden bed tokens returns in a courier's hand. The place it purchased saved a child who discovered that several other safe houses were accepting payment while refusing shelter. The network asks whether you will recover the money, expose the keepers, or rebuild the arrangement."
     },
     "orphan_side_left": {
       "title": "The Message Underneath",
-      "description": "A second mark appears beneath your answer, inviting you into a network built by former street children. The sign you left was understood by exactly the right person."
+      "description": "{time_since_origin}, you reach the meeting place written beneath the road name you added to the chalk mark. Former street children have rebuilt part of the old shelter network and remembered exactly who answered. They offer membership, payment, or a chance to extend the signs beyond the city."
     }
   },
   "options": [
     {
       "id": "honor_the_connection",
-      "title": "Honor the Connection",
-      "description": "Treat this return as the beginning of a lasting bond.",
+      "title": "Rejoin the Chalk Road",
+      "description": "Offer your routes, contacts, and campfires to the network that moves children between safe doors.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -50,12 +51,14 @@
           "orphan_side_bonded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "They add your road name to their hidden ledger. From then on, messages find you before trouble does."
     },
     {
       "id": "accept_the_reward",
-      "title": "Accept Their Reward",
-      "description": "Let the story end with a practical expression of gratitude.",
+      "title": "Take the Network's Emergency Purse",
+      "description": "Accept the money they collected for rescuers who place themselves at risk.",
       "image": "",
       "effects": {
         "gold": 30,
@@ -65,12 +68,14 @@
           "orphan_side_rewarded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The coins are mismatched and carefully counted. You take them knowing how many small hands filled the purse."
     },
     {
       "id": "send_them_forward",
-      "title": "Send Them Forward",
-      "description": "Ask them to carry what they learned into someone else's story.",
+      "title": "Teach the Marks to Every Inn",
+      "description": "Turn the secret code into a chain of safe houses stretching beyond the network's old streets.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -80,7 +85,9 @@
           "orphan_side_released"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "Messengers leave in eight directions carrying chalk and names. Within months, the road itself will know where shelter waits."
     }
   ]
 }

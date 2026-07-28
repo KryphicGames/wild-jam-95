@@ -46,7 +46,11 @@ func load_cards():
 		var card: Dictionary = json.data
 		if !_has_valid_card_type(card, path):
 			continue
+		if !_has_valid_hero_scope(card, path):
+			continue
 		if !_has_valid_callback_variants(card, path):
+			continue
+		if !_has_valid_choice_durations(card, path):
 			continue
 		cards.append(card)
 	dir.list_dir_end()
@@ -69,6 +73,8 @@ func get_random_card(game) -> Dictionary:
 
 
 func can_trigger(game, card: Dictionary) -> bool:
+	if !_matches_active_hero(game, str(card.get("hero_scope", ""))):
+		return false
 	if !_can_draw_card_type(game, str(card.card_type)):
 		return false
 	if !card.has("trigger"):
@@ -124,6 +130,10 @@ func _meets_progression_requirements(requirements: Dictionary) -> bool:
 
 func _resolve_card_variant(game, card: Dictionary) -> Dictionary:
 	var resolved_card := card.duplicate(true)
+	var trigger: Dictionary = card.get("trigger", {})
+	var callback_flags: Array = trigger.get("flags", []).duplicate()
+	callback_flags.append_array(trigger.get("any_flags", []))
+	resolved_card["_callback_flags"] = callback_flags
 	resolved_card["_is_callback"] = card.has("variants")
 	if card.has("variants") && typeof(card.variants) == TYPE_DICTIONARY:
 		for required_flag in card.variants:
@@ -132,6 +142,7 @@ func _resolve_card_variant(game, card: Dictionary) -> Dictionary:
 			var variant: Dictionary = card.variants[required_flag]
 			for field in variant:
 				resolved_card[field] = variant[field]
+			resolved_card["_callback_flag"] = str(required_flag)
 			break
 	resolved_card.erase("variants")
 
@@ -170,6 +181,22 @@ func _has_valid_card_type(card: Dictionary, path: String) -> bool:
 	return true
 
 
+func _has_valid_hero_scope(card: Dictionary, path: String) -> bool:
+	if !card.has("hero_scope"):
+		return true
+	if typeof(card.hero_scope) != TYPE_STRING || str(card.hero_scope).is_empty():
+		Log.Error("Card hero_scope must be a non-empty hero id: " + path, loggerPrefix)
+		return false
+	return true
+
+
+func _matches_active_hero(game, hero_scope: String) -> bool:
+	if hero_scope.is_empty():
+		return true
+	var active_hero: Dictionary = game.get("current_hero")
+	return str(active_hero.get("id", "")) == hero_scope
+
+
 func _has_valid_callback_variants(card: Dictionary, path: String) -> bool:
 	if !card.has("variants"):
 		return true
@@ -193,6 +220,32 @@ func _has_valid_callback_variants(card: Dictionary, path: String) -> bool:
 		if typeof(card.variants[required_flag]) != TYPE_DICTIONARY:
 			Log.Error("Card variant '" + required_flag + "' must be an object: " + path, loggerPrefix)
 			return false
+	return true
+
+
+func _has_valid_choice_durations(card: Dictionary, path: String) -> bool:
+	var option_groups: Array = [card.get("options", [])]
+	var variants: Dictionary = card.get("variants", {})
+	for variant_value in variants.values():
+		var variant: Dictionary = variant_value
+		if variant.has("options"):
+			option_groups.append(variant.options)
+	var hero_options: Dictionary = card.get("hero_options", {})
+	for hero_option_value in hero_options.values():
+		var hero_option: Dictionary = hero_option_value
+		option_groups.append([hero_option.get("option", {})])
+
+	for options_value in option_groups:
+		var options: Array = options_value
+		for option_value in options:
+			var option: Dictionary = option_value
+			if !option.has("time_days") || int(option.time_days) <= 0:
+				Log.Error(
+					"Choice '" + str(option.get("id", "unknown"))
+					+ "' must define a positive time_days value: " + path,
+					loggerPrefix
+				)
+				return false
 	return true
 
 

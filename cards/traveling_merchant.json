@@ -1,32 +1,38 @@
 {
   "id": "traveling_merchant",
   "title": "Traveling Merchant",
-  "description": "A cheerful merchant waves you over to his colorful wagon. \"Rare goods! Honest prices!\" he proclaims, though his grin suggests otherwise.",
+  "description": "A brightly painted wagon pulls alongside you after a long morning on the road. The merchant offers supplies, local information, and several goods that still carry other owners' marks. They are friendly, observant, and careful to place the most valuable items within easy reach.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
     "flags": [],
     "not_flags": [],
-    "progression": {"not_relics": ["merchants_ledger"]}
+    "progression": {
+      "not_relics": [
+        "merchants_ledger"
+      ]
+    }
   },
   "hero_options": {
     "hero_outcast": {
       "replace": "buy_supplies",
       "option": {
-            "id": "use_underworld_credit",
-            "title": "Use Underworld Credit",
-            "description": "The merchant recognizes a mark honored in places respectable traders deny visiting.",
-            "image": "",
-            "effects": {
-                  "gold": 20,
-                  "greed": 10,
-                  "popularity": -5,
-                  "add_flags": [
-                        "outcast_credit_called"
-                  ],
-                  "remove_flags": []
-            }
+        "id": "use_underworld_credit",
+        "title": "Use Underworld Credit",
+        "description": "The merchant recognizes a mark honored in places respectable traders deny visiting.",
+        "image": "",
+        "effects": {
+          "gold": 20,
+          "greed": 10,
+          "popularity": -5,
+          "add_flags": [
+            "outcast_credit_called"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 1,
+        "result": "You present a mark recognized on unofficial trade roads. The merchant honors the account and provides terms unavailable to ordinary customers."
       }
     }
   },
@@ -44,7 +50,9 @@
           "traded_fairly"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You pay the listed price and restock for the road ahead. The merchant includes useful information about the next town."
     },
     {
       "id": "haggle_price",
@@ -59,7 +67,9 @@
           "haggled_merchant"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "After a long negotiation, the merchant accepts less coin while protecting the most profitable goods. Both sides know exactly what was conceded."
     },
     {
       "id": "steal_goods",
@@ -74,7 +84,9 @@
           "robbed_merchant"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "You remove valuables while the merchant demonstrates another item. The missing weight is not noticed until the wagon has moved on."
     }
   ]
 }

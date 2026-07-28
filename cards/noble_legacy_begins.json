@@ -1,10 +1,11 @@
 {
   "id": "noble_legacy_begins",
   "title": "The Crown in Exile",
-  "description": "A deposed monarch arrives without guards and asks you to decide whether their lost crown deserves to exist at all.",
+  "description": "A deposed monarch arrives at a country inn without guards, servants, or a place to sleep. They ask you to travel through the former kingdom and determine whether the crown deserves restoration. Several villagers recognize the exile and immediately begin listing debts, arrests, and promises the royal account leaves out.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
+  "hero_scope": "noble",
   "tags": [
     "courtly"
   ],
@@ -22,8 +23,8 @@
   "options": [
     {
       "id": "answer_the_call",
-      "title": "Hear the Claim",
-      "description": "Enter the old court and investigate who truly has the right to rule.",
+      "title": "Hear the Crown's Accusers",
+      "description": "Travel with the deposed monarch and gather testimony from the villages that lived beneath their rule.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -35,12 +36,14 @@
           "noble_legacy_committed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 30,
+      "result": "A month of hearings replaces courtly rumor with names, debts, and grievances. The road ends at the cracked Hall of Oaths."
     },
     {
       "id": "close_this_path",
-      "title": "Bring the Matter to a Close",
-      "description": "Choose a final answer now and leave this path for another legend.",
+      "title": "Refuse to Judge a Kingdom",
+      "description": "Tell the monarch that no wandering noble should decide whether a people deserve a crown.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -50,12 +53,14 @@
           "noble_legacy_declined"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The exile departs without your endorsement. Their empty circlet catches the light once before the road bends."
     },
     {
       "id": "take_a_small_favor",
-      "title": "Offer Limited Help",
-      "description": "Help with the immediate danger without accepting the greater calling.",
+      "title": "Buy the Monarch Safe Passage",
+      "description": "Pay guards to escort the exile to the border, but decline any role in restoring their authority.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -65,7 +70,9 @@
           "noble_legacy_limited_help"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The monarch reaches neutral ground and rewards your discretion. Their kingdom remains unresolved behind you."
     }
   ]
 }

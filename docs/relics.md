@@ -67,3 +67,13 @@ pool in future runs. Other choices do not permanently retire the story.
 
 Relic-adjusted consequences are displayed on choice cards before selection.
 One-use relic state is committed only after a valid choice is accepted.
+
+## Unlock Presentation
+
+New relics and heroes are presented in a dedicated celebration before play
+continues. Multiple rewards are queued and shown individually, so a hero unlock
+cannot hide a relic discovery or vice versa.
+
+Each relic definition may provide an `unlock_message` and an `image` resource
+path. Empty image paths display the artwork placeholder until final art is
+available. Hero celebrations reuse the portrait fields from the hero JSON.

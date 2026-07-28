@@ -1,10 +1,11 @@
 {
   "id": "outcast_side_story",
   "title": "An Unmarked Grave",
-  "description": "A fresh grave beside the road bears no name, only the same exile-mark once burned into your belongings.",
+  "description": "Near sunset, you find a fresh grave beside the imperial road with its marker deliberately left blank. An exile's identification mark has been burned into the wooden post, and the gravedigger refuses to name who paid for the burial. Someone has placed a prison-tin map beneath the loose soil.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "outcast",
   "tags": [
     "underworld"
   ],
@@ -20,8 +21,8 @@
   "options": [
     {
       "id": "intervene",
-      "title": "Intervene Openly",
-      "description": "Place your name and resources behind a direct solution.",
+      "title": "Give the Exile a Name",
+      "description": "Carve the dead traveler's chosen name into stone and stand watch while nearby villagers gather.",
       "image": "",
       "effects": {
         "gold": -10,
@@ -31,12 +32,14 @@
           "outcast_side_helped"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "By sunset, the grave has witnesses, flowers, and a name no magistrate can erase."
     },
     {
       "id": "make_a_bargain",
-      "title": "Make a Quiet Bargain",
-      "description": "Find a practical arrangement that leaves everyone owing something.",
+      "title": "Question the Gravedigger",
+      "description": "Pay the keeper of the crossroads for the truth about who buried the traveler and why.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -46,12 +49,14 @@
           "outcast_side_bargained"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The gravedigger takes your coin and reveals that someone from your former prison has been searching for you."
     },
     {
       "id": "leave_a_sign",
-      "title": "Leave a Sign",
-      "description": "Do not interfere directly, but leave a message that may be understood later.",
+      "title": "Cut the Open-Gate Mark",
+      "description": "Carve the exile sign for safe passage where only another outcast would recognize it.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -61,7 +66,9 @@
           "outcast_side_left"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The shallow mark catches the last light. The following morning, a second line appears beneath it: an answer."
     }
   ]
 }

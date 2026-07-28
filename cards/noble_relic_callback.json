@@ -1,10 +1,11 @@
 {
   "id": "noble_relic_callback",
   "title": "The Last Royal Witness",
-  "description": "An ancient witness asks whose authority the signet should represent.",
+  "description": "The signet brings an elderly court witness out of hiding. They recorded the last lawful commands issued before the throne fell and can establish who has authority to use the seal. Before giving testimony, they ask whether power should belong to a bloodline, an oath, or no single person at all.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "noble",
   "tags": [
     "courtly"
   ],
@@ -25,10 +26,10 @@
   "options": [
     {
       "id": "claim_the_relic",
-      "title": "Accept the Signet",
-      "description": "Carry the signet as a promise that authority must answer for itself.",
+      "title": "Seal an Oath to the People",
+      "description": "Use the signet once—not to command obedience, but to bind its bearer to those without rank.",
       "image": "",
-      "result": "Carry the signet as a promise that authority must answer for itself.",
+      "result": "The witness records the oath and gives you the signet. Its authority now answers to a promise rather than a bloodline.",
       "effects": {
         "gold": 0,
         "greed": 5,
@@ -40,12 +41,13 @@
           "noble_relic_pursued"
         ],
         "unlock_relic": "royal_signet"
-      }
+      },
+      "time_days": 1
     },
     {
       "id": "choose_the_lesson",
-      "title": "Take Only the Lesson",
-      "description": "Leave the object behind but carry its meaning with you.",
+      "title": "Break the Seal before the Witness",
+      "description": "Destroy the signet lawfully so no future claimant can pretend its power was stolen.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -57,12 +59,14 @@
         "remove_flags": [
           "noble_relic_pursued"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "The witness writes down every blow. The relic is lost, but its last command is that no one inherit it."
     },
     {
       "id": "reject_the_price",
-      "title": "Reject the Price",
-      "description": "End the encounter before its bargain becomes part of you.",
+      "title": "Leave Authority Unclaimed",
+      "description": "Refuse both the signet and the witness's invitation to define legitimate rule.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -74,7 +78,9 @@
         "remove_flags": [
           "noble_relic_pursued"
         ]
-      }
+      },
+      "time_days": 2,
+      "result": "You depart without issuing a command. For once, the court must decide what it believes without a symbol doing the work."
     }
   ]
 }

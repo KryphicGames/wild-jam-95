@@ -17,6 +17,7 @@ const NEGATIVE_MODIFIER_COLOR := "#8a2d28"
 @onready var option_image: TextureRect = $Margin/Contents/Image
 @onready var description_label: RichTextLabel = $Margin/Contents/Description
 @onready var effects_label: RichTextLabel = $Margin/Contents/Effects
+@onready var duration_label: Label = $Margin/Contents/Duration
 @onready var modifiers_label: RichTextLabel = $Margin/Contents/Modifiers
 @onready var locked_reason_label: Label = $Margin/Contents/LockedReason
 var _option_id := ""
@@ -51,6 +52,9 @@ func present(
 		authored_effects if effective_effects.is_empty() else effective_effects
 	)
 	effects_label.text = _format_effects(authored_effects, displayed_effects)
+	duration_label.text = JourneyClock.format_choice_duration(
+		int(option.get("time_days", 1))
+	)
 	var modifier_text := _format_modifier_notes(modifier_notes)
 	modifiers_label.text = modifier_text
 	modifiers_label.visible = !modifier_text.is_empty()
@@ -81,6 +85,7 @@ func clear_option() -> void:
 	_is_available = false
 	_input_enabled = false
 	effects_label.text = ""
+	duration_label.text = ""
 	modifiers_label.text = ""
 	modifiers_label.hide()
 	option_image.texture = null

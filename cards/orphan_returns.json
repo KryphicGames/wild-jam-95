@@ -1,7 +1,7 @@
 {
   "id": "orphan_returns",
   "title": "A Familiar Child",
-  "description": "The child from the roadside has found you again.",
+  "description": "A child you met earlier has found you again. Their clothes, posture, and reason for returning depend on whether you stayed to help, offered money, or continued down the road. Whatever you intended at the time, the child remembers the decision clearly and has come to ask what it meant.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -13,20 +13,27 @@
       "ignored_orphan"
     ],
     "not_flags": [],
-    "progression": {"not_relics": ["travelers_ribbon"], "not_heroes": ["orphan"]}
+    "progression": {
+      "not_relics": [
+        "travelers_ribbon"
+      ],
+      "not_heroes": [
+        "orphan"
+      ]
+    }
   },
   "variants": {
     "helped_orphan": {
       "title": "A Promise Remembered",
-      "description": "The child you helped runs toward you wearing clean clothes and a hopeful smile. They have found safety—and came back to thank you."
+      "description": "{time_since_origin}, the child you escorted to safety runs toward your camp wearing clean clothes and carrying a packed bag. The household that took them in is secure, but they have returned because another child vanished from the same road. They believe you will help because you stayed the first time."
     },
     "gave_orphan_gold": {
       "title": "Coins Well Spent",
-      "description": "The child recognizes you immediately. Your coins bought food and shelter, but now they ask whether generosity was all you had to offer."
+      "description": "{time_since_origin}, a better-fed child stops you outside an inn and returns one of the coins you gave away. The money purchased food and several nights indoors, but it did not provide lasting safety. They ask whether your earlier generosity included helping them find somewhere permanent to stay."
     },
     "ignored_orphan": {
       "title": "The Child You Left Behind",
-      "description": "A young pickpocket is caught reaching for your purse. When they look up, you recognize the child you abandoned in the rain."
+      "description": "{time_since_origin}, a young pickpocket is caught reaching into your purse at a busy market. When the guards pull them into view, you recognize the child you left beside the road in the rain. They recognize you as well and tell the guards that you are family."
     }
   },
   "options": [
@@ -35,16 +42,24 @@
       "title": "Offer Them a Place",
       "description": "Make room beside your fire and prove that this meeting can end differently.",
       "image": "",
-      "requirements": {"flags": ["helped_orphan"]},
+      "requirements": {
+        "flags": [
+          "helped_orphan"
+        ]
+      },
       "locked_reason": "The child will accept a lasting place only after you stayed to help them.",
       "effects": {
         "gold": -10,
         "greed": -5,
         "popularity": 15,
         "unlock_relic": "travelers_ribbon",
-        "add_flags": ["orphan_bond"],
+        "add_flags": [
+          "orphan_bond"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You make room beside the fire and contact people who can provide a permanent bed. The child stays close until the arrangements are certain."
     },
     {
       "id": "ask_for_help",
@@ -55,9 +70,13 @@
         "gold": 15,
         "greed": 5,
         "popularity": 5,
-        "add_flags": ["orphan_informant"],
+        "add_flags": [
+          "orphan_informant"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "You offer food in exchange for information from the streets. The child identifies opportunities and dangers you had repeatedly overlooked."
     },
     {
       "id": "send_them_away",
@@ -68,9 +87,13 @@
         "gold": 0,
         "greed": 5,
         "popularity": -10,
-        "add_flags": ["orphan_rejected"],
+        "add_flags": [
+          "orphan_rejected"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You refuse the request and order the child away from your camp. They leave without arguing and do not look back."
     }
   ]
 }

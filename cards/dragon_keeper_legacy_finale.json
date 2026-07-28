@@ -1,10 +1,11 @@
 {
   "id": "dragon_keeper_legacy_finale",
   "title": "Flight Beyond Thunder",
-  "description": "The elder reaches the storm where dragons choose their final path. Your bond determines what comes next.",
+  "description": "{time_since_origin}, the Sky-Elder reaches a permanent storm where old dragons choose their final course. The metal has been removed, but the creature lacks the strength to return alone. It asks whether to fly beyond known lands, settle where dragons and people can coexist, or leave you one final scale before its life ends.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "hero_scope": "dragon_keeper",
   "tags": [
     "dragon",
     "wilderness"
@@ -38,7 +39,8 @@
           "dragon_keeper_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_2",
@@ -57,7 +59,8 @@
           "dragon_keeper_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_3",
@@ -76,7 +79,8 @@
           "dragon_keeper_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     }
   ]
 }

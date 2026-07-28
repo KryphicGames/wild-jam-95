@@ -1,7 +1,7 @@
 {
   "id": "cry_for_help",
   "title": "A Cry for Help",
-  "description": "As you pass through a narrow mountain pass, desperate cries echo from below. A traveler dangles from the edge of a cliff, desperately clinging to a loose root. They won't survive much longer.",
+  "description": "Near midnight, a voice calls for help from a ravine beside the road. A traveler hangs from an exposed root above the flooded river, while movement in the trees suggests the accident may have been arranged. They beg you to hurry before their grip fails.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
@@ -13,19 +13,21 @@
     "hero_orphan": {
       "replace": "walk_away",
       "option": {
-            "id": "answer_in_street_sign",
-            "title": "Answer in Street Sign",
-            "description": "Leave a signal promising help while warning whoever is watching that you understand the trap.",
-            "image": "",
-            "effects": {
-                  "gold": 5,
-                  "greed": -5,
-                  "popularity": 20,
-                  "add_flags": [
-                        "orphan_warning_left"
-                  ],
-                  "remove_flags": []
-            }
+        "id": "answer_in_street_sign",
+        "title": "Answer in Street Sign",
+        "description": "Leave a signal promising help while warning whoever is watching that you understand the trap.",
+        "image": "",
+        "effects": {
+          "gold": 5,
+          "greed": -5,
+          "popularity": 20,
+          "add_flags": [
+            "orphan_warning_left"
+          ],
+          "remove_flags": []
+        },
+        "time_days": 2,
+        "result": "You leave a coded warning, then approach from a route the watchers cannot see. The traveler understands and helps expose the waiting ambush."
       }
     }
   },
@@ -43,7 +45,9 @@
           "saved_traveler"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "You descend the wet slope and pull the traveler up before the root breaks. The movement in the trees withdraws when the trap fails."
     },
     {
       "id": "ask_for_reward",
@@ -58,7 +62,9 @@
           "rescued_for_profit"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The traveler promises payment before you lower a rope. Once safe, they surrender a purse and leave without thanking you."
     },
     {
       "id": "walk_away",
@@ -73,7 +79,9 @@
           "ignored_traveler"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You continue down the road while the calls grow weaker behind you. By morning, floodwater has erased the tracks near the ravine."
     }
   ]
 }

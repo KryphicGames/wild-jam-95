@@ -1,10 +1,11 @@
 {
   "id": "witch_relic_story",
   "title": "The Blackthorn Grove",
-  "description": "Three voices call from a thorn grove: one promises truth, one wealth, and one freedom.",
+  "description": "Three voices call from a thorn grove beside the road. One promises useful knowledge, one offers wealth, and one claims it can free you from an obligation you have not yet made. A fourth path remains silent, marked only by black thread tied around branches at eye level.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "witch",
   "tags": [
     "magic",
     "wilderness"
@@ -24,8 +25,8 @@
   "options": [
     {
       "id": "follow_the_relic",
-      "title": "Follow Its Story",
-      "description": "Accept the uncertainty and discover where the relic came from.",
+      "title": "Answer the Voiceless Path",
+      "description": "Ignore the voices promising truth, wealth, and freedom; follow the narrow trail that promises nothing.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -35,12 +36,14 @@
           "witch_relic_pursued"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "For a week the thorn path tests you with offers shaped like your own desires. At its end, silence waits beneath a black tree."
     },
     {
       "id": "study_from_afar",
-      "title": "Study It from Afar",
-      "description": "Learn what you safely can without becoming part of its story.",
+      "title": "Bottle the Grove's Whispers",
+      "description": "Catch fragments of the three promises in glass and sell them to people certain they can resist temptation.",
       "image": "",
       "effects": {
         "gold": 10,
@@ -50,12 +53,14 @@
           "witch_relic_observed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "Each bottle fetches a fine price. Long after the buyers leave, their corks continue whispering your name."
     },
     {
       "id": "leave_it_undisturbed",
-      "title": "Leave It Undisturbed",
-      "description": "Some objects should be allowed to wait for another traveler.",
+      "title": "Bind the Thorns Shut",
+      "description": "Close the path with a ward so the grove cannot bargain with unprepared travelers.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -65,7 +70,9 @@
           "witch_relic_bypassed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The thorns knit together around your spell. Three angry voices fade, while a fourth seems almost grateful."
     }
   ]
 }

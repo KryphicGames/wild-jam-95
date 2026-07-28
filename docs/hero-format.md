@@ -27,6 +27,7 @@ choices do not modify these files.
     "hero_scholar"
   ],
   "unlock_hint": "Available from the beginning.",
+  "unlock_message": "The Scholar has opened their research to your cause.",
   "ability": "Measured Mind: choices that increase Greed gain up to 5 less.",
   "drawback": "Limited Means: you begin with less Gold than other heroes."
 }
@@ -44,6 +45,8 @@ choices do not modify these files.
 - `starting_flags`: Story flags copied into the new run. A `hero_<id>` flag lets
   event cards target a particular hero.
 - `unlock_hint`: The accomplishment shown while the hero is locked.
+- `unlock_message`: Optional story line shown in the hero-unlock celebration.
+  When omitted, the game uses a generic message.
 - `ability`: The hero's beneficial rule, displayed on their roster card.
 - `drawback`: The hero's balancing limitation, displayed beside the ability.
 
@@ -55,6 +58,9 @@ choices do not modify these files.
 - Every required field and starting stat must be present.
 - Starting flags must be non-empty strings.
 - A non-empty image path must refer to an existing Godot resource.
+
+The unlock celebration uses the same `image` and optional `image_region` as the
+hero roster. Adding final portrait art therefore updates both screens.
 
 Invalid definitions are logged and excluded from the roster.
 

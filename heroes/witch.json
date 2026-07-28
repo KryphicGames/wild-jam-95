@@ -12,6 +12,7 @@
     "hero_witch"
   ],
   "unlock_hint": "Accept the World Tree's forbidden transformation.",
+  "unlock_message": "The Witch has joined your legends.",
   "ability": "Forbidden Practice: choices that increase Greed also grant 15 Gold.",
   "drawback": "Feared Name: positive Popularity gains are reduced by 5."
 }

@@ -137,10 +137,4 @@ func _build_result_text(option: Dictionary) -> String:
 			else " ".join(reactions)
 		)
 
-	var relic_unlock_text := str(option.get("relic_unlock_text", ""))
-	if !relic_unlock_text.is_empty():
-		result_text += "\n\n" + relic_unlock_text
-	var hero_unlock_text := str(option.get("hero_unlock_text", ""))
-	if !hero_unlock_text.is_empty():
-		result_text += "\n\n" + hero_unlock_text
 	return result_text

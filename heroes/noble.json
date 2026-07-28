@@ -12,6 +12,7 @@
     "hero_noble"
   ],
   "unlock_hint": "Save the kingdom while holding at least 40 Popularity.",
+  "unlock_message": "The Noble has pledged their name to your cause.",
   "ability": "Noble Bearing: positive Popularity gains are increased by half.",
   "drawback": "Public Obligation: Popularity losses are doubled."
 }

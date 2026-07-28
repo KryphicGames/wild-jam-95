@@ -1,15 +1,21 @@
 {
   "id": "royal_messenger",
   "title": "The Royal Messenger",
-  "description": "A royal messenger arrives on horseback, carrying a sealed letter bearing the King's crest. The kingdom requests your presence immediately. The messenger refuses to explain why.",
+  "description": "A royal messenger catches you on the open road shortly before sunset. The sealed letter bears the king's personal crest and orders you to report to the capital without delay. The messenger will not explain the emergency, but their exhausted horse and bloodstained sleeve suggest the request is genuine.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
-  "tags": ["courtly"],
+  "tags": [
+    "courtly"
+  ],
   "trigger": {
     "flags": [],
     "not_flags": [],
-    "progression": {"not_heroes": ["noble"]}
+    "progression": {
+      "not_heroes": [
+        "noble"
+      ]
+    }
   },
   "options": [
     {
@@ -27,7 +33,9 @@
           "accepted_summons"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You take the sealed letter and leave for the capital with the messenger. The journey begins before either horse has fully rested."
     },
     {
       "id": "refuse_summons",
@@ -43,7 +51,9 @@
           "kingdom_path_closed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You return the unopened letter and continue on your chosen route. The messenger warns that the king will not consider the matter finished."
     },
     {
       "id": "demand_payment",
@@ -61,7 +71,9 @@
           "accepted_summons"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The messenger pays an advance from the royal emergency purse and records the amount. Your assistance is now a contract rather than a duty."
     }
   ]
 }

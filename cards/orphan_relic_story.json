@@ -1,10 +1,11 @@
 {
   "id": "orphan_relic_story",
   "title": "The Locket with No Portrait",
-  "description": "An empty locket passes from child to child, always returning to the place where someone is waiting.",
+  "description": "An empty locket appears in the pocket of a child who swears it belonged to someone else yesterday. The name engraved inside changes whenever another person touches it, and each new owner remembers being told it was their only family possession. The locket begins pulling toward the north road when you hold it.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "orphan",
   "tags": [
     "community"
   ],
@@ -23,8 +24,8 @@
   "options": [
     {
       "id": "follow_the_relic",
-      "title": "Follow Its Story",
-      "description": "Accept the uncertainty and discover where the relic came from.",
+      "title": "Follow the Locket Home",
+      "description": "Carry the empty locket each time it tugs toward another road and meet everyone who believes it belongs to them.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -34,12 +35,14 @@
           "orphan_relic_pursued"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "Seven days of wrong turns introduce you to six former owners, each abandoned in a different place and each told the locket was theirs alone."
     },
     {
       "id": "study_from_afar",
-      "title": "Study It from Afar",
-      "description": "Learn what you safely can without becoming part of its story.",
+      "title": "Sketch Every Inscription",
+      "description": "Record the changing names inside the locket, then sell the mystery to a collector of enchanted heirlooms.",
       "image": "",
       "effects": {
         "gold": 10,
@@ -49,12 +52,14 @@
           "orphan_relic_observed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 3,
+      "result": "The collector pays for seven sketches. An eighth name appears only after the locket leaves your hand."
     },
     {
       "id": "leave_it_undisturbed",
-      "title": "Leave It Undisturbed",
-      "description": "Some objects should be allowed to wait for another traveler.",
+      "title": "Hang It in the Foundling House",
+      "description": "Place the locket where anyone searching for family can find it without following its pull alone.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -64,7 +69,9 @@
           "orphan_relic_bypassed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "By evening, three children recognize it. None recognize one another, but all decide to wait together."
     }
   ]
 }

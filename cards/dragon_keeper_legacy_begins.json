@@ -1,10 +1,11 @@
 {
   "id": "dragon_keeper_legacy_begins",
   "title": "The Dying Sky-Elder",
-  "description": "An ancient dragon falls from the clouds, carrying an entire mountain ecosystem upon its back.",
+  "description": "An ancient dragon falls through the clouds and strikes a mountain ridge hard enough to shake nearby villages. A forest, streams, and several animal species live across its back, and all are dying with it. Dark metal protrudes beneath the largest scales, suggesting the fall was caused rather than natural.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_start",
+  "hero_scope": "dragon_keeper",
   "tags": [
     "dragon",
     "wilderness"
@@ -23,8 +24,8 @@
   "options": [
     {
       "id": "answer_the_call",
-      "title": "Climb onto the Elder",
-      "description": "Find what is killing the dragon before it crashes into the valley.",
+      "title": "Climb onto the Falling Elder",
+      "description": "Reach the dragon before it strikes the valley and learn what is poisoning the living mountain on its back.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -36,12 +37,14 @@
           "dragon_keeper_legacy_committed"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 30,
+      "result": "A month among cloud forests and stone ridges reveals storm-iron buried beneath the elder's scales. Removing it will require the dragon's final flight."
     },
     {
       "id": "close_this_path",
-      "title": "Bring the Matter to a Close",
-      "description": "Choose a final answer now and leave this path for another legend.",
+      "title": "Clear the Valley Below",
+      "description": "Lead every settlement out of the elder's path, then leave the ancient creature to fall where the mountains receive it.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -51,12 +54,14 @@
           "dragon_keeper_legacy_declined"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 7,
+      "result": "Seven days of evacuation save thousands. Behind you, thunder rolls without a storm as the elder descends."
     },
     {
       "id": "take_a_small_favor",
-      "title": "Offer Limited Help",
-      "description": "Help with the immediate danger without accepting the greater calling.",
+      "title": "Cut Away One Poisoned Scale",
+      "description": "Relieve the immediate wound and sell the storm-iron lodged beneath it, but do not join the elder's migration.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -66,7 +71,9 @@
           "dragon_keeper_legacy_limited_help"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 2,
+      "result": "The dragon rises far enough to clear the valley. It leaves you a shard of strange metal and a look that feels like unfinished business."
     }
   ]
 }

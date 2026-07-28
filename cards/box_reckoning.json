@@ -1,27 +1,31 @@
 {
   "id": "box_reckoning",
   "title": "The Box Calls Again",
-  "description": "The mysterious wooden box refuses to remain in the past.",
+  "description": "The sealed box has returned to your path, and this time it has brought someone or something with it. What happens next depends on whether you opened it, returned it, or tried to leave it behind. The decision you made earlier is no longer willing to remain in the past.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
   "trigger": {
     "flags": [],
-    "any_flags": ["opened_mysterious_box", "returned_mysterious_box", "ignored_mysterious_box"],
+    "any_flags": [
+      "opened_mysterious_box",
+      "returned_mysterious_box",
+      "ignored_mysterious_box"
+    ],
     "not_flags": []
   },
   "variants": {
     "opened_mysterious_box": {
       "title": "What Escaped the Box",
-      "description": "Ever since you opened the box, your shadow has moved a heartbeat too late. Tonight, it finally speaks."
+      "description": "{time_since_origin}, you wake to find your shadow sitting upright while your body remains still. It says opening the box allowed it to learn your movements, but it still needs permission to leave your side. The box waits at the foot of the bed with its lid open."
     },
     "returned_mysterious_box": {
       "title": "Payment for the Returned Box",
-      "description": "The hooded stranger returns carrying the same box. They bow, insisting that one favor is now owed to you."
+      "description": "{time_since_origin}, the hooded stranger finds you at a crowded wayhouse and places the returned box between you. They say your restraint prevented a serious escape and earned one favor from their order. Before you can name it, someone outside begins demanding that the box be surrendered."
     },
     "ignored_mysterious_box": {
       "title": "The Box That Followed",
-      "description": "The box sits beside your bedroll despite being left miles behind. Fresh lettering on its lid spells your name."
+      "description": "{time_since_origin}, you wake to find the discarded box beside your bed with your full name carved into its lid. The innkeeper says no one entered during the night, but muddy prints lead from the window to your chair. Something inside knocks once whenever you consider leaving again."
     }
   },
   "options": [
@@ -34,9 +38,13 @@
         "gold": 0,
         "greed": -5,
         "popularity": 15,
-        "add_flags": ["box_mystery_faced"],
+        "add_flags": [
+          "box_mystery_faced"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You remain with the box until its final demand is understood. The answer is dangerous, but the uncertainty that followed you is over."
     },
     {
       "id": "sell_the_secret",
@@ -47,9 +55,13 @@
         "gold": 45,
         "greed": 15,
         "popularity": -10,
-        "add_flags": ["box_secret_sold"],
+        "add_flags": [
+          "box_secret_sold"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "A private collector pays for the box and everything you learned about it. Their guards remove it before the contents can object."
     },
     {
       "id": "refuse_the_box",
@@ -60,9 +72,13 @@
         "gold": 0,
         "greed": 0,
         "popularity": 5,
-        "add_flags": ["box_final_refusal"],
+        "add_flags": [
+          "box_final_refusal"
+        ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "You reject every further bargain and destroy the route it used to follow you. The knocking stops before sunrise."
     }
   ]
 }

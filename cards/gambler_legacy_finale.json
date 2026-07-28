@@ -1,10 +1,11 @@
 {
   "id": "gambler_legacy_finale",
   "title": "The Final Hand",
-  "description": "Only one hand remains. Winning, cheating, or walking away will each create a different world.",
+  "description": "{time_since_origin}, one hand remains at the house's final table. The futures you wagered lie face-down beside the dealer, along with records of every player the house has ruined. You can win under its rules, expose how the game is controlled, or leave knowing the dealer will keep everything already placed at stake.",
   "image": "",
   "repeatable": false,
   "card_type": "quest_end",
+  "hero_scope": "gambler",
   "tags": [
     "chance"
   ],
@@ -37,7 +38,8 @@
           "gambler_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_2",
@@ -56,7 +58,8 @@
           "gambler_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 30
     },
     {
       "id": "ending_3",
@@ -75,7 +78,8 @@
           "gambler_legacy_quest",
           "active_quest"
         ]
-      }
+      },
+      "time_days": 7
     }
   ]
 }

@@ -44,6 +44,18 @@ when a card should be hero-exclusive.
 hero flag is active. The replacement keeps the three-card layout while making a
 familiar event play differently for a particular hero.
 
+An entire hero-owned story uses a top-level `hero_scope` containing the hero's
+id. The card loader only permits that card while the named hero is active.
+Permanent progression gates still determine whether the content has been
+unlocked, but unlocking one hero never gives another hero access to that
+hero's personal quests, knowledge, or choices.
+
+```json
+{
+  "hero_scope": "orphan"
+}
+```
+
 ```json
 {
   "hero_options": {
@@ -97,6 +109,20 @@ closed different paths.
 An option may also define `result`. This is the short narrative shown during
 the resolution beat after the player makes that choice. If omitted, the option
 description is used instead.
+
+Every option defines a positive `time_days` value. This is the exact amount of
+in-world time the choice consumes. The choice card shows that commitment before
+selection, the journey clock advances by it, and the final legend records both
+the total journey length and when each deed occurred.
+
+The calendar uses seven-day weeks, thirty-day months, and twelve-month years.
+Exact days remain the stored source of truth; larger units are presentation.
+
+Callback prose may include `{time_since_origin}`. At runtime, it becomes the
+actual time since the earlier choice that selected the callback variant, such
+as `the following day`, `a fortnight later`, or `2 months and 1 week later`.
+Use `{journey_duration}` when prose should refer to the total time spent on the
+current journey.
 
 ## Callback Variants
 

@@ -12,6 +12,7 @@
     "hero_outcast"
   ],
   "unlock_hint": "Finish a legend with -25 Popularity or less.",
+  "unlock_message": "The Outcast has chosen to walk beside you.",
   "ability": "Living Outside the Law: choices that cost Popularity also grant 10 Gold.",
   "drawback": "Distrusted: positive Popularity gains are reduced by 5."
 }

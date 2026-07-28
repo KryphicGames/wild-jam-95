@@ -1,10 +1,11 @@
 {
   "id": "outcast_side_callback",
   "title": "A Name in the Ashes",
-  "description": "Your choice at the grave draws someone from your former life out of hiding.",
+  "description": "Someone connected to the nameless grave has followed your trail. The person who arrives, the evidence they carry, and the help they expect all depend on whether you named the dead, questioned the gravedigger, or left an exile's mark. They will not discuss the matter where officials can hear.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "outcast",
   "tags": [
     "underworld"
   ],
@@ -25,22 +26,22 @@
   "variants": {
     "outcast_side_helped": {
       "title": "A Name in the Ashes",
-      "description": "Your choice at the grave draws someone from your former life out of hiding. They remember that you intervened without hiding."
+      "description": "{time_since_origin}, a fugitive kneels beside the grave where you carved the dead exile's chosen name. Your public action convinced them you might also expose the warden who ordered the anonymous burial. They carry prison records, confiscated wages, and a list of other inmates who disappeared after release."
     },
     "outcast_side_bargained": {
       "title": "A Name in the Ashes",
-      "description": "Your choice at the grave draws someone from your former life out of hiding. The bargain you made has acquired new terms."
+      "description": "{time_since_origin}, the gravedigger's information leads you to a fugitive carrying the warden's stolen purse. They paid for the burial, then recovered money taken from prisoners over many years. The purse can finance an escape network, compensate surviving families, or become payment for your continued involvement."
     },
     "outcast_side_left": {
       "title": "A Name in the Ashes",
-      "description": "Your choice at the grave draws someone from your former life out of hiding. The sign you left was understood by exactly the right person."
+      "description": "{time_since_origin}, you return to find the open-gate mark answered beneath the blank grave marker. A fugitive from your former prison waits nearby with evidence that the dead exile was deliberately erased from official records. They trusted the mark, but want to know whose side you are on."
     }
   },
   "options": [
     {
       "id": "honor_the_connection",
-      "title": "Honor the Connection",
-      "description": "Treat this return as the beginning of a lasting bond.",
+      "title": "Share Your Road-Name",
+      "description": "Trust the fugitive with the name you chose after exile and offer a place beside your fire.",
       "image": "",
       "effects": {
         "gold": -5,
@@ -50,12 +51,14 @@
           "outcast_side_bonded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The two of you part as kin rather than strangers, each carrying a road-name the old prison never knew."
     },
     {
       "id": "accept_the_reward",
-      "title": "Accept Their Reward",
-      "description": "Let the story end with a practical expression of gratitude.",
+      "title": "Take the Warden's Hidden Purse",
+      "description": "Accept the money stolen from the official who ordered the nameless burial.",
       "image": "",
       "effects": {
         "gold": 30,
@@ -65,12 +68,14 @@
           "outcast_side_rewarded"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "The purse is heavy with confiscated wages. You keep it, knowing exactly whose comfort paid for every coin."
     },
     {
       "id": "send_them_forward",
-      "title": "Send Them Forward",
-      "description": "Ask them to carry what they learned into someone else's story.",
+      "title": "Give Them the Open-Gate Mark",
+      "description": "Teach the fugitive how to mark safe roads, then send them to guide the next exile home.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -80,7 +85,9 @@
           "outcast_side_released"
         ],
         "remove_flags": []
-      }
+      },
+      "time_days": 1,
+      "result": "Months from now, the same mark will begin appearing on bridges and barns far beyond your travels."
     }
   ]
 }

@@ -1,10 +1,11 @@
 {
   "id": "outcast_relic_callback",
   "title": "The Tollkeeper Below",
-  "description": "At the bottom of a forgotten stair, a blind tollkeeper asks what freedom is worth.",
+  "description": "The Ashen Coin leads to a blind tollkeeper beneath an abandoned customs house. They know how you handled the coin and ask what freedom is worth when every recognized name belongs to a court or jailer. The stair behind them opens only after someone pays the toll.",
   "image": "",
   "repeatable": false,
   "card_type": "standalone",
+  "hero_scope": "outcast",
   "tags": [
     "underworld"
   ],
@@ -25,10 +26,10 @@
   "options": [
     {
       "id": "claim_the_relic",
-      "title": "Pay with Your Name",
-      "description": "Leave the name society gave you and take the Ashen Coin in return.",
+      "title": "Pay with the Name They Gave You",
+      "description": "Surrender the name recorded by courts and jailers; take the Ashen Coin as proof that you belong to yourself.",
       "image": "",
-      "result": "Leave the name society gave you and take the Ashen Coin in return.",
+      "result": "The tollkeeper speaks your discarded name once, and it crumbles from every warrant in the realm. The warm coin settles into your palm.",
       "effects": {
         "gold": 0,
         "greed": 5,
@@ -40,12 +41,13 @@
           "outcast_relic_pursued"
         ],
         "unlock_relic": "ashen_coin"
-      }
+      },
+      "time_days": 1
     },
     {
       "id": "choose_the_lesson",
-      "title": "Take Only the Lesson",
-      "description": "Leave the object behind but carry its meaning with you.",
+      "title": "Pay Another Exile's Toll",
+      "description": "Use the last of your road money to open the stair for someone waiting behind you.",
       "image": "",
       "effects": {
         "gold": 15,
@@ -57,12 +59,14 @@
         "remove_flags": [
           "outcast_relic_pursued"
         ]
-      }
+      },
+      "time_days": 1,
+      "result": "The stranger passes into the hidden country. The tollkeeper keeps the coin but teaches you the marks that make any road a refuge."
     },
     {
       "id": "reject_the_price",
-      "title": "Reject the Price",
-      "description": "End the encounter before its bargain becomes part of you.",
+      "title": "Name the Bargain for What It Is",
+      "description": "Refuse a freedom that requires the tollkeeper to own the person you once were.",
       "image": "",
       "effects": {
         "gold": 0,
@@ -74,7 +78,9 @@
         "remove_flags": [
           "outcast_relic_pursued"
         ]
-      }
+      },
+      "time_days": 2,
+      "result": "You turn from the stair with every name intact. Behind you, the tollkeeper laughs as though refusal was also an answer."
     }
   ]
 }
