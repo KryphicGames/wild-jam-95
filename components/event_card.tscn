@@ -1,16 +1,28 @@
-[gd_scene load_steps=4 format=3 uid="uid://dxwvti6pg4hpy"]
+[gd_scene load_steps=5 format=3 uid="uid://dxwvti6pg4hpy"]
 
 [ext_resource type="Texture2D" uid="uid://c6s6l01n5fytp" path="res://assets/textures/event_card.png" id="1_texture"]
 [ext_resource type="Script" path="res://scripts/components/event_card_view.gd" id="2_script"]
 [ext_resource type="PackedScene" path="res://components/card_back.tscn" id="3_back"]
+[ext_resource type="Script" path="res://scripts/components/modular_card_art.gd" id="4_art"]
 
 [node name="EventCard" type="TextureRect" unique_id=363865671]
 offset_right = 804.0
 offset_bottom = 453.0
-texture = ExtResource("1_texture")
+clip_contents = true
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_script")
+
+[node name="CardArt" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_art")
+card_texture = ExtResource("1_texture")
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -28,14 +40,13 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="RichTextLabel" parent="Margin/Contents"]
+[node name="Title" type="Label" parent="Margin/Contents"]
 layout_mode = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 22
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
 text = "Event Title"
-fit_content = true
-scroll_active = false
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Image" type="TextureRect" parent="Margin/Contents"]
 visible = false
@@ -46,14 +57,12 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Description" type="RichTextLabel" parent="Margin/Contents"]
-custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 16
 text = "Event description"
-fit_content = false
 scroll_active = false
+autowrap_mode = 2
 
 [node name="Continue" type="Button" parent="Margin/Contents"]
 visible = false

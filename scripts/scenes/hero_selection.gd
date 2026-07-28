@@ -27,7 +27,7 @@ var _revealing_cards := false
 
 func _ready() -> void:
 	fade_rect.show()
-	fade_player.play("fade-in")
+	SettingsManager.play_animation(fade_player, "fade-in")
 	back_button.pressed.connect(_on_back_pressed)
 	HeroLoader.clear_selection()
 
@@ -43,7 +43,7 @@ func _ready() -> void:
 	for hero in drawn_heroes:
 		var choice_card := HERO_CHOICE_CARD.instantiate() as HeroChoiceCard
 		choices_container.add_child(choice_card)
-		choice_card.present(hero)
+		await choice_card.present(hero)
 		choice_card.conceal_until_reveal()
 		choice_card.set_selection_enabled(false)
 		choice_card.hero_selected.connect(_on_hero_selected)
@@ -69,6 +69,8 @@ func _ready() -> void:
 		)
 		await _choice_cards[index].flip_to_front(0.34)
 	_set_choices_enabled(true)
+	if !_choice_cards.is_empty():
+		_choice_cards[0].grab_focus()
 	_revealing_cards = false
 	deal_hint.hide()
 
@@ -89,6 +91,12 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") && !_selection_in_progress:
+		get_viewport().set_input_as_handled()
+		_on_back_pressed()
+
+
 func _on_hero_selected(hero_id: String) -> void:
 	if _selection_in_progress:
 		return
@@ -101,7 +109,7 @@ func _on_hero_selected(hero_id: String) -> void:
 	_set_choices_enabled(false)
 	back_button.disabled = true
 	fade_rect.show()
-	fade_player.play("fade-out")
+	SettingsManager.play_animation(fade_player, "fade-out")
 	await fade_player.animation_finished
 	get_tree().change_scene_to_file(GAME_SCENE)
 
@@ -114,7 +122,7 @@ func _on_back_pressed() -> void:
 	_set_choices_enabled(false)
 	back_button.disabled = true
 	fade_rect.show()
-	fade_player.play("fade-out")
+	SettingsManager.play_animation(fade_player, "fade-out")
 	await fade_player.animation_finished
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 

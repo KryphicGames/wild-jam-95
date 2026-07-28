@@ -19,15 +19,19 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-AudioManager="*uid://b8g2ebupteg6p"
 Log="*uid://bwujdqpdk7ajr"
+SettingsManager="*res://scripts/settings/settings_manager.gd"
+AudioManager="*uid://b8g2ebupteg6p"
 CardLoader="*uid://op8gu7mqf4mf"
 HeroLoader="*res://scripts/heroes/hero_loader.gd"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/size/mode=2
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [gui]
 

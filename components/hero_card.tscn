@@ -1,16 +1,28 @@
-[gd_scene load_steps=4 format=3 uid="uid://b3sjc2pkjs1ot"]
+[gd_scene load_steps=5 format=3 uid="uid://b3sjc2pkjs1ot"]
 
 [ext_resource type="Texture2D" uid="uid://bcr1k4xtylba2" path="res://assets/textures/hero_card.png" id="1_texture"]
 [ext_resource type="Script" path="res://scripts/components/hero_card_view.gd" id="2_script"]
 [ext_resource type="Script" path="res://scripts/components/hero_portrait_view.gd" id="3_portrait"]
+[ext_resource type="Script" path="res://scripts/components/modular_card_art.gd" id="4_art"]
 
 [node name="HeroCard" type="TextureRect" unique_id=363865671]
 offset_right = 804.0
 offset_bottom = 949.0
-texture = ExtResource("1_texture")
+clip_contents = true
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_script")
+
+[node name="CardArt" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_art")
+card_texture = ExtResource("1_texture")
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1

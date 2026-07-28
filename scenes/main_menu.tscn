@@ -84,6 +84,13 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "LEGENDS"
 
+[node name="Exit" type="Button" parent="Contents/Hero"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "BUTTON_QUIT"
+
 [node name="Information" type="HBoxContainer" parent="Contents" unique_id=1086388878]
 layout_mode = 2
 
@@ -122,6 +129,7 @@ vertical_alignment = 1
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=35476522]
 stream = ExtResource("3_bqqt6")
 autoplay = true
+bus = &"Music"
 
 [node name="Vignette" type="ColorRect" parent="." unique_id=1631202047]
 material = SubResource("ShaderMaterial_bqqt6")
@@ -138,7 +146,15 @@ color = Color(0, 0, 0, 1)
 visible = false
 layout_mode = 1
 
+[node name="ExitConfirmation" type="ConfirmationDialog" parent="."]
+title = "Exit Living Legends"
+dialog_text = "Are you sure you want to exit the game?"
+ok_button_text = "Exit Game"
+cancel_button_text = "Keep Playing"
+
 [connection signal="pressed" from="Contents/Hero/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Contents/Hero/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Contents/Hero/Legends" to="." method="_on_legends_pressed"]
+[connection signal="pressed" from="Contents/Hero/Exit" to="." method="_on_exit_pressed"]
 [connection signal="finished" from="Music" to="." method="_on_music_finished"]
+[connection signal="confirmed" from="ExitConfirmation" to="." method="_on_exit_confirmed"]
