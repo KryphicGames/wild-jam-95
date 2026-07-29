@@ -8,6 +8,8 @@ const SECTION_GAP := 28.0
 const OPTION_GAP := 24.0
 const OPTION_HOVER_CLEARANCE := 20.0
 const OPTION_BOTTOM_CLEARANCE := 18.0
+const RELIC_PANEL_HEIGHT := 158.0
+const SIDEBAR_PANEL_GAP := 18.0
 
 @onready var hero_card: HeroCardView = $HeroCard
 @onready var event_card: EventCardView = $EventCard
@@ -19,6 +21,7 @@ const OPTION_BOTTOM_CLEARANCE := 18.0
 	$OptionsViewport/OptionsContent/RightOption as OptionCardView
 ]
 @onready var legend_traits: LegendTraitsView = $LegendTraits
+@onready var relic_panel = $RelicPanel
 @onready var deal_hint: Label = $DealHint
 @onready var draw_pile: Control = $DrawPile
 
@@ -40,9 +43,11 @@ func apply_readability_profile() -> void:
 		option_card.apply_readability_profile(profile)
 	hero_card.apply_readability_profile(profile)
 	legend_traits.apply_readability_profile(profile)
+	relic_panel.apply_readability_profile(profile)
 	hero_card.custom_minimum_size = profile.hero_card_size
 	hero_card.size = profile.hero_card_size
 	legend_traits.custom_minimum_size.x = profile.traits_panel_width
+	relic_panel.custom_minimum_size.x = profile.traits_panel_width
 	refresh_layout()
 
 
@@ -60,9 +65,14 @@ func refresh_layout() -> void:
 		BOARD_PADDING + (sidebar_width - hero_card.size.x) * 0.5,
 		BOARD_PADDING
 	)
-	legend_traits.position = Vector2(
+	relic_panel.position = Vector2(
 		BOARD_PADDING + (sidebar_width - profile.traits_panel_width) * 0.5,
 		hero_card.position.y + hero_card.size.y + SECTION_GAP
+	)
+	relic_panel.size = Vector2(profile.traits_panel_width, RELIC_PANEL_HEIGHT)
+	legend_traits.position = Vector2(
+		relic_panel.position.x,
+		relic_panel.position.y + relic_panel.size.y + SIDEBAR_PANEL_GAP
 	)
 	legend_traits.size = Vector2(
 		profile.traits_panel_width,
@@ -78,7 +88,7 @@ func refresh_layout() -> void:
 		profile.option_card_width * option_cards.size()
 		+ OPTION_GAP * (option_cards.size() - 1)
 	)
-	var options_top := legend_traits.position.y - OPTION_HOVER_CLEARANCE
+	var options_top: float = relic_panel.position.y - OPTION_HOVER_CLEARANCE
 	var options_height := maxf(
 		0.0,
 		BOARD_SIZE.y - options_top - OPTION_BOTTOM_CLEARANCE

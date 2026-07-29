@@ -1,6 +1,6 @@
 extends Node
 
-const MAX_STARTING_RELICS := 3
+const MAX_EQUIPPED_RELICS := 3
 
 const DEFINITIONS := {
 	"shrine_candle": {
@@ -113,7 +113,7 @@ func get_unlocked_definitions() -> Array[Dictionary]:
 
 
 func select_starting_relics(relic_ids: Array[String]) -> bool:
-	if relic_ids.size() > MAX_STARTING_RELICS:
+	if relic_ids.size() > MAX_EQUIPPED_RELICS:
 		return false
 	var unique_ids: Array[String] = []
 	for relic_id in relic_ids:

@@ -2,8 +2,9 @@
 
 Relics are permanent discoveries that alter the rules of an individual run.
 Players select up to three unlocked relics after choosing a hero. A relic first
-discovered during a run becomes active immediately in a single bonus slot and
-is available for normal selection from the following run onward.
+discovered during a run becomes permanently available immediately. It fills an
+empty active slot when possible; if all three slots are occupied, the player
+chooses whether to replace one of the relics they currently carry.
 
 ## Responsibilities
 
@@ -73,6 +74,10 @@ One-use relic state is committed only after a valid choice is accepted.
 New relics and heroes are presented in a dedicated celebration before play
 continues. Multiple rewards are queued and shown individually, so a hero unlock
 cannot hide a relic discovery or vice versa.
+
+When a newly discovered relic would exceed the three-relic limit, the discovery
+remains permanently unlocked even if the player declines to equip it. Replacing
+a relic only changes the current journey; it never removes permanent progress.
 
 Each relic definition may provide an `unlock_message` and an `image` resource
 path. Empty image paths display the artwork placeholder until final art is
