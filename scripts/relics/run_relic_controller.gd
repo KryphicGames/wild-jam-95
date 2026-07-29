@@ -14,16 +14,21 @@ const LOADED_DIE := "loaded_die"
 const FAMILY_LOCKET := "family_locket"
 const DRAGON_SCALE := "dragon_scale"
 
-var _starting_relic_ids: Array[String] = []
-var _bonus_relic_id := ""
+var _active_relic_ids: Array[String] = []
+var _pending_relic_id := ""
 var _shrine_candle_used := false
 var _wolf_token_used := false
 var _dragon_scale_used := false
 
 
 func initialize(starting_relic_ids: Array[String]) -> void:
-	_starting_relic_ids = starting_relic_ids.duplicate()
-	_bonus_relic_id = ""
+	_active_relic_ids.clear()
+	for relic_id in starting_relic_ids:
+		if _active_relic_ids.size() >= RelicManager.MAX_EQUIPPED_RELICS:
+			break
+		if !_active_relic_ids.has(relic_id):
+			_active_relic_ids.append(relic_id)
+	_pending_relic_id = ""
 	_shrine_candle_used = false
 	_wolf_token_used = false
 	_dragon_scale_used = false
@@ -153,35 +158,54 @@ func discover_from_effects(effects: Dictionary) -> Dictionary:
 	if relic_id.is_empty() || !ProgressionManager.unlock_relic(relic_id):
 		return {}
 	var became_active := false
-	if _bonus_relic_id.is_empty() && !_starting_relic_ids.has(relic_id):
-		_bonus_relic_id = relic_id
+	var requires_swap := false
+	if (
+		!_active_relic_ids.has(relic_id)
+		&& _active_relic_ids.size() < RelicManager.MAX_EQUIPPED_RELICS
+	):
+		_active_relic_ids.append(relic_id)
 		became_active = true
+	elif !_active_relic_ids.has(relic_id):
+		_pending_relic_id = relic_id
+		requires_swap = true
 	return {
 		"id": relic_id,
 		"definition": RelicManager.get_definition(relic_id),
-		"became_active": became_active
+		"became_active": became_active,
+		"requires_swap": requires_swap
 	}
+
+
+func resolve_pending_relic(replaced_relic_id: String) -> bool:
+	if _pending_relic_id.is_empty():
+		return false
+	if replaced_relic_id.is_empty():
+		_pending_relic_id = ""
+		return true
+	var replaced_index := _active_relic_ids.find(replaced_relic_id)
+	if replaced_index < 0:
+		return false
+	_active_relic_ids[replaced_index] = _pending_relic_id
+	_pending_relic_id = ""
+	return true
 
 
 func get_active_relics() -> Array[Dictionary]:
 	var active_relics: Array[Dictionary] = []
-	for relic_id in _starting_relic_ids:
-		_append_relic(active_relics, relic_id, false)
-	if !_bonus_relic_id.is_empty():
-		_append_relic(active_relics, _bonus_relic_id, true)
+	for relic_id in _active_relic_ids:
+		_append_relic(active_relics, relic_id)
 	return active_relics
 
 
 func _has_active_relic(relic_id: String) -> bool:
-	return _starting_relic_ids.has(relic_id) || _bonus_relic_id == relic_id
+	return _active_relic_ids.has(relic_id)
 
 
-func _append_relic(relics: Array[Dictionary], relic_id: String, is_bonus: bool) -> void:
+func _append_relic(relics: Array[Dictionary], relic_id: String) -> void:
 	var definition := RelicManager.get_definition(relic_id)
 	if definition.is_empty():
 		return
 	definition["id"] = relic_id
-	definition["is_bonus"] = is_bonus
 	definition["is_spent"] = (
 		(relic_id == SHRINE_CANDLE && _shrine_candle_used)
 		|| (relic_id == WOLF_TOKEN && _wolf_token_used)

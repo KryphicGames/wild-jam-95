@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://d3t55yyxnfb56"]
+[gd_scene load_steps=19 format=3 uid="uid://d3t55yyxnfb56"]
 
 [ext_resource type="PackedScene" uid="uid://cyk0ty5fwu5s2" path="res://components/fade.tscn" id="1_fade"]
 [ext_resource type="Script" uid="uid://5m1wm6pufj05" path="res://scripts/game.gd" id="1_game"]
@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/layout/gameplay_layout.gd" id="12_layout"]
 [ext_resource type="Script" path="res://scripts/layout/safe_area_container.gd" id="13_safe_area"]
 [ext_resource type="PackedScene" path="res://components/unlock_celebration.tscn" id="14_unlock"]
+[ext_resource type="PackedScene" path="res://components/relic_panel.tscn" id="15_relic_panel"]
+[ext_resource type="PackedScene" path="res://components/relic_swap.tscn" id="16_relic_swap"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
 shader = ExtResource("3_vignette")
@@ -116,9 +118,15 @@ offset_bottom = 330.0
 
 [node name="LegendTraits" parent="SafeArea/Center/GameplayBoard" instance=ExtResource("11_traits")]
 layout_mode = 0
-offset_top = 378.0
+offset_top = 564.0
 offset_right = 270.0
 offset_bottom = 876.0
+
+[node name="RelicPanel" parent="SafeArea/Center/GameplayBoard" instance=ExtResource("15_relic_panel")]
+layout_mode = 0
+offset_top = 378.0
+offset_right = 270.0
+offset_bottom = 536.0
 
 [node name="DealHint" type="Label" parent="SafeArea/Center/GameplayBoard"]
 visible = false
@@ -151,6 +159,9 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="UnlockCelebration" parent="." instance=ExtResource("14_unlock")]
+layout_mode = 1
+
+[node name="RelicSwap" parent="." instance=ExtResource("16_relic_swap")]
 layout_mode = 1
 
 [node name="LegendSummary" parent="." instance=ExtResource("10_summary")]

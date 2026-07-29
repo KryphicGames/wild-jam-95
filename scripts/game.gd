@@ -32,7 +32,9 @@ const OPTION_START_ROTATIONS := [-8.0, -2.0, 6.0]
 @onready var fade_player: AnimationPlayer = $Fade/AnimationPlayer
 @onready var legend_summary_view: LegendSummaryView = $LegendSummary
 @onready var unlock_celebration_view: UnlockCelebrationView = $UnlockCelebration
+@onready var relic_swap_view = $RelicSwap
 @onready var legend_traits_view: LegendTraitsView = $SafeArea/Center/GameplayBoard/LegendTraits
+@onready var relic_panel_view = $SafeArea/Center/GameplayBoard/RelicPanel
 @onready var deal_hint: Label = $SafeArea/Center/GameplayBoard/DealHint
 @onready var leave_run_confirmation: ConfirmationDialog = $LeaveRunConfirmation
 
@@ -177,6 +179,8 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if !event.is_action_pressed("ui_cancel"):
 		return
+	if relic_swap_view.visible:
+		return
 	if unlock_celebration_view.visible:
 		get_viewport().set_input_as_handled()
 		return
@@ -241,6 +245,14 @@ func choose(option_id: String) -> bool:
 		result_option["effects"] = effective_effects
 		await event_card_view.present_choice_result(result_option)
 		await unlock_celebration_view.present_unlocks(unlock_presentations)
+		if bool(discovery.get("requires_swap", false)):
+			var replaced_relic_id: String = await relic_swap_view.choose_replacement(
+				discovery.definition,
+				_relics.get_active_relics()
+			)
+			if !_relics.resolve_pending_relic(replaced_relic_id):
+				Log.Error("The discovered relic could not be resolved.", loggerPrefix)
+			_refresh_legend_panel()
 		if completed_finale:
 			await get_tree().create_timer(
 				SettingsManager.get_motion_duration(0.3)
@@ -265,11 +277,14 @@ func _build_unlock_presentations(
 	var presentations: Array[Dictionary] = []
 	if !discovery.is_empty():
 		var relic: Dictionary = discovery.definition
-		var availability_text := (
-			"It joins this journey immediately as your bonus relic."
-			if bool(discovery.became_active)
-			else "It will be available when preparing your next journey."
-		)
+		var availability_text := "It is now permanently available for future journeys."
+		if bool(discovery.get("became_active", false)):
+			availability_text = "It fills an empty relic slot and is active immediately."
+		elif bool(discovery.get("requires_swap", false)):
+			availability_text = (
+				"Your three relic slots are full. After this discovery, choose whether "
+				+ "it replaces one of the relics you currently carry."
+			)
 		presentations.append({
 			"category": "NEW RELIC DISCOVERED",
 			"title": str(relic.title),
@@ -330,7 +345,8 @@ func _clear_options() -> void:
 
 
 func _refresh_legend_panel() -> void:
-	legend_traits_view.present(flags, _relics.get_active_relics())
+	legend_traits_view.present(flags)
+	relic_panel_view.present(_relics.get_active_relics())
 
 
 func _show_legend_summary() -> void:
